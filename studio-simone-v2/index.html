@@ -1,0 +1,2417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2d382e">
+  <meta name="description"
+    content="Studios e Salão de Beleza Simone em São Paulo. Experiência exclusiva em estética capilar, manicure e pedicure, design de sobrancelhas e bem-estar.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Studios e Salão de Beleza Simone | São Paulo">
+  <meta property="og:locale" content="pt_BR">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"HairSalon","name":"Studios e Salão de Beleza Simone","telephone":"+55 11 98375-8528","address":{"@type":"PostalAddress","streetAddress":"Rua Antonio de Alencar, 213","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"}}
+  </script>
+  <title>Studios e Salão de Beleza Simone | Cuidado & Elegância em São Paulo</title>
+
+  <!-- Google Fonts para tipografia editorial sofisticada -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-cream: #FAF7F2;
+      --bg-paper: #FFFFFF;
+      --bg-warm: #F4EFE6;
+      --bg-dark: #1E251F;
+      --ink: #22201D;
+      --muted: #6E6961;
+      --olive: #5A6B48;
+      --olive-dark: #2F3B25;
+      --olive-light: #8E9C7B;
+      --gold: #C5A46D;
+      --gold-light: #E8D8BA;
+      --sand: #E6DFD3;
+      --rose-accent: #D9A092;
+
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+      --shadow-sm: 0 4px 12px rgba(34, 32, 29, 0.04);
+      --shadow-md: 0 12px 32px rgba(34, 32, 29, 0.08);
+      --shadow-lg: 0 24px 50px rgba(34, 32, 29, 0.12);
+      --shadow-glow: 0 0 35px rgba(197, 164, 109, 0.25);
+
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 28px;
+      --radius-full: 9999px;
+
+      --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.68;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    /* Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--olive-light), var(--gold));
+      z-index: 1000;
+      width: 0%;
+      transition: width 0.1s ease-out;
+    }
+
+    /* Ambient Animated Glow Elements */
+    .ambient-glow {
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(90px);
+      opacity: 0.45;
+      animation: ambientFloat 14s infinite alternate ease-in-out;
+    }
+
+    .glow-1 {
+      top: 100px;
+      right: -120px;
+      background: radial-gradient(circle, rgba(197, 164, 109, 0.5), transparent 70%);
+    }
+
+    .glow-2 {
+      top: 900px;
+      left: -150px;
+      background: radial-gradient(circle, rgba(90, 107, 72, 0.35), transparent 70%);
+      animation-delay: -5s;
+    }
+
+    .glow-3 {
+      bottom: 600px;
+      right: -100px;
+      background: radial-gradient(circle, rgba(217, 160, 146, 0.3), transparent 70%);
+      animation-delay: -9s;
+    }
+
+    @keyframes ambientFloat {
+      0% {
+        transform: translateY(0) scale(1);
+      }
+
+      50% {
+        transform: translateY(-40px) scale(1.1);
+      }
+
+      100% {
+        transform: translateY(30px) scale(0.95);
+      }
+    }
+
+    /* Top Announcement Bar */
+    .announcement {
+      background: linear-gradient(90deg, var(--olive-dark), #1d251a, var(--olive-dark));
+      color: #F8F5F0;
+      text-align: center;
+      padding: 10px 20px;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .announcement .badge-sparkle {
+      color: var(--gold-light);
+      display: inline-block;
+      animation: spinSlow 10s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(250, 247, 242, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(197, 164, 109, 0.2);
+      transition: var(--transition);
+    }
+
+    header.scrolled {
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 10px 30px rgba(34, 32, 29, 0.05);
+    }
+
+    .nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      transition: min-height 0.3s ease;
+    }
+
+    header.scrolled .nav {
+      min-height: 70px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+      color: var(--olive-dark);
+      transition: transform 0.3s ease;
+    }
+
+    .brand:hover {
+      transform: scale(1.02);
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1.5px solid var(--gold);
+      border-radius: 50%;
+      color: var(--olive-dark);
+      font: italic 26px var(--font-serif);
+      background: radial-gradient(circle at 30% 30%, #FFF, #F3ECE1);
+      box-shadow: 0 4px 15px rgba(197, 164, 109, 0.25);
+      position: relative;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px dashed rgba(197, 164, 109, 0.4);
+      animation: spinSlow 30s linear infinite;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .nav-links a:not(.btn-primary) {
+      position: relative;
+      color: var(--ink);
+      transition: color 0.3s ease;
+      padding: 6px 0;
+    }
+
+    .nav-links a:not(.btn-primary)::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      border-radius: 2px;
+    }
+
+    .nav-links a:not(.btn-primary):hover {
+      color: var(--olive);
+    }
+
+    .nav-links a:not(.btn-primary):hover::after {
+      width: 100%;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 0 28px;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid transparent;
+      transition: var(--transition);
+      z-index: 1;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+      transition: left 0.6s ease;
+      z-index: -1;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--olive-dark), #3f4e31);
+      color: #FFFFFF;
+      box-shadow: 0 6px 20px rgba(47, 59, 37, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(47, 59, 37, 0.35);
+      background: linear-gradient(135deg, var(--olive), var(--olive-dark));
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #c5a46d, #b3925c);
+      color: #FFFFFF;
+      box-shadow: 0 6px 20px rgba(197, 164, 109, 0.35);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(197, 164, 109, 0.45);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--olive-dark);
+      border-color: rgba(90, 107, 72, 0.3);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-secondary:hover {
+      background: var(--olive-dark);
+      color: #FFFFFF;
+      border-color: var(--olive-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Mobile Menu Toggle */
+    .mobile-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--sand);
+      background: transparent;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .mobile-toggle span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: var(--ink);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding-block: 80px 100px;
+      z-index: 2;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      background: rgba(197, 164, 109, 0.15);
+      border: 1px solid rgba(197, 164, 109, 0.35);
+      color: var(--olive-dark);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      animation: pulseGlow 3s infinite alternate ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0% {
+        box-shadow: 0 0 0 rgba(197, 164, 109, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 20px rgba(197, 164, 109, 0.25);
+      }
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(48px, 6.5vw, 76px);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      margin-bottom: 24px;
+      color: var(--ink);
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--olive);
+      position: relative;
+      font-weight: 400;
+    }
+
+    .hero h1 em::after {
+      content: "";
+      position: absolute;
+      bottom: 4px;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: rgba(197, 164, 109, 0.35);
+      border-radius: 4px;
+      z-index: -1;
+    }
+
+    .hero-lead {
+      font-size: 17.5px;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .hero-stats {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(197, 164, 109, 0.3);
+    }
+
+    .stat-item h4 {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--olive-dark);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-item p {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Hero Visual Showcase */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .visual-card-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 4/5;
+      border-radius: 200px 200px 32px 32px;
+      padding: 10px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(244, 239, 230, 0.5));
+      border: 1px solid rgba(197, 164, 109, 0.35);
+      box-shadow: var(--shadow-lg), var(--shadow-glow);
+    }
+
+    .visual-card-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 190px 190px 24px 24px;
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(160deg, #303d29, #1c2418);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #FFF;
+      padding: 40px 24px;
+    }
+
+    .visual-card-inner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 30%, rgba(197, 164, 109, 0.45) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .monogram-art {
+      font-family: var(--font-serif);
+      font-size: 140px;
+      font-style: italic;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.95);
+      text-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+      margin-bottom: 20px;
+      z-index: 1;
+      transform: translateY(-10px);
+      animation: floatSubtle 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatSubtle {
+      0% {
+        transform: translateY(-10px);
+      }
+
+      100% {
+        transform: translateY(6px);
+      }
+    }
+
+    .visual-quote {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-style: italic;
+      color: var(--gold-light);
+      z-index: 1;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .visual-sub {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.7);
+      z-index: 1;
+    }
+
+    /* Floating badges on hero */
+    .floating-card {
+      position: absolute;
+      padding: 14px 20px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(197, 164, 109, 0.35);
+      border-radius: var(--radius-md);
+      box-shadow: 0 16px 36px rgba(34, 32, 29, 0.12);
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: floatBadge 5s ease-in-out infinite alternate;
+    }
+
+    .badge-top-left {
+      top: 15%;
+      left: -30px;
+      animation-delay: -1s;
+    }
+
+    .badge-bottom-right {
+      bottom: 8%;
+      right: -25px;
+      animation-delay: -3s;
+    }
+
+    @keyframes floatBadge {
+      0% {
+        transform: translateY(0px) rotate(0deg);
+      }
+
+      100% {
+        transform: translateY(-12px) rotate(1deg);
+      }
+    }
+
+    .badge-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #F4EFE6;
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+
+    .badge-text strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .badge-text span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Section Headers */
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 56px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--olive);
+      margin-bottom: 12px;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(34px, 4.2vw, 48px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+
+    /* Services Section */
+    .services-section {
+      padding-block: 100px;
+      background: var(--bg-paper);
+      position: relative;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--bg-cream);
+      border: 1px solid rgba(197, 164, 109, 0.25);
+      border-radius: var(--radius-md);
+      padding: 32px 26px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .service-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--olive));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(197, 164, 109, 0.6);
+      background: #FFFFFF;
+    }
+
+    .service-card:hover::after {
+      opacity: 1;
+    }
+
+    .service-top {
+      margin-bottom: 24px;
+    }
+
+    .service-icon-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: var(--bg-warm);
+      color: var(--olive-dark);
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+      font-size: 24px;
+      transition: var(--transition);
+      border: 1px solid rgba(197, 164, 109, 0.3);
+    }
+
+    .service-card:hover .service-icon-box {
+      background: var(--olive-dark);
+      color: var(--gold-light);
+      transform: rotate(6deg) scale(1.05);
+    }
+
+    .service-number {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-style: italic;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .service-card h3 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .service-features {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+
+    .service-features li {
+      font-size: 12.5px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .service-features li span {
+      color: var(--olive);
+      font-weight: bold;
+    }
+
+    .service-btn {
+      margin-top: auto;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--olive-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 0;
+      border-top: 1px dashed rgba(197, 164, 109, 0.3);
+      transition: gap 0.2s ease, color 0.2s ease;
+    }
+
+    .service-card:hover .service-btn {
+      color: var(--olive);
+      gap: 10px;
+    }
+
+    /* Experience / Diferenciais Section */
+    .experience-section {
+      padding-block: 100px;
+      background: linear-gradient(180deg, var(--bg-cream), var(--bg-warm));
+      position: relative;
+    }
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 70px;
+    }
+
+    .experience-visual {
+      position: relative;
+    }
+
+    .experience-image-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(197, 164, 109, 0.4);
+      background: linear-gradient(135deg, #32402b, #1b2416);
+      padding: 60px 40px;
+      color: #FFF;
+      text-align: center;
+    }
+
+    .experience-image-card h3 {
+      font-family: var(--font-serif);
+      font-size: 38px;
+      font-weight: 400;
+      margin-bottom: 16px;
+      color: #FFF;
+    }
+
+    .experience-image-card h3 em {
+      color: var(--gold-light);
+      display: block;
+      font-style: italic;
+    }
+
+    .experience-image-card p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.8);
+      max-width: 380px;
+      margin: 0 auto 30px;
+    }
+
+    .experience-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .exp-pill {
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 12px;
+      color: #FFFFFF;
+      letter-spacing: 0.04em;
+    }
+
+    .diff-list {
+      display: grid;
+      gap: 24px;
+    }
+
+    .diff-item {
+      display: flex;
+      gap: 18px;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(197, 164, 109, 0.25);
+      transition: var(--transition);
+    }
+
+    .diff-item:hover {
+      transform: translateX(6px);
+      background: #FFFFFF;
+      box-shadow: var(--shadow-md);
+      border-color: var(--gold);
+    }
+
+    .diff-icon {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--bg-cream);
+      border: 1px solid var(--sand);
+      display: grid;
+      place-items: center;
+      color: var(--olive);
+      font-size: 20px;
+    }
+
+    .diff-item h4 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      margin-bottom: 6px;
+      color: var(--olive-dark);
+    }
+
+    .diff-item p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Testimonials Section */
+    .testimonials-section {
+      padding-block: 100px;
+      background: var(--bg-paper);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      background: var(--bg-cream);
+      border: 1px solid rgba(197, 164, 109, 0.25);
+      border-radius: var(--radius-md);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--gold);
+    }
+
+    .stars {
+      color: #E2A63B;
+      font-size: 16px;
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+    }
+
+    .testimonial-text {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid rgba(197, 164, 109, 0.2);
+      padding-top: 16px;
+    }
+
+    .author-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--olive-dark);
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .author-info strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .author-info span {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Booking Section */
+    .booking-section {
+      padding-block: 100px;
+      background: linear-gradient(135deg, #f1ece4, #e8e2d6);
+      position: relative;
+    }
+
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      align-items: start;
+      gap: 60px;
+    }
+
+    .booking-info {
+      position: sticky;
+      top: 110px;
+    }
+
+    .booking-info h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(36px, 4vw, 50px);
+      line-height: 1.1;
+      margin-bottom: 18px;
+      color: var(--olive-dark);
+    }
+
+    .booking-info p {
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+
+    .booking-perks {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+
+    .booking-perks li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .booking-perks li .check-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--olive);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+    }
+
+    /* Form Container */
+    .form-container {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 42px;
+      border: 1px solid rgba(197, 164, 109, 0.35);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .form-title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--olive-dark);
+    }
+
+    .form-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .booking-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 16px;
+      border: 1.5px solid var(--sand);
+      border-radius: var(--radius-sm);
+      color: var(--ink);
+      background: #FAF7F2;
+      font-size: 14px;
+      transition: var(--transition);
+    }
+
+    .form-group textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--olive);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(90, 107, 72, 0.18);
+    }
+
+    /* Live Message Preview Box */
+    .preview-box {
+      grid-column: 1 / -1;
+      background: #F4EFE6;
+      border: 1px dashed rgba(197, 164, 109, 0.6);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .preview-box strong {
+      color: var(--olive-dark);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .preview-text {
+      white-space: pre-wrap;
+      font-family: monospace;
+      font-size: 12px;
+      color: #384232;
+    }
+
+    .form-footer-note {
+      grid-column: 1 / -1;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .booking-form .btn-submit {
+      grid-column: 1 / -1;
+      min-height: 54px;
+      font-size: 14.5px;
+    }
+
+    .form-status {
+      grid-column: 1 / -1;
+      font-size: 12.5px;
+      text-align: center;
+      color: var(--olive-dark);
+      min-height: 20px;
+    }
+
+    /* FAQ Section */
+    .faq-section {
+      padding-block: 100px;
+      background: var(--bg-cream);
+    }
+
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    .faq-item {
+      background: #FFFFFF;
+      border: 1px solid rgba(197, 164, 109, 0.25);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .faq-item:hover {
+      border-color: var(--gold);
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 22px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      gap: 16px;
+    }
+
+    .faq-toggle-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-cream);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      flex-shrink: 0;
+      color: var(--olive);
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.active .faq-toggle-icon {
+      transform: rotate(45deg);
+      background: var(--olive);
+      color: #FFFFFF;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 0 28px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .faq-item.active .faq-answer {
+      padding-bottom: 24px;
+    }
+
+    /* Location & Contact Section */
+    .contact-section {
+      padding-block: 90px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--sand);
+      text-align: center;
+    }
+
+    .contact-card-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 40px;
+      background: var(--bg-cream);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(197, 164, 109, 0.35);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-card-wrap h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 3.8vw, 44px);
+      margin-bottom: 12px;
+      color: var(--olive-dark);
+    }
+
+    .contact-card-wrap p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 24px;
+    }
+
+    .contact-info-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin: 28px 0;
+    }
+
+    .info-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      border-radius: var(--radius-full);
+      background: #FFFFFF;
+      border: 1px solid var(--sand);
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .info-pill a {
+      color: var(--olive-dark);
+      font-weight: 600;
+    }
+
+    .info-pill a:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-dark);
+      color: rgba(255, 255, 255, 0.7);
+      padding-block: 50px 30px;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .footer-copy {
+      font-size: 11.5px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 24px;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* Floating WhatsApp Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 20px;
+      background: #25D366;
+      color: #FFFFFF;
+      border-radius: var(--radius-full);
+      box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: var(--transition);
+      animation: pulseBtn 3s infinite;
+    }
+
+    .whatsapp-float:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 16px 36px rgba(37, 211, 102, 0.55);
+      color: #FFFFFF;
+    }
+
+    .wa-icon-svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    .online-indicator {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      display: inline-block;
+      animation: blink 2s infinite ease-in-out;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.3;
+      }
+    }
+
+    @keyframes pulseBtn {
+      0% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6);
+      }
+
+      70% {
+        box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+      }
+    }
+
+    /* Scroll Animation Reveal Classes */
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.active,
+    .reveal-left.active,
+    .reveal-right.active {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+
+    /* Stagger Delays */
+    .delay-1 {
+      transition-delay: 0.1s;
+    }
+
+    .delay-2 {
+      transition-delay: 0.2s;
+    }
+
+    .delay-3 {
+      transition-delay: 0.3s;
+    }
+
+    .delay-4 {
+      transition-delay: 0.4s;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 992px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .hero-visual {
+        order: -1;
+      }
+
+      .visual-card-wrap {
+        max-width: 360px;
+        margin-inline: auto;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .experience-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .booking-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .booking-info {
+        position: static;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 82px;
+        right: 0;
+        left: 0;
+        background: rgba(250, 247, 242, 0.98);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        padding: 30px;
+        gap: 20px;
+        border-bottom: 1px solid var(--sand);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        transform: translateY(-120%);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.4s ease, opacity 0.3s ease;
+      }
+
+      .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .mobile-toggle {
+        display: flex;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-container {
+        padding: 26px 20px;
+      }
+
+      .booking-form {
+        grid-template-columns: 1fr;
+      }
+
+      .whatsapp-float span.wa-label {
+        display: none;
+      }
+
+      .whatsapp-float {
+        padding: 14px;
+        border-radius: 50%;
+      }
+
+      .floating-card {
+        display: none;
+      }
+    }
+
+
+    /* ===== Upgrades v2 ===== */
+    .field-chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{border:1px solid var(--sand);background:var(--bg-paper);color:var(--ink);padding:9px 16px;border-radius:var(--radius-full);font:500 13px var(--font-sans);cursor:pointer;transition:var(--transition)}
+    .chip:hover{border-color:var(--gold)}
+    .chip[aria-pressed="true"]{background:var(--olive-dark);border-color:var(--olive-dark);color:#fff}
+    .hp-field{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+    .fab-wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:90;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 12px 30px rgba(37,211,102,.45);transition:var(--transition)}
+    .fab-wa:hover{transform:translateY(-3px) scale(1.05)}
+    .fab-wa::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:fabPulse 2.4s infinite}
+    @keyframes fabPulse{to{transform:scale(1.5);opacity:0}}
+    .mobile-cta{display:none}
+    .to-top{position:fixed;left:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:90;width:44px;height:44px;border-radius:50%;border:1px solid var(--sand);background:var(--bg-paper);box-shadow:var(--shadow-md);cursor:pointer;opacity:0;pointer-events:none;transition:var(--transition);display:grid;place-items:center}
+    .to-top.show{opacity:1;pointer-events:auto}
+    .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:120;background:var(--bg-dark);color:#fff;padding:12px 20px;border-radius:var(--radius-full);font:500 14px var(--font-sans);opacity:0;pointer-events:none;transition:var(--transition);max-width:90vw;text-align:center}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+    @media (max-width:768px){
+      .fab-wa{display:none}
+      .mobile-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;inset:auto 0 0 0;z-index:90;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(250,247,242,.92);backdrop-filter:blur(14px);border-top:1px solid var(--sand)}
+      .mobile-cta .btn{justify-content:center;padding:13px 10px;font-size:14px}
+      .to-top{bottom:calc(84px + env(safe-area-inset-bottom))}
+      .toast{bottom:calc(130px + env(safe-area-inset-bottom))}
+      footer{padding-bottom:90px}
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+      }
+
+      .reveal,
+      .reveal-left,
+      .reveal-right {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Barra de progresso de rolagem -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Ambient background glow elements -->
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+  <div class="ambient-glow glow-3" aria-hidden="true"></div>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement">
+    <span class="badge-sparkle">✦</span>
+    <span>Salão & Studio Simone · Beleza, cuidado e bem-estar em São Paulo</span>
+    <span class="badge-sparkle">✦</span>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header id="main-header">
+    <nav class="nav container" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="Studios e Salão de Beleza Simone, voltar ao início">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>STUDIOS E SALÃO<br>DE BELEZA SIMONE</span>
+      </a>
+
+      <div class="nav-links" id="nav-menu">
+        <a href="#servicos">Serviços</a>
+        <a href="#experiencia">O Espaço</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#faq">Dúvidas</a>
+        <a href="#localizacao">Localização</a>
+        <a class="btn btn-primary" href="#agendamento">Agendar Horário</a>
+      </div>
+
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menu de navegação" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero container" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <div class="hero-badge">
+            <span>✨</span> Cuidado exclusivo & personalizado
+          </div>
+          <h1 id="hero-title">A arte de realçar a <em>sua beleza natural.</em></h1>
+          <p class="hero-lead">
+            Um refúgio de tranquilidade e sofisticação em São Paulo. Especialistas em estética capilar, unhas e design
+            de sobrancelhas pensados exclusivamente para você.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#agendamento">
+              <span>Solicitar Agendamento</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="#servicos">Conhecer Serviços</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <h4>+500</h4>
+              <p>Clientes atendidas</p>
+            </div>
+            <div class="stat-item">
+              <h4>5.0 ★</h4>
+              <p>Avaliação máxima</p>
+            </div>
+            <div class="stat-item">
+              <h4>100%</h4>
+              <p>Atendimento exclusivo</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal-right">
+          <div class="visual-card-wrap">
+            <div class="visual-card-inner">
+              <span class="monogram-art" aria-hidden="true">S</span>
+              <div class="visual-quote">Um momento seu.</div>
+              <div class="visual-sub">Cuidado com carinho & excelência</div>
+            </div>
+          </div>
+
+          <!-- Floating Badges -->
+          <div class="floating-card badge-top-left" aria-hidden="true">
+            <div class="badge-icon">🌿</div>
+            <div class="badge-text">
+              <strong>Produtos Selecionados</strong>
+              <span>Alta performance & brilho</span>
+            </div>
+          </div>
+
+          <div class="floating-card badge-bottom-right" aria-hidden="true">
+            <div class="badge-icon">⭐</div>
+            <div class="badge-text">
+              <strong>Ambiente Acolhedor</strong>
+              <span>Conforto e atenção única</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services-section" id="servicos">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Nosso Menu de Tratamentos</span>
+          <h2>Cuidado completo para cada detalhe</h2>
+          <p>Técnicas modernas e produtos de primeira linha para valorizar o melhor da sua beleza.</p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Card 1 -->
+          <article class="service-card reveal delay-1" onclick="selectServiceAndScroll('Estética capilar')">
+            <div class="service-top">
+              <div class="service-icon-box">💇‍♀️</div>
+              <div class="service-number">01</div>
+              <h3>Estética Capilar</h3>
+              <p>Tratamentos profundos, hidratação, nutrição, corte personalizado e escovas impecáveis.</p>
+              <ul class="service-features">
+                <li><span>✓</span> Cronograma capilar</li>
+                <li><span>✓</span> Hidratação & Reconstrução</li>
+                <li><span>✓</span> Corte e finalização</li>
+              </ul>
+            </div>
+            <div class="service-btn">
+              <span>Agendar este serviço</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="service-card reveal delay-2" onclick="selectServiceAndScroll('Unhas (manicure/pedicure)')">
+            <div class="service-top">
+              <div class="service-icon-box">💅</div>
+              <div class="service-number">02</div>
+              <h3>Unhas & Spa dos Pés</h3>
+              <p>Manicure, pedicure tradicional, esmaltação de alta durabilidade e spa com esfoliação.</p>
+              <ul class="service-features">
+                <li><span>✓</span> Manicure & Pedicure</li>
+                <li><span>✓</span> Cutilagem com acabamento fino</li>
+                <li><span>✓</span> Spa dos pés relaxante</li>
+              </ul>
+            </div>
+            <div class="service-btn">
+              <span>Agendar este serviço</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="service-card reveal delay-3" onclick="selectServiceAndScroll('Sobrancelhas')">
+            <div class="service-top">
+              <div class="service-icon-box">👁️</div>
+              <div class="service-number">03</div>
+              <h3>Design de Sobrancelhas</h3>
+              <p>Harmonização facial respeitando a anatomia dos seus traços para um olhar marcante e natural.</p>
+              <ul class="service-features">
+                <li><span>✓</span> Design estratégico</li>
+                <li><span>✓</span> Aplicação de henna</li>
+                <li><span>✓</span> Alinhamento de fios</li>
+              </ul>
+            </div>
+            <div class="service-btn">
+              <span>Agendar este serviço</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="service-card reveal delay-4" onclick="selectServiceAndScroll('Beleza e estética')">
+            <div class="service-top">
+              <div class="service-icon-box">🌸</div>
+              <div class="service-number">04</div>
+              <h3>Beleza & Estética</h3>
+              <p>Procedimentos complementares para elevar sua autoestima e momentos de relaxamento.</p>
+              <ul class="service-features">
+                <li><span>✓</span> Atendimento personalizado</li>
+                <li><span>✓</span> Cuidados faciais e corporais</li>
+                <li><span>✓</span> Protocolos sob medida</li>
+              </ul>
+            </div>
+            <div class="service-btn">
+              <span>Agendar este serviço</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & ABOUT SECTION -->
+    <section class="experience-section" id="experiencia">
+      <div class="container">
+        <div class="experience-grid">
+          <div class="experience-visual reveal-left">
+            <div class="experience-image-card">
+              <h3>Studios Simone<em>Seu refúgio de bem-estar</em></h3>
+              <p>Criamos um ambiente onde você pode desconectar da rotina agitada de São Paulo e viver um ritual de
+                cuidado autêntico.</p>
+              <div class="experience-tags">
+                <span class="exp-pill">🌿 Conforto Absoluto</span>
+                <span class="exp-pill">☕ Café & Cortesia</span>
+                <span class="exp-pill">✨ Atendimento Calmo</span>
+                <span class="exp-pill">📍 Fácil Acesso</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="experience-content reveal-right">
+            <span class="section-eyebrow">Por que nos escolher</span>
+            <h2
+              style="font-family: var(--font-serif); font-size: clamp(34px, 4vw, 46px); line-height: 1.15; margin-bottom: 24px;">
+              Cada minuto planejado para renovar sua confiança.
+            </h2>
+
+            <div class="diff-list">
+              <div class="diff-item">
+                <div class="diff-icon">⏳</div>
+                <div>
+                  <h4>Hora Marcada Sem Filas</h4>
+                  <p>Respeito total ao seu tempo. Atendimento pontual e dedicado sem correria de salões lotados.</p>
+                </div>
+              </div>
+
+              <div class="diff-item">
+                <div class="diff-icon">💎</div>
+                <div>
+                  <h4>Produtos de Alta Qualidade</h4>
+                  <p>Utilizamos apenas marcas consagradas para garantir resultados visíveis e preservar a saúde dos seus
+                    fios e pele.</p>
+                </div>
+              </div>
+
+              <div class="diff-item">
+                <div class="diff-icon">🤍</div>
+                <div>
+                  <h4>Consultoria com a Simone</h4>
+                  <p>Antes de qualquer procedimento, avaliamos o que melhor se adapta ao seu estilo e desejo de
+                    transformação.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="testimonials-section" id="depoimentos">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Experiência das Clientes</span>
+          <h2>O que dizem sobre nosso espaço</h2>
+          <p>A satisfação de quem confia na dedicação e no carinho da nossa equipe.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <div class="testimonial-card reveal delay-1">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p class="testimonial-text">"O melhor atendimento que já recebi em São Paulo. A Simone é atenciosa demais,
+                e o resultado do meu cabelo foi impecável!"</p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">MS</div>
+              <div class="author-info">
+                <strong>Mariana Silva</strong>
+                <span>Cliente recorrente</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card reveal delay-2">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p class="testimonial-text">"Espaço acolhedor, limpo e super agradável. Minhas unhas e sobrancelhas
+                ficaram perfeitas. Recomendo de olhos fechados!"</p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">CF</div>
+              <div class="author-info">
+                <strong>Camila Ferreira</strong>
+                <span>Cliente há 2 anos</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card reveal delay-3">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p class="testimonial-text">"Atendimento pontual e carinho em cada detalhe. É aquele momento da semana que
+                eu guardo para relaxar de verdade."</p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">RA</div>
+              <div class="author-info">
+                <strong>Renata Almeida</strong>
+                <span>Cliente satisfeita</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKING SECTION -->
+    <section class="booking-section" id="agendamento">
+      <div class="container booking-layout">
+        <div class="booking-info reveal-left">
+          <span class="section-eyebrow">Agendamento Fácil</span>
+          <h2>Vamos agendar o seu momento especial?</h2>
+          <p>
+            Preencha os campos ao lado com as informações desejadas. Ao clicar em continuar, direcionaremos você
+            diretamente para o nosso WhatsApp com os dados organizados para confirmação rápida da equipe.
+          </p>
+          <ul class="booking-perks">
+            <li>
+              <span class="check-icon">✓</span>
+              <span>Resposta ágil da equipe</span>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span>Flexibilidade de dias e horários</span>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span>Nenhum dado é salvo no site (100% privado)</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="form-container reveal-right">
+          <h3 class="form-title">Solicite seu Atendimento</h3>
+          <p class="form-subtitle">Campos marcados com * são obrigatórios</p>
+
+          <form class="booking-form" id="booking-form">
+            <div class="form-group">
+              <label for="customer-name">Seu nome completo *</label>
+              <input id="customer-name" name="name" autocomplete="name" required maxlength="80"
+                placeholder="Como podemos te chamar?">
+            </div>
+
+            <div class="form-group">
+              <label for="customer-phone">Seu WhatsApp / Telefone *</label>
+              <input id="customer-phone" name="phone" type="tel" autocomplete="tel" required maxlength="16"
+                placeholder="(11) 98375-8528">
+            </div>
+
+            <div class="form-group">
+              <label for="service">Serviço desejado *</label>
+              <select id="service" name="service" required>
+                <option value="" selected disabled>Escolha um serviço</option>
+                <option value="Estética capilar">Estética capilar & Tratamentos</option>
+                <option value="Unhas (manicure/pedicure)">Unhas (manicure/pedicure / spa)</option>
+                <option value="Sobrancelhas">Design de Sobrancelhas</option>
+                <option value="Beleza e estética">Beleza e estética geral</option>
+                <option value="Outro serviço">Outro serviço / Consulta personalizada</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="preferred-date">Data de preferência</label>
+              <input id="preferred-date" name="date" type="date">
+            </div>
+
+            <div class="form-group full">
+              <label>Período preferido (opcional)</label>
+              <div class="field-chips" id="period-chips" role="group" aria-label="Período preferido">
+                <button type="button" class="chip" aria-pressed="false" data-p="Manhã">Manhã</button>
+                <button type="button" class="chip" aria-pressed="false" data-p="Tarde">Tarde</button>
+                <button type="button" class="chip" aria-pressed="false" data-p="Noite">Noite</button>
+              </div>
+            </div>
+            <div class="hp-field" aria-hidden="true"><label>Site <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+            <div class="form-group full">
+              <label for="details">Observações ou preferências (opcional)</label>
+              <textarea id="details" name="details" maxlength="300"
+                placeholder="Ex: prefiro no período da tarde, tenho química recente no cabelo, etc."></textarea>
+            </div>
+
+            <!-- Preview em tempo real da mensagem -->
+            <div class="preview-box" id="preview-box">
+              <strong>Prévia da sua mensagem:</strong>
+              <div class="preview-text" id="preview-text">Preencha o formulário para visualizar a mensagem...</div>
+            </div>
+
+            <p class="form-footer-note">Ao clicar abaixo, o WhatsApp abrirá com sua mensagem preenchida para envio à
+              Simone.</p>
+
+            <button class="btn btn-primary btn-submit" type="submit" id="submit-btn">
+              <span>Continuar e Abrir WhatsApp</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Tire Suas Dúvidas</span>
+          <h2>Perguntas Frequentes</h2>
+          <p>Tudo o que você precisa saber antes da sua visita.</p>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Como funciona a confirmação do agendamento?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Ao preencher o formulário, você será direcionada para o WhatsApp do salão. A Simone ou nossa equipe
+                responderá confirmando os horários disponíveis e reservando a sua vaga.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Quais são as formas de pagamento aceitas?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Aceitamos Pix, cartões de crédito e débito das principais bandeiras e pagamento em dinheiro no local.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>É necessário agendar com quanto tempo de antecedência?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Recomendamos agendar com pelo menos 1 a 3 dias de antecedência para garantir seu horário preferido,
+                especialmente para sextas e sábados.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Posso fazer mais de um procedimento no mesmo dia?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Com certeza! Você pode combinar cabelo, unhas e sobrancelhas no mesmo atendimento para otimizar o seu
+                tempo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & LOCATION -->
+    <section class="contact-section" id="localizacao">
+      <div class="container">
+        <div class="contact-card-wrap reveal">
+          <span class="section-eyebrow">Visite Nosso Espaço</span>
+          <h2>Esperamos por você</h2>
+          <p>Localizado em ponto de fácil acesso em São Paulo, pronto para te receber com conforto.</p>
+
+          <div class="contact-info-pills">
+            <div class="info-pill">
+              <span>📍</span>
+              <span>Rua Antonio de Alencar, 213 · São Paulo, SP</span>
+            </div>
+            <div class="info-pill">
+              <span>💬</span>
+              <a href="https://wa.me/5511983758528" target="_blank" rel="noopener noreferrer">WhatsApp: (11)
+                98375-8528</a>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
+            <a class="btn btn-primary"
+              href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Antonio+de+Alencar+213%2C+S%C3%A3o+Paulo"
+              target="_blank" rel="noopener noreferrer">
+              <span>Abrir no Google Maps</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="https://wa.me/5511983758528" target="_blank" rel="noopener noreferrer">
+              <span>Falar no WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-brand">Studios e Salão de Beleza Simone</div>
+      <div class="footer-links">
+        <a href="#inicio">Início</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#experiencia">Espaço</a>
+        <a href="#agendamento">Agendamento</a>
+        <a href="#localizacao">Localização</a>
+      </div>
+      <p class="footer-copy">
+        © 2026 Studios e Salão de Beleza Simone · Rua Antonio de Alencar, 213, São Paulo · Todos os direitos reservados. · 
+        <a href="admin.html" style="text-decoration: underline; opacity: 0.7;">Painel da Simone 🔒</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a class="whatsapp-float" href="https://wa.me/5511983758528" target="_blank" rel="noopener noreferrer"
+    aria-label="Falar conosco no WhatsApp">
+    <span class="online-indicator" aria-hidden="true"></span>
+    <svg class="wa-icon-svg" viewBox="0 0 24 24">
+      <path
+        d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.78 14.07c-.24.67-1.39 1.29-1.93 1.37-.5.08-1.14.12-3.67-.93-3.23-1.34-5.32-4.63-5.48-4.84-.16-.21-1.3-1.73-1.3-3.3s.82-2.35 1.11-2.67c.29-.32.64-.4 86-.4.22 0 .43.01.62.02.2.01.46-.07.72.55.26.62.9 2.19.98 2.35.08.16.13.35.03.56-.1.21-.16.34-.31.52-.16.18-.33.4-.47.54-.16.16-.33.34-.14.66.19.32.85 1.4 1.82 2.27 1.26 1.12 2.32 1.47 2.64 1.63.32.16.51.14.7-.08.19-.22.82-.96 1.04-1.29.22-.33.45-.27.75-.16.31.11 1.95.92 2.29 1.09.34.17.56.25.64.39.09.14.09.82-.15 1.49z" />
+    </svg>
+    <span class="wa-label">Atendimento WhatsApp</span>
+  </a>
+
+  <!-- SUPABASE CLIENT & CONFIG -->
+  <a class="fab-wa" href="https://wa.me/5511983758528" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.2 1.6 6L0 24l6.3-1.6a11.9 11.9 0 0 0 5.7 1.5c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.5zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 1 1 12 21.8zm5.4-7.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+  </a>
+  <button class="to-top" id="to-top" aria-label="Voltar ao topo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <div class="mobile-cta">
+    <a class="btn btn-primary" href="#agendamento">Agendar</a>
+    <a class="btn btn-secondary" href="https://wa.me/5511983758528" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+
+  <!-- SCRIPTS -->
+  <script>
+    const whatsappNumber = "5511983758528";
+    // ===== Upgrades v2 =====
+    function showToast(msg) {
+      const t = document.querySelector("#toast"); t.textContent = msg; t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3200);
+    }
+    document.querySelectorAll("#period-chips .chip").forEach((c) => c.addEventListener("click", () => {
+      const on = c.getAttribute("aria-pressed") === "true";
+      document.querySelectorAll("#period-chips .chip").forEach((x) => x.setAttribute("aria-pressed", "false"));
+      c.setAttribute("aria-pressed", String(!on));
+    }));
+    const toTop = document.querySelector("#to-top");
+    window.addEventListener("scroll", () => toTop.classList.toggle("show", window.scrollY > 700), { passive: true });
+    toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    const bookingForm = document.querySelector("#booking-form");
+    const nameInput = document.querySelector("#customer-name");
+    const phoneInput = document.querySelector("#customer-phone");
+    const serviceSelect = document.querySelector("#service");
+    const preferredDate = document.querySelector("#preferred-date");
+    const detailsInput = document.querySelector("#details");
+    const previewText = document.querySelector("#preview-text");
+    const formStatus = document.querySelector("#form-status");
+    const header = document.querySelector("#main-header");
+    const scrollProgress = document.querySelector("#scroll-progress");
+
+    // Configurar data mínima (hoje)
+    const localDate = new Date();
+    localDate.setMinutes(localDate.getMinutes() - localDate.getTimezoneOffset());
+    preferredDate.min = localDate.toISOString().slice(0, 10);
+
+    // Scroll Progress & Header effect
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      scrollProgress.style.width = scrolled + "%";
+
+      if (winScroll > 40) {
+        header.classList.add("scrolled");
+      } else {
+        header.classList.remove("scrolled");
+      }
+    });
+
+    // Mobile Menu Toggle
+    const mobileToggle = document.querySelector("#mobile-toggle");
+    const navMenu = document.querySelector("#nav-menu");
+
+    mobileToggle.addEventListener("click", () => {
+      const isOpen = navMenu.classList.toggle("open");
+      mobileToggle.setAttribute("aria-expanded", isOpen);
+    });
+
+    // Fechar menu mobile ao clicar em um link
+    navMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navMenu.classList.remove("open");
+        mobileToggle.setAttribute("aria-expanded", false);
+      });
+    });
+
+    // Máscara de telefone interativa (XX) XXXXX-XXXX
+    phoneInput.addEventListener("input", (e) => {
+      let x = e.target.value.replace(/\D/g, '').match(/(\d{0,2})(\d{0,5})(\d{0,4})/);
+      e.target.value = !x[2] ? x[1] : '(' + x[1] + ') ' + x[2] + (x[3] ? '-' + x[3] : '');
+      updatePreview();
+    });
+
+    // Atualização da Prévia da Mensagem
+    function updatePreview() {
+      const name = nameInput.value.trim() || "[Seu Nome]";
+      const phone = phoneInput.value.trim() || "[Seu Telefone]";
+      const service = serviceSelect.value || "[Serviço Desejado]";
+      const date = preferredDate.value ? formatDate(preferredDate.value) : "A combinar";
+      const details = detailsInput.value.trim();
+
+      let msg = `Olá Simone! Gostaria de solicitar um agendamento no salão:\n\n` +
+        `• Nome: ${name}\n` +
+        `• Telefone: ${phone}\n` +
+        `• Serviço: ${service}\n` +
+        `• Preferência de data: ${date}`;
+      if (details) {
+        msg += `\n• Observações: ${details}`;
+      }
+
+      previewText.textContent = msg;
+    }
+
+    function formatDate(val) {
+      const parts = val.split("-");
+      if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
+      return val;
+    }
+
+    [nameInput, serviceSelect, preferredDate, detailsInput].forEach(elem => {
+      elem.addEventListener("input", updatePreview);
+      elem.addEventListener("change", updatePreview);
+    });
+
+    // Função de selecionar serviço pelo card
+    function selectServiceAndScroll(serviceVal) {
+      if (serviceSelect) {
+        serviceSelect.value = serviceVal;
+        updatePreview();
+      }
+      const agendamento = document.querySelector("#agendamento");
+      if (agendamento) {
+        agendamento.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => {
+          nameInput.focus();
+        }, 600);
+      }
+    }
+
+    // Submissão do Formulário de Agendamento com salvamento no Supabase
+    bookingForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!bookingForm.reportValidity()) return;
+      if (new FormData(bookingForm).get("website")) return; // honeypot (bots)
+      const last = Number(localStorage.getItem("studio_last_submit") || 0);
+      if (Date.now() - last < 30000) { showToast("Aguarde alguns segundos antes de enviar novamente."); return; }
+      localStorage.setItem("studio_last_submit", String(Date.now()));
+
+      const submitBtn = document.querySelector("#submit-btn");
+      const originalBtnHtml = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<span>Registrando agendamento...</span>`;
+
+      const formData = new FormData(bookingForm);
+      const name = formData.get("name").trim();
+      const phone = formData.get("phone").trim();
+      const service = formData.get("service");
+      const dateVal = formData.get("date");
+      const dateFormatted = dateVal ? formatDate(dateVal) : "A combinar com o salão";
+      const period = document.querySelector('#period-chips .chip[aria-pressed="true"]')?.dataset.p || "";
+      const details = [period ? `Período: ${period}` : "", (formData.get("details") || "").trim()].filter(Boolean).join(" · ");
+
+      // Registro para o banco de dados
+      const newRecord = {
+        id: Date.now(),
+        nome: name,
+        telefone: phone,
+        servico: service,
+        data_preferencia: dateVal || null,
+        observacoes: details || null,
+        status: "Pendente",
+        criado_em: new Date().toISOString()
+      };
+
+      // 1. Salvar no Supabase se o cliente estiver configurado
+      const client = getSupabaseClient();
+      if (client) {
+        try {
+          const { error } = await client.from('agendamentos').insert([{
+            nome: newRecord.nome,
+            telefone: newRecord.telefone,
+            servico: newRecord.servico,
+            data_preferencia: newRecord.data_preferencia,
+            observacoes: newRecord.observacoes,
+            status: 'Pendente'
+          }]);
+          if (error) console.warn("Aviso ao salvar no Supabase:", error);
+        } catch (err) {
+          console.warn("Falha de rede Supabase:", err);
+        }
+      }
+
+      // 2. Sempre manter um backup local no navegador
+      try {
+        const localList = JSON.parse(localStorage.getItem('studio_local_appointments') || '[]');
+        localList.unshift(newRecord);
+        localStorage.setItem('studio_local_appointments', JSON.stringify(localList));
+      } catch (e) {
+        console.warn("Falha no armazenamento local:", e);
+      }
+
+      // 3. Montar mensagem formatada e abrir o WhatsApp
+      const message = [
+        "Olá Simone! Gostaria de solicitar um agendamento no Studios e Salão de Beleza Simone.",
+        "",
+        `✨ Nome: ${name}`,
+        `📱 Telefone: ${phone}`,
+        `💆‍♀️ Serviço: ${service}`,
+        `📅 Data sugerida: ${dateFormatted}`,
+        details ? `📝 Observações: ${details}` : ""
+      ].filter(Boolean).join("\n");
+
+      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+      
+      submitBtn.innerHTML = `<span>✓ Agendado! Abrindo WhatsApp...</span>`;
+      formStatus.textContent = "Agendamento registrado no sistema com sucesso! Abrindo o WhatsApp...";
+
+      setTimeout(() => {
+        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
+      }, 700);
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll(".faq-question").forEach(button => {
+      button.addEventListener("click", () => {
+        const item = button.parentElement;
+        const answer = item.querySelector(".faq-answer");
+        const isActive = item.classList.contains("active");
+
+        // Fechar outros itens
+        document.querySelectorAll(".faq-item").forEach(other => {
+          if (other !== item) {
+            other.classList.remove("active");
+            other.querySelector(".faq-answer").style.maxHeight = null;
+          }
+        });
+
+        if (isActive) {
+          item.classList.remove("active");
+          answer.style.maxHeight = null;
+        } else {
+          item.classList.add("active");
+          answer.style.maxHeight = answer.scrollHeight + 30 + "px";
+        }
+      });
+    });
+
+    // Scroll Reveal com Intersection Observer
+    const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      root: null,
+      threshold: 0.12,
+      rootMargin: "0px 0px -40px 0px"
+    });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+    updatePreview();
+  </script>
+</body>
+
+</html>

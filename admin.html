@@ -515,8 +515,8 @@
     // Modal Configuração Supabase
     [btnOpenConfig, btnBannerConfig].forEach(btn => {
       btn.addEventListener("click", () => {
-        cfgUrl.value = localStorage.getItem('STUDIO_SUPABASE_URL') || "";
-        cfgKey.value = localStorage.getItem('STUDIO_SUPABASE_ANON_KEY') || "";
+        cfgUrl.value = localStorage.getItem('STUDIO_SUPABASE_URL') || SUPABASE_CONFIG.url;
+        cfgKey.value = localStorage.getItem('STUDIO_SUPABASE_ANON_KEY') || SUPABASE_CONFIG.anonKey;
         configModal.classList.add("open");
       });
     });

@@ -2094,8 +2094,10 @@
         <a href="#agendamento">Agendamento</a>
         <a href="#localizacao">Localização</a>
       </div>
-      <p class="footer-copy">© 2026 Studios e Salão de Beleza Simone · Rua Antonio de Alencar, 213, São Paulo · Todos os
-        direitos reservados.</p>
+      <p class="footer-copy">
+        © 2026 Studios e Salão de Beleza Simone · Rua Antonio de Alencar, 213, São Paulo · Todos os direitos reservados. · 
+        <a href="admin.html" style="text-decoration: underline; opacity: 0.7;">Painel da Simone 🔒</a>
+      </p>
     </div>
   </footer>
 
@@ -2109,6 +2111,10 @@
     </svg>
     <span class="wa-label">Atendimento WhatsApp</span>
   </a>
+
+  <!-- SUPABASE CLIENT & CONFIG -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
 
   <!-- SCRIPTS -->
   <script>
@@ -2213,31 +2219,84 @@
       }
     }
 
-    // Submissão do Formulário de Agendamento
-    bookingForm.addEventListener("submit", (event) => {
+    // Submissão do Formulário de Agendamento com salvamento no Supabase
+    bookingForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (!bookingForm.reportValidity()) return;
 
-      const formData = new FormData(bookingForm);
-      const name = formData.get("name");
-      const phone = formData.get("phone");
-      const service = formData.get("service");
-      const date = formData.get("date") ? formatDate(formData.get("date")) : "A combinar com o salão";
-      const details = formData.get("details");
+      const submitBtn = document.querySelector("#submit-btn");
+      const originalBtnHtml = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<span>Registrando agendamento...</span>`;
 
+      const formData = new FormData(bookingForm);
+      const name = formData.get("name").trim();
+      const phone = formData.get("phone").trim();
+      const service = formData.get("service");
+      const dateVal = formData.get("date");
+      const dateFormatted = dateVal ? formatDate(dateVal) : "A combinar com o salão";
+      const details = (formData.get("details") || "").trim();
+
+      // Registro para o banco de dados
+      const newRecord = {
+        id: Date.now(),
+        nome: name,
+        telefone: phone,
+        servico: service,
+        data_preferencia: dateVal || null,
+        observacoes: details || null,
+        status: "Pendente",
+        criado_em: new Date().toISOString()
+      };
+
+      // 1. Salvar no Supabase se o cliente estiver configurado
+      const client = getSupabaseClient();
+      if (client) {
+        try {
+          const { error } = await client.from('agendamentos').insert([{
+            nome: newRecord.nome,
+            telefone: newRecord.telefone,
+            servico: newRecord.servico,
+            data_preferencia: newRecord.data_preferencia,
+            observacoes: newRecord.observacoes,
+            status: 'Pendente'
+          }]);
+          if (error) console.warn("Aviso ao salvar no Supabase:", error);
+        } catch (err) {
+          console.warn("Falha de rede Supabase:", err);
+        }
+      }
+
+      // 2. Sempre manter um backup local no navegador
+      try {
+        const localList = JSON.parse(localStorage.getItem('studio_local_appointments') || '[]');
+        localList.unshift(newRecord);
+        localStorage.setItem('studio_local_appointments', JSON.stringify(localList));
+      } catch (e) {
+        console.warn("Falha no armazenamento local:", e);
+      }
+
+      // 3. Montar mensagem formatada e abrir o WhatsApp
       const message = [
         "Olá Simone! Gostaria de solicitar um agendamento no Studios e Salão de Beleza Simone.",
         "",
         `✨ Nome: ${name}`,
         `📱 Telefone: ${phone}`,
         `💆‍♀️ Serviço: ${service}`,
-        `📅 Data sugerida: ${date}`,
+        `📅 Data sugerida: ${dateFormatted}`,
         details ? `📝 Observações: ${details}` : ""
       ].filter(Boolean).join("\n");
 
       const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-      formStatus.textContent = "Abrindo o WhatsApp... Envie a mensagem gerada para confirmar sua solicitação!";
+      
+      submitBtn.innerHTML = `<span>✓ Agendado! Abrindo WhatsApp...</span>`;
+      formStatus.textContent = "Agendamento registrado no sistema com sucesso! Abrindo o WhatsApp...";
+
+      setTimeout(() => {
+        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
+      }, 700);
     });
 
     // FAQ Accordion

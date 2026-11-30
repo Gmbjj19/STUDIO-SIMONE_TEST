@@ -1,35 +1,35 @@
 # 🌿 Studios e Salão de Beleza Simone
 
-> Website oficial e institucional do **Studios e Salão de Beleza Simone**, localizado em São Paulo. Desenvolvido com foco em estética editorial de luxo, animações imersivas e conversão direta via WhatsApp.
+> Website oficial e institucional do **Studios e Salão de Beleza Simone**, em São Paulo. Desenvolvido com foco em estética editorial de luxo, animações imersivas, agendamento via WhatsApp, banco de dados em nuvem (**Supabase PostgreSQL**) e Painel Administrativo para gestão de atendimentos.
 
 ---
 
 ## 🌟 Demonstração & Destaques
 
 - **✨ Visual Imersivo & Sofisticado**: Tipografia elegante (*Cormorant Garamond* & *Plus Jakarta Sans*), iluminação ambiente difusa (*ambient glow*) e design clean e moderno.
-- **⚡ 100% Responsivo & Leve**: Criado com HTML5, CSS3 e JavaScript puro (Vanilla), sem dependência de frameworks pesados, garantindo carregamento instantâneo e 60 FPS.
-- **📱 Integração Direta com WhatsApp**: Formulário de solicitação de agendamento que gera uma mensagem personalizada e direciona a cliente diretamente para a confirmação de horário via WhatsApp.
-- **👁️ Prévia em Tempo Real**: À medida que a cliente digita, visualiza uma prévia exata do texto que será enviado.
-- **🔢 Máscara Automática de Telefone**: Formatação em tempo real no formato `(11) 98375-8528`.
+- **⚡ 100% Responsivo & Leve**: Criado com HTML5, CSS3 e JavaScript puro (Vanilla), sem frameworks pesados, garantindo carregamento instantâneo e 60 FPS.
+- **🗄️ Banco de Dados em Nuvem (Supabase)**: Cada agendamento solicitado é gravado automaticamente no PostgreSQL da nuvem e em backup local.
+- **🔒 Painel Administrativo da Simone (`admin.html`)**:
+  - Tela protegida por senha para a Simone gerenciar seus agendamentos.
+  - Indicadores em tempo real (Total, Pendentes, Confirmados, Atendidos).
+  - Botão de 1 clique para abrir conversa com o cliente no WhatsApp.
+  - Alteração de status dos agendamentos (*Pendente*, *Confirmado*, *Atendido*, *Cancelado*).
+  - Exportação da lista de clientes para planilha CSV (Excel).
+  - Configuração visual das chaves do Supabase diretamente pelo painel.
+- **📱 Integração Direta com WhatsApp**: Formulário com mensagem personalizada e prévia dinâmica em tempo real.
+- **🔢 Máscara Automática de Telefone**: Formatação automática no padrão `(11) 98375-8528`.
 - **📅 Bloqueio Inteligente de Datas**: Não permite a seleção de datas passadas no agendamento.
 - **💡 Seleção Rápida de Serviços**: Botão nos cartões de serviços que rola suavemente até o formulário e pré-seleciona a especialidade desejada.
 - **❓ FAQ Interativo**: Sanfona (*accordion*) animada com respostas às dúvidas mais frequentes.
-- **♿ Acessibilidade**: Suporte nativo a leitores de tela e respeito à preferência de redução de movimento (`prefers-reduced-motion`).
+- **♿ Acessibilidade**: Suporte a leitores de tela e respeito à preferência de redução de movimento (`prefers-reduced-motion`).
 
 ---
 
 ## 🛠️ Tecnologias Utilizadas
 
-- **HTML5 Semântico**: Estruturação acessível com tags `header`, `nav`, `main`, `section`, `article` e `footer`.
-- **CSS3 Moderno**:
-  - Variáveis CSS (Custom Properties)
-  - Grid & Flexbox para layouts fluidos
-  - Gradientes e sombras suaves (*glassmorphism* e *glow effects*)
-  - Animações CSS com `@keyframes` e transições cúbicas
-- **JavaScript (ES6+)**:
-  - `IntersectionObserver` para animações de revelação suave durante a rolagem (*Scroll Reveal*)
-  - Manipulação de DOM para accordion, menu mobile e sincronização de formulário
-  - Validação nativa e formatação de dados em tempo real
+- **HTML5 & CSS3 Moderno**: Grid, Flexbox, Glassmorphism, Variáveis CSS e Animações com Keyframes.
+- **JavaScript (ES6+)**: Intersection Observer para Scroll Reveal, manipulação de estado, formatação dinâmica de strings e chamadas assíncronas via `fetch`/SDK.
+- **Banco de Dados**: **Supabase (PostgreSQL)** com Row Level Security (RLS) habilitado.
 
 ---
 
@@ -37,36 +37,52 @@
 
 ```text
 MEU_PRIMEIRO_SITE/
-├── index.html        # Página principal com todo o código estruturado, estilizado e scripts
-├── README.md         # Documentação completa do projeto
-└── .gitignore        # Arquivos ignorados pelo controle de versão
+├── index.html            # Site público com animações e formulário de agendamento
+├── admin.html            # Painel administrativo da Simone com senha e tabela de clientes
+├── supabase-config.js    # Conexão e credenciais do banco Supabase
+├── supabase-schema.sql   # Código SQL pronto para criar a tabela e regras no Supabase
+├── README.md             # Documentação completa do projeto
+└── .gitignore            # Arquivos ignorados pelo controle de versão
 ```
 
 ---
 
-## 🚀 Como Executar Localmente
+## ⚡ Como Conectar o Supabase em 3 Passos:
 
-1. Clone este repositório ou faça o download dos arquivos:
-   ```bash
-   git clone https://github.com/SEU-USUARIO/meu-primeiro-site.git
-   ```
-2. Navegue até a pasta do projeto:
-   ```bash
-   cd meu-primeiro-site
-   ```
-3. Abra o arquivo `index.html` em qualquer navegador web (Chrome, Edge, Firefox, Safari).
+1. **Criar o Projeto no Supabase**:
+   - Acesse [supabase.com](https://supabase.com) e crie uma conta gratuita (pode entrar com seu próprio GitHub).
+   - Clique em **New Project**, dê o nome de `studios-simone` e defina uma senha para o banco.
+
+2. **Criar a Tabela no Banco**:
+   - No menu lateral do Supabase, vá em **SQL Editor**.
+   - Clique em **New Query**, cole todo o conteúdo do arquivo [`supabase-schema.sql`](./supabase-schema.sql) e clique em **Run**.
+   - A tabela `agendamentos` com todas as permissões de segurança estará criada!
+
+3. **Conectar ao Site**:
+   - No menu lateral do Supabase, vá em **Project Settings** > **API**.
+   - Copie o **Project URL** e o **anon public key**.
+   - Abra o arquivo `admin.html` (ou acesse pelo navegador), clique no botão **⚙️ Conexão Supabase** e cole a URL e a Chave.
+   - Pronto! O site público e o painel administrativo já estarão salvando e sincronizando tudo no banco de dados na nuvem!
+
+---
+
+## 🔐 Acesso ao Painel Administrativo
+
+- **Arquivo**: `admin.html`
+- **Senha padrão inicial**: `simone2026`
+- **Acesso online**: `https://gmbjj19.github.io/STUDIO-SIMONE_TEST/admin.html`
 
 ---
 
 ## 🌐 Publicação no GitHub Pages
 
-Para colocar o site no ar gratuitamente pelo GitHub:
+Para colocar o site no ar pelo GitHub:
 
-1. Acesse o repositório no seu GitHub.
-2. Vá em **Settings** (Configurações) > **Pages** (no menu lateral esquerdo).
-3. Na seção **Branch**, selecione a branch `main` (ou `master`) e a pasta `/ (root)`.
-4. Clique em **Save**.
-5. Em poucos instantes, o GitHub fornecerá o link público do seu site (ex: `https://seu-usuario.github.io/meu-primeiro-site/`).
+1. Acesse **[Settings > Pages](https://github.com/Gmbjj19/STUDIO-SIMONE_TEST/settings/pages)**.
+2. Em **Branch**, selecione `main` e a pasta `/ (root)`.
+3. Clique em **Save**.
+4. Em 1 minuto, seu site estará disponível no endereço:
+   👉 **`https://gmbjj19.github.io/STUDIO-SIMONE_TEST/`**
 
 ---
 

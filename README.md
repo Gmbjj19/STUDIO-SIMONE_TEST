@@ -25,21 +25,52 @@
 
 ```text
 MEU_PRIMEIRO_SITE/
-├── index.html              # Página inicial e agendamento
-├── servicos.html           # Catálogo de tratamentos e montador de combos
-├── galeria.html            # Portfólio, Lightbox e comparador Antes/Depois
-├── sobre.html              # História, horários ao vivo e mapa interativo
-├── admin.html              # Painel administrativo CRM responsivo
-├── assets/
-│   ├── css/app.css         # Estilos compartilhados, PWA tab bar e animações
-│   ├── js/app.js           # Shell do app, toasts, máscaras e Service Worker
-│   └── icons/icon.svg      # Ícone vetorial do aplicativo
-├── manifest.webmanifest    # Configuração PWA para instalação no celular
-├── sw.js                   # Service Worker para carregamento rápido/offline
-├── supabase-config.js      # Conexão com o banco Supabase
-├── supabase-schema.sql     # SQL de criação da tabela e políticas RLS
-└── README.md               # Documentação do projeto
+├── index.html            # Site público com animações e formulário de agendamento
+├── admin.html            # Painel administrativo da Simone com senha e tabela de clientes
+├── supabase-config.js    # Conexão e credenciais do banco Supabase
+├── supabase-schema.sql   # Código SQL pronto para criar a tabela e regras no Supabase
+├── README.md             # Documentação completa do projeto
+└── .gitignore            # Arquivos ignorados pelo controle de versão
 ```
+
+---
+
+## ⚡ Como Conectar o Supabase em 3 Passos:
+
+1. **Criar o Projeto no Supabase**:
+   - Acesse [supabase.com](https://supabase.com) e crie uma conta gratuita (pode entrar com seu próprio GitHub).
+   - Clique em **New Project**, dê o nome de `studios-simone` e defina uma senha para o banco.
+
+2. **Criar a Tabela no Banco**:
+   - No menu lateral do Supabase, vá em **SQL Editor**.
+   - Clique em **New Query**, cole todo o conteúdo do arquivo [`supabase-schema.sql`](./supabase-schema.sql) e clique em **Run**.
+   - A tabela `agendamentos` com todas as permissões de segurança estará criada!
+
+3. **Conectar ao Site**:
+   - No menu lateral do Supabase, vá em **Project Settings** > **API**.
+   - Copie o **Project URL** e o **anon public key**.
+   - Abra o arquivo `admin.html` (ou acesse pelo navegador), clique no botão **⚙️ Conexão Supabase** e cole a URL e a Chave.
+   - Pronto! O site público e o painel administrativo já estarão salvando e sincronizando tudo no banco de dados na nuvem!
+
+---
+
+## 🔐 Acesso ao Painel Administrativo
+
+- **Arquivo**: `admin.html`
+- **Senha padrão inicial**: `simone2026`
+- **Acesso online**: `https://gmbjj19.github.io/STUDIO-SIMONE_TEST/admin.html`
+
+---
+
+## 🌐 Publicação no GitHub Pages
+
+Para colocar o site no ar pelo GitHub:
+
+1. Acesse **[Settings > Pages](https://github.com/Gmbjj19/STUDIO-SIMONE_TEST/settings/pages)**.
+2. Em **Branch**, selecione `main` e a pasta `/ (root)`.
+3. Clique em **Save**.
+4. Em 1 minuto, seu site estará disponível no endereço:
+   👉 **`https://gmbjj19.github.io/STUDIO-SIMONE_TEST/`**
 
 ---
 

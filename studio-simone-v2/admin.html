@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel Administrativo | Studios e Salão de Beleza Simone</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Supabase JS Client via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+
+  <style>
+    :root {
+      --bg: #F8F5F0;
+      --card-bg: #FFFFFF;
+      --ink: #22201D;
+      --muted: #6E6961;
+      --olive: #5A6B48;
+      --olive-dark: #2F3B25;
+      --gold: #C5A46D;
+      --sand: #E6DFD3;
+      --success: #28a745;
+      --warning: #ffc107;
+      --danger: #dc3545;
+      --radius: 12px;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* Top Bar */
+    .admin-header {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--sand);
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--olive-dark);
+    }
+    .brand-badge {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: rgba(197, 164, 109, 0.2);
+      color: var(--olive-dark);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: var(--olive-dark);
+      color: #FFF;
+    }
+    .btn-primary:hover {
+      background: var(--olive);
+    }
+    .btn-outline {
+      background: #FFF;
+      border-color: var(--sand);
+      color: var(--ink);
+    }
+    .btn-outline:hover {
+      background: #FAF7F2;
+      border-color: var(--gold);
+    }
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+    .btn-whatsapp {
+      background: #25D366;
+      color: #FFF;
+      border-radius: 6px;
+    }
+    .btn-whatsapp:hover {
+      background: #1ebc59;
+    }
+
+    /* Container */
+    .admin-container {
+      max-width: 1200px;
+      width: calc(100% - 48px);
+      margin: 32px auto;
+      flex: 1;
+    }
+
+    /* Auth Screen */
+    .auth-card {
+      max-width: 420px;
+      margin: 80px auto;
+      background: #FFF;
+      padding: 40px;
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+      border: 1px solid var(--sand);
+      text-align: center;
+    }
+    .auth-card h2 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      margin-bottom: 8px;
+      color: var(--olive-dark);
+    }
+    .auth-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .auth-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--sand);
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    .auth-input:focus {
+      outline: none;
+      border-color: var(--olive);
+    }
+
+    /* KPI Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .stat-card {
+      background: #FFF;
+      border-radius: var(--radius);
+      padding: 22px;
+      border: 1px solid var(--sand);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+      display: flex;
+      flex-direction: column;
+    }
+    .stat-card span.label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+    .stat-card strong.value {
+      font-family: var(--font-serif);
+      font-size: 34px;
+      color: var(--olive-dark);
+      line-height: 1;
+    }
+
+    /* Main Table Card */
+    .table-card {
+      background: #FFF;
+      border-radius: var(--radius);
+      border: 1px solid var(--sand);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+      overflow: hidden;
+    }
+    .table-toolbar {
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--sand);
+    }
+    .search-input {
+      min-width: 280px;
+      padding: 10px 14px;
+      border: 1px solid var(--sand);
+      border-radius: 8px;
+      font-size: 13.5px;
+    }
+    .filters-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .filter-btn {
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--sand);
+      background: #FFF;
+      font-size: 12.5px;
+      cursor: pointer;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .filter-btn.active {
+      background: var(--olive-dark);
+      color: #FFF;
+      border-color: var(--olive-dark);
+    }
+
+    /* Table */
+    .table-responsive {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13.5px;
+    }
+    thead th {
+      background: #FAF7F2;
+      padding: 14px 20px;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--sand);
+    }
+    tbody td {
+      padding: 16px 20px;
+      border-bottom: 1px solid #F0ECE4;
+      vertical-align: middle;
+    }
+    tbody tr:hover {
+      background: #FDFBF8;
+    }
+
+    /* Badges */
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .status-pendente { background: #fff3cd; color: #856404; }
+    .status-confirmado { background: #d4edda; color: #155724; }
+    .status-atendido { background: #d1ecf1; color: #0c5460; }
+    .status-cancelado { background: #f8d7da; color: #721c24; }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      display: none;
+      place-items: center;
+      z-index: 1000;
+    }
+    .modal-overlay.open {
+      display: grid;
+    }
+    .modal-card {
+      background: #FFF;
+      width: min(540px, calc(100% - 32px));
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .modal-card h3 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      margin-bottom: 12px;
+      color: var(--olive-dark);
+    }
+
+    /* Config Alert Box */
+    .config-banner {
+      background: #FFF8E7;
+      border: 1px solid #FFE08A;
+      border-radius: 8px;
+      padding: 14px 20px;
+      margin-bottom: 24px;
+      font-size: 13.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .table-toolbar { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="admin-header">
+    <div class="brand-title">
+      <span>Studios Simone</span>
+      <span class="brand-badge">Painel de Agendamentos</span>
+    </div>
+    <div class="header-actions">
+      <a href="index.html" class="btn btn-outline btn-sm">← Ver Site</a>
+      <button class="btn btn-outline btn-sm" id="btn-open-config">⚙️ Conexão Supabase</button>
+      <button class="btn btn-primary btn-sm" id="btn-logout" style="display: none;">Sair</button>
+    </div>
+  </header>
+
+  <!-- Login Card (Proteção por senha) -->
+  <div id="auth-screen">
+    <div class="auth-card">
+      <h2>Acesso Administrativo</h2>
+      <p>Entre com o e-mail e a senha da Simone para acessar os agendamentos.</p>
+      <input type="email" id="admin-email" class="auth-input" placeholder="E-mail" autocomplete="username" style="margin-bottom:10px">
+      <input type="password" id="admin-pass" class="auth-input" placeholder="Senha de acesso" autocomplete="current-password">
+      <button class="btn btn-primary" style="width: 100%; justify-content: center;" id="btn-login">Entrar no Painel</button>
+      <p id="auth-error" style="color: var(--danger); font-size: 12px; margin-top: 12px; display: none;">E-mail ou senha incorretos.</p>
+    </div>
+  </div>
+
+  <!-- Dashboard Principal -->
+  <main class="admin-container" id="dashboard-screen" style="display: none;">
+    
+    <!-- Banner de Status do Supabase -->
+    <div class="config-banner" id="status-banner">
+      <div>
+        <strong id="status-title">Conexão com Banco de Dados</strong>
+        <p id="status-desc" style="color: #6c5a20; font-size: 12.5px;">Verificando credenciais do Supabase...</p>
+      </div>
+      <button class="btn btn-outline btn-sm" id="btn-banner-config">Configurar Chaves</button>
+    </div>
+
+    <!-- Estatísticas -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="label">Total de Agendamentos</span>
+        <strong class="value" id="stat-total">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="label">Pendentes</span>
+        <strong class="value" id="stat-pendentes" style="color: #c98800;">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="label">Confirmados</span>
+        <strong class="value" id="stat-confirmados" style="color: var(--success);">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="label">Atendidos</span>
+        <strong class="value" id="stat-atendidos" style="color: var(--olive);">0</strong>
+      </div>
+    </section>
+
+    <!-- Tabela de Agendamentos -->
+    <div class="table-card">
+      <div class="table-toolbar">
+        <input type="text" id="search-input" class="search-input" placeholder="🔍 Buscar por cliente, telefone ou serviço...">
+        
+        <div class="filters-group">
+          <button class="filter-btn active" data-filter="todos">Todos</button>
+          <button class="filter-btn" data-filter="Pendente">Pendentes</button>
+          <button class="filter-btn" data-filter="Confirmado">Confirmados</button>
+          <button class="filter-btn" data-filter="Atendido">Atendidos</button>
+          <button class="btn btn-outline btn-sm" id="btn-export-csv">📥 Exportar CSV</button>
+          <button class="btn btn-primary btn-sm" id="btn-refresh">🔄 Atualizar</button>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Data Registro</th>
+              <th>Cliente</th>
+              <th>Telefone / WhatsApp</th>
+              <th>Serviço Desejado</th>
+              <th>Data Preferida</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="appointments-tbody">
+            <tr>
+              <td colspan="7" style="text-align: center; padding: 40px; color: var(--muted);">
+                Carregando agendamentos...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal de Configuração do Supabase -->
+  <div class="modal-overlay" id="config-modal">
+    <div class="modal-card">
+      <h3>Configuração do Banco de Dados Supabase</h3>
+      <p style="color: var(--muted); font-size: 13.5px; margin-bottom: 20px;">
+        Insira a URL e a Anon Key do seu projeto Supabase para salvar e sincronizar os agendamentos na nuvem.
+      </p>
+
+      <div style="display: grid; gap: 14px; margin-bottom: 20px;">
+        <div>
+          <label style="font-size: 12px; font-weight: 600;">Supabase Project URL</label>
+          <input type="text" id="cfg-url" class="auth-input" placeholder="https://xyzcompany.supabase.co" style="margin-top: 6px;">
+        </div>
+        <div>
+          <label style="font-size: 12px; font-weight: 600;">Supabase Anon Key (Chave Pública)</label>
+          <input type="text" id="cfg-key" class="auth-input" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpX..." style="margin-top: 6px;">
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button class="btn btn-outline" id="btn-close-modal">Cancelar</button>
+        <button class="btn btn-primary" id="btn-save-config">Salvar Configuração</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentFilter = "todos";
+    let appointmentsList = [];
+
+    // Elementos DOM
+    const authScreen = document.querySelector("#auth-screen");
+    const dashboardScreen = document.querySelector("#dashboard-screen");
+    const adminPass = document.querySelector("#admin-pass");
+    const btnLogin = document.querySelector("#btn-login");
+    const authError = document.querySelector("#auth-error");
+    const btnLogout = document.querySelector("#btn-logout");
+    const appointmentsTbody = document.querySelector("#appointments-tbody");
+    const searchInput = document.querySelector("#search-input");
+    const configModal = document.querySelector("#config-modal");
+    const btnOpenConfig = document.querySelector("#btn-open-config");
+    const btnBannerConfig = document.querySelector("#btn-banner-config");
+    const btnCloseModal = document.querySelector("#btn-close-modal");
+    const btnSaveConfig = document.querySelector("#btn-save-config");
+    const cfgUrl = document.querySelector("#cfg-url");
+    const cfgKey = document.querySelector("#cfg-key");
+    const statusBanner = document.querySelector("#status-banner");
+    const statusTitle = document.querySelector("#status-title");
+    const statusDesc = document.querySelector("#status-desc");
+
+    // Verificar se já está autenticado na sessão
+    const adminEmail = document.querySelector("#admin-email");
+    (async () => {
+      const c = getSupabaseClient();
+      if (!c) return;
+      const { data } = await c.auth.getSession();
+      if (data && data.session) showDashboard();
+    })();
+
+    // Login
+    btnLogin.addEventListener("click", handleLogin);
+    adminPass.addEventListener("keyup", (e) => {
+      if (e.key === "Enter") handleLogin();
+    });
+
+    async function handleLogin() {
+      const c = getSupabaseClient();
+      if (!c) { authError.textContent = "Supabase não configurado."; authError.style.display = "block"; return; }
+      btnLogin.disabled = true;
+      const { error } = await c.auth.signInWithPassword({ email: adminEmail.value.trim(), password: adminPass.value });
+      btnLogin.disabled = false;
+      if (error) { authError.textContent = "E-mail ou senha incorretos."; authError.style.display = "block"; }
+      else showDashboard();
+    }
+
+    btnLogout.addEventListener("click", async () => {
+      const c = getSupabaseClient();
+      if (c) await c.auth.signOut();
+      window.location.reload();
+    });
+
+    function showDashboard() {
+      authScreen.style.display = "none";
+      dashboardScreen.style.display = "block";
+      btnLogout.style.display = "inline-flex";
+      checkSupabaseConnection();
+      loadAppointments();
+    }
+
+    // Modal Configuração Supabase
+    [btnOpenConfig, btnBannerConfig].forEach(btn => {
+      btn.addEventListener("click", () => {
+        cfgUrl.value = localStorage.getItem('STUDIO_SUPABASE_URL') || SUPABASE_CONFIG.url;
+        cfgKey.value = localStorage.getItem('STUDIO_SUPABASE_ANON_KEY') || SUPABASE_CONFIG.anonKey;
+        configModal.classList.add("open");
+      });
+    });
+
+    btnCloseModal.addEventListener("click", () => {
+      configModal.classList.remove("open");
+    });
+
+    btnSaveConfig.addEventListener("click", () => {
+      const url = cfgUrl.value.trim();
+      const key = cfgKey.value.trim();
+
+      if (url) localStorage.setItem('STUDIO_SUPABASE_URL', url);
+      if (key) localStorage.setItem('STUDIO_SUPABASE_ANON_KEY', key);
+
+      configModal.classList.remove("open");
+      alert("Configurações salvas com sucesso!");
+      window.location.reload();
+    });
+
+    // Verificar Conexão
+    function checkSupabaseConnection() {
+      const client = getSupabaseClient();
+      if (client) {
+        statusBanner.style.background = "#d4edda";
+        statusBanner.style.borderColor = "#c3e6cb";
+        statusTitle.textContent = "Conectado ao Supabase (PostgreSQL)";
+        statusTitle.style.color = "#155724";
+        statusDesc.textContent = "Os agendamentos estão sendo sincronizados diretamente no banco de dados na nuvem.";
+        statusDesc.style.color = "#155724";
+      } else {
+        statusBanner.style.background = "#FFF8E7";
+        statusBanner.style.borderColor = "#FFE08A";
+        statusTitle.textContent = "Modo Local Ativo (Memória / LocalStorage)";
+        statusDesc.textContent = "Para salvar na nuvem permanente, clique em 'Configurar Chaves' e conecte seu projeto Supabase.";
+      }
+    }
+
+    // Carregar Agendamentos (do Supabase ou do LocalStorage)
+    async function loadAppointments() {
+      appointmentsTbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 40px; color: var(--muted);">Carregando agendamentos...</td></tr>`;
+
+      const client = getSupabaseClient();
+      let data = [];
+
+      if (client) {
+        try {
+          const { data: dbData, error } = await client
+            .from('agendamentos')
+            .select('*')
+            .order('criado_em', { ascending: false });
+
+          if (error) throw error;
+          data = dbData || [];
+        } catch (err) {
+          console.warn("Erro ao buscar no Supabase, buscando backup local:", err);
+          data = getLocalAppointments();
+        }
+      } else {
+        data = getLocalAppointments();
+      }
+
+      appointmentsList = data;
+      renderTable();
+      updateStats();
+    }
+
+    function getLocalAppointments() {
+      try {
+        return JSON.parse(localStorage.getItem('studio_local_appointments') || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    // Atualizar Status
+    async function updateAppointmentStatus(id, newStatus) {
+      const client = getSupabaseClient();
+      if (client) {
+        try {
+          await client.from('agendamentos').update({ status: newStatus }).eq('id', id);
+        } catch (e) {
+          console.error("Erro ao atualizar status:", e);
+        }
+      }
+
+      // Atualizar localmente
+      const item = appointmentsList.find(a => a.id == id);
+      if (item) item.status = newStatus;
+
+      const local = getLocalAppointments();
+      const localItem = local.find(a => a.id == id);
+      if (localItem) {
+        localItem.status = newStatus;
+        localStorage.setItem('studio_local_appointments', JSON.stringify(local));
+      }
+
+      renderTable();
+      updateStats();
+    }
+
+    // Excluir Agendamento
+    async function deleteAppointment(id) {
+      if (!confirm("Tem certeza que deseja excluir este agendamento?")) return;
+
+      const client = getSupabaseClient();
+      if (client) {
+        try {
+          await client.from('agendamentos').delete().eq('id', id);
+        } catch (e) {
+          console.error("Erro ao excluir:", e);
+        }
+      }
+
+      appointmentsList = appointmentsList.filter(a => a.id != id);
+      const local = getLocalAppointments().filter(a => a.id != id);
+      localStorage.setItem('studio_local_appointments', JSON.stringify(local));
+
+      renderTable();
+      updateStats();
+    }
+
+    // Renderizar Tabela
+    function renderTable() {
+      const searchTerm = searchInput.value.toLowerCase();
+      
+      const filtered = appointmentsList.filter(item => {
+        const matchesFilter = currentFilter === 'todos' || item.status === currentFilter;
+        const matchesSearch = !searchTerm || 
+          (item.nome && item.nome.toLowerCase().includes(searchTerm)) ||
+          (item.telefone && item.telefone.toLowerCase().includes(searchTerm)) ||
+          (item.servico && item.servico.toLowerCase().includes(searchTerm));
+        return matchesFilter && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        appointmentsTbody.innerHTML = `
+          <tr>
+            <td colspan="7" style="text-align: center; padding: 40px; color: var(--muted);">
+              Nenhum agendamento encontrado.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      appointmentsTbody.innerHTML = filtered.map(item => {
+        const dateCreated = item.criado_em ? new Date(item.criado_em).toLocaleDateString('pt-BR', {
+          day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+        }) : '-';
+        
+        const cleanPhone = (item.telefone || '').replace(/\D/g, '');
+        const waMsg = encodeURIComponent(`Olá ${item.nome}! Aqui é a Simone do Salão. Estou entrando em contato sobre o seu agendamento de ${item.servico}.`);
+
+        return `
+          <tr>
+            <td><small style="color: var(--muted);">${dateCreated}</small></td>
+            <td><strong>${escapeHtml(item.nome)}</strong></td>
+            <td>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span>${escapeHtml(item.telefone)}</span>
+                ${cleanPhone ? `<a href="https://wa.me/55${cleanPhone}?text=${waMsg}" target="_blank" class="btn btn-whatsapp btn-sm" title="Conversar no WhatsApp">💬</a>` : ''}
+              </div>
+            </td>
+            <td>${escapeHtml(item.servico)}</td>
+            <td><strong>${item.data_preferencia ? formatDate(item.data_preferencia) : 'A combinar'}</strong></td>
+            <td>
+              <select onchange="updateAppointmentStatus('${item.id}', this.value)" style="padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 600;">
+                <option value="Pendente" ${item.status === 'Pendente' ? 'selected' : ''}>⏳ Pendente</option>
+                <option value="Confirmado" ${item.status === 'Confirmado' ? 'selected' : ''}>✅ Confirmado</option>
+                <option value="Atendido" ${item.status === 'Atendido' ? 'selected' : ''}>✨ Atendido</option>
+                <option value="Cancelado" ${item.status === 'Cancelado' ? 'selected' : ''}>❌ Cancelado</option>
+              </select>
+            </td>
+            <td>
+              <button onclick="deleteAppointment('${item.id}')" class="btn btn-outline btn-sm" style="color: var(--danger); padding: 4px 8px;" title="Excluir">🗑️</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Estatísticas
+    function updateStats() {
+      document.querySelector("#stat-total").textContent = appointmentsList.length;
+      document.querySelector("#stat-pendentes").textContent = appointmentsList.filter(a => a.status === 'Pendente').length;
+      document.querySelector("#stat-confirmados").textContent = appointmentsList.filter(a => a.status === 'Confirmado').length;
+      document.querySelector("#stat-atendidos").textContent = appointmentsList.filter(a => a.status === 'Atendido').length;
+    }
+
+    // Filtros
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderTable();
+      });
+    });
+
+    searchInput.addEventListener("input", renderTable);
+    document.querySelector("#btn-refresh").addEventListener("click", loadAppointments);
+
+    // Exportar CSV
+    document.querySelector("#btn-export-csv").addEventListener("click", () => {
+      if (appointmentsList.length === 0) return alert("Nenhum dado para exportar.");
+
+      let csv = "ID;Criado Em;Cliente;Telefone;Servico;Data Preferencia;Observacoes;Status\n";
+      appointmentsList.forEach(a => {
+        csv += `"${a.id}";"${a.criado_em}";"${a.nome}";"${a.telefone}";"${a.servico}";"${a.data_preferencia || ''}";"${(a.observacoes || '').replace(/"/g, '""')}";"${a.status}"\n`;
+      });
+
+      const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.setAttribute("href", url);
+      link.setAttribute("download", `agendamentos_simone_${new Date().toISOString().slice(0,10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    });
+
+    function formatDate(val) {
+      if (!val) return '-';
+      const parts = val.split('-');
+      if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
+      return val;
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      return text.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+      })[m]);
+    }
+  </script>
+</body>
+</html>

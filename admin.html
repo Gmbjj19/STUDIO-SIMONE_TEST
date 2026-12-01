@@ -846,7 +846,9 @@
       const client = getSupabaseClient();
       if (client) {
         const { data, error } = await client.from("agendamentos").insert([{
-          nome, telefone, servico, data_preferencia, observacoes, status: "Confirmado"
+          nome, telefone, servico, data_preferencia, observacoes, status: "Confirmado",
+          consentimento_lgpd: true,
+          consentimento_em: new Date().toISOString()
         }]).select();
         if (error) {
           showAppToast("Salvo localmente (Supabase: " + error.message + ")", "error");

@@ -1139,6 +1139,7 @@
         <a href="servicos.html" data-nav-page="servicos.html">Serviços & Combos</a>
         <a href="galeria.html" data-nav-page="galeria.html">Galeria</a>
         <a href="sobre.html" data-nav-page="sobre.html">O Espaço</a>
+        <a href="conta.html" data-nav-page="conta.html">Minha Conta</a>
         <a href="#agendamento">Agendar</a>
       </div>
 
@@ -1173,6 +1174,7 @@
       <a class="drawer-link" href="servicos.html" data-nav-page="servicos.html">✨ Serviços & Monte seu Combo</a>
       <a class="drawer-link" href="galeria.html" data-nav-page="galeria.html">📸 Galeria & Resultados</a>
       <a class="drawer-link" href="sobre.html" data-nav-page="sobre.html">🌿 O Espaço & Localização</a>
+      <a class="drawer-link" href="conta.html" data-nav-page="conta.html">👤 Minha Conta</a>
       <a class="drawer-link" href="#agendamento">📅 Solicitar Agendamento</a>
       <a class="drawer-link" href="admin.html">🔒 Painel da Simone</a>
       <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid var(--sand);">
@@ -1697,6 +1699,7 @@
         <a href="servicos.html">Serviços & Combos</a>
         <a href="galeria.html">Galeria</a>
         <a href="sobre.html">O Espaço</a>
+        <a href="conta.html">Minha Conta</a>
         <a href="#agendamento">Agendamento</a>
       </div>
       <p class="footer-copy">
@@ -1911,14 +1914,23 @@
       const dateFormatted = dateVal ? formatBrDate(dateVal) : "A combinar com o salão";
       const details = (formData.get("details") || "").trim();
       const protocolNum = String(Date.now()).slice(-5);
+      let clienteId = null;
+      const clientForUser = getSupabaseClient();
+      if (clientForUser) {
+        const { data: userData } = await clientForUser.auth.getUser();
+        clienteId = userData?.user?.id || null;
+      }
 
       const newRecord = {
         id: Date.now(),
+        user_id: clienteId,
         nome: name,
         telefone: phone,
         servico: service,
         data_preferencia: dateVal || null,
         observacoes: details || null,
+        consentimento_lgpd: true,
+        consentimento_em: new Date().toISOString(),
         status: "Pendente",
         criado_em: new Date().toISOString()
       };
@@ -1929,11 +1941,14 @@
       if (client) {
         try {
           const { error } = await client.from("agendamentos").insert([{
+            user_id: newRecord.user_id,
             nome: newRecord.nome,
             telefone: newRecord.telefone,
             servico: newRecord.servico,
             data_preferencia: newRecord.data_preferencia,
             observacoes: newRecord.observacoes,
+            consentimento_lgpd: newRecord.consentimento_lgpd,
+            consentimento_em: newRecord.consentimento_em,
             status: "Pendente"
           }]);
           if (!error) savedCloud = true;

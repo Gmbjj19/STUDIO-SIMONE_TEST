@@ -45,35 +45,6 @@ MEU_PRIMEIRO_SITE/
 └── .gitignore            # Arquivos ignorados pelo controle de versão
 ```
 
----
-
-## ⚡ Como Conectar o Supabase em 3 Passos:
-
-1. **Criar o Projeto no Supabase**:
-   - Acesse [supabase.com](https://supabase.com) e crie uma conta gratuita (pode entrar com seu próprio GitHub).
-   - Clique em **New Project**, dê o nome de `studios-simone` e defina uma senha para o banco.
-
-2. **Criar a Tabela no Banco**:
-   - No menu lateral do Supabase, vá em **SQL Editor**.
-   - Clique em **New Query**, cole todo o conteúdo do arquivo [`supabase-schema.sql`](./supabase-schema.sql) e clique em **Run**.
-   - A tabela `agendamentos` com todas as permissões de segurança estará criada!
-
-3. **Conectar ao Site**:
-   - No menu lateral do Supabase, vá em **Project Settings** > **API**.
-   - Copie o **Project URL** e o **anon public key**.
-   - Abra o arquivo `admin.html` (ou acesse pelo navegador), clique no botão **⚙️ Conexão Supabase** e cole a URL e a Chave.
-   - Pronto! O site público e o painel administrativo já estarão salvando e sincronizando tudo no banco de dados na nuvem!
-
----
-
-## 🔐 Acesso ao Painel Administrativo
-
-- **Arquivo**: `admin.html`
-- **Senha padrão inicial**: `simone2026`
-- **Acesso online**: `https://gmbjj19.github.io/STUDIO-SIMONE_TEST/admin.html`
-
----
-
 ## 🌐 Publicação no GitHub Pages
 
 Para colocar o site no ar pelo GitHub:

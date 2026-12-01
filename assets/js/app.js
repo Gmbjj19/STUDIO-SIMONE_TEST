@@ -102,34 +102,10 @@ function initStudioStatus() {
   const pills = document.querySelectorAll("[data-studio-status]");
   if (!pills.length) return;
 
-  let day = 1;
-  let hour = 10;
-  try {
-    const nowSp = new Date(
-      new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo" })
-    );
-    day = nowSp.getDay(); // 0 = Sun, 1 = Mon ... 6 = Sat
-    hour = nowSp.getHours();
-  } catch (e) {
-    const local = new Date();
-    day = local.getDay();
-    hour = local.getHours();
-  }
-
-  // Terça a Sábado: 09h às 19h (Seg e Dom fechado ou sob consulta)
-  const isOpen = day >= 2 && day <= 6 && hour >= 9 && hour < 19;
-
   pills.forEach((pill) => {
     const textEl = pill.querySelector(".status-text");
-    if (isOpen) {
-      pill.classList.remove("closed");
-      if (textEl) textEl.textContent = "Aberto agora · Ter–Sáb";
-    } else {
-      pill.classList.add("closed");
-      if (textEl) {
-        textEl.textContent = day === 0 || day === 1 ? "Agende para Ter–Sáb" : "Abre às 09h (Ter–Sáb)";
-      }
-    }
+    pill.classList.add("closed");
+    if (textEl) textEl.textContent = "Horário sob consulta";
   });
 }
 

@@ -19,6 +19,7 @@ create table if not exists public.agendamentos (
 alter table public.agendamentos enable row level security;
 
 -- 3. Criar política para permitir que novos visitantes enviem agendamentos (INSERT público)
+drop policy if exists "Permitir agendamento publico" on public.agendamentos;
 create policy "Permitir agendamento publico"
 on public.agendamentos
 for insert
@@ -26,25 +27,28 @@ to anon, authenticated
 with check (true);
 
 -- 4. Criar política para permitir que o painel administrativo leia os agendamentos (SELECT)
-create policy "Permitir leitura de agendamentos"
+drop policy if exists "Permitir leitura de agendamentos" on public.agendamentos;
+create policy "Permitir leitura autenticada"
 on public.agendamentos
 for select
-to anon, authenticated
+to authenticated
 using (true);
 
 -- 5. Criar política para permitir que a Simone altere o status dos agendamentos (UPDATE)
-create policy "Permitir atualizacao de status"
+drop policy if exists "Permitir atualizacao de status" on public.agendamentos;
+create policy "Permitir atualizacao autenticada"
 on public.agendamentos
 for update
-to anon, authenticated
+to authenticated
 using (true)
 with check (true);
 
 -- 6. Criar política para permitir exclusão se necessário (DELETE)
-create policy "Permitir exclusao de agendamentos"
+drop policy if exists "Permitir exclusao de agendamentos" on public.agendamentos;
+create policy "Permitir exclusao autenticada"
 on public.agendamentos
 for delete
-to anon, authenticated
+to authenticated
 using (true);
 
 -- Índices para consultas rápidas no painel

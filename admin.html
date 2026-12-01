@@ -367,11 +367,11 @@
   <div id="auth-screen" class="container">
     <div class="auth-card">
       <h2>Acesso Administrativo</h2>
-      <p>Digite a senha da Simone para gerenciar agendamentos, confirmar horários e exportar relatórios.</p>
-      <input type="password" id="admin-pass" class="admin-input" placeholder="Senha de acesso" autocomplete="current-password" style="margin-bottom: 14px;">
+      <p>Entre com uma conta autorizada no Supabase para gerenciar agendamentos.</p>
+      <input type="email" id="admin-email" class="admin-input" placeholder="E-mail autorizado" autocomplete="username" style="margin-bottom: 14px;">
+      <input type="password" id="admin-pass" class="admin-input" placeholder="Senha da conta" autocomplete="current-password" style="margin-bottom: 14px;">
       <button type="button" class="btn btn-primary" style="width: 100%;" id="btn-login">Entrar no Painel</button>
-      <p id="auth-error" style="color: #b42318; font-size: 12.5px; margin-top: 12px; display: none;">Senha incorreta. Tente novamente.</p>
-      <p style="color: var(--muted); font-size: 11.5px; margin-top: 18px;">Senha padrão inicial: <strong>simone2026</strong></p>
+      <p id="auth-error" style="color: #b42318; font-size: 12.5px; margin-top: 12px; display: none;">Não foi possível validar esta conta.</p>
     </div>
   </div>
 
@@ -536,7 +536,6 @@
 
   <script src="assets/js/app.js"></script>
   <script>
-    const ADMIN_PASSWORD_DEFAULT = "simone2026";
     let currentFilter = "todos";
     let appointmentsList = [];
     let activeDetailId = null;
@@ -544,6 +543,7 @@
 
     const authScreen = document.querySelector("#auth-screen");
     const dashboardScreen = document.querySelector("#dashboard-screen");
+    const adminEmail = document.querySelector("#admin-email");
     const adminPass = document.querySelector("#admin-pass");
     const btnLogin = document.querySelector("#btn-login");
     const authError = document.querySelector("#auth-error");
@@ -564,27 +564,48 @@
     const newModal = document.querySelector("#new-modal");
     const deleteModal = document.querySelector("#delete-modal");
 
-    if (sessionStorage.getItem("simone_admin_logged") === "true") {
-      showDashboard();
-    }
+    (async () => {
+      const client = getSupabaseClient();
+      if (!client) return;
+      const { data } = await client.auth.getSession();
+      if (data?.session) showDashboard();
+    })();
 
     btnLogin.addEventListener("click", handleLogin);
     adminPass.addEventListener("keyup", (e) => {
       if (e.key === "Enter") handleLogin();
     });
 
-    function handleLogin() {
-      if (adminPass.value === ADMIN_PASSWORD_DEFAULT) {
-        sessionStorage.setItem("simone_admin_logged", "true");
-        authError.style.display = "none";
-        showDashboard();
-      } else {
+    async function handleLogin() {
+      const client = getSupabaseClient();
+      if (!client) {
+        authError.textContent = "Conecte o Supabase antes de entrar.";
         authError.style.display = "block";
+        return;
       }
+      if (!adminEmail.value.trim() || !adminPass.value) {
+        authError.textContent = "Informe o e-mail e a senha autorizados.";
+        authError.style.display = "block";
+        return;
+      }
+      btnLogin.disabled = true;
+      const { error } = await client.auth.signInWithPassword({
+        email: adminEmail.value.trim(),
+        password: adminPass.value
+      });
+      btnLogin.disabled = false;
+      if (error) {
+        authError.textContent = "Não foi possível validar esta conta.";
+        authError.style.display = "block";
+        return;
+      }
+      authError.style.display = "none";
+      showDashboard();
     }
 
-    btnLogout.addEventListener("click", () => {
-      sessionStorage.removeItem("simone_admin_logged");
+    btnLogout.addEventListener("click", async () => {
+      const client = getSupabaseClient();
+      if (client) await client.auth.signOut();
       window.location.reload();
     });
 

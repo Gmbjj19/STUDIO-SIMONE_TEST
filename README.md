@@ -15,7 +15,7 @@
 - **`sobre.html` — O Espaço & Localização**:
   - História do studio, pilares de biossegurança, indicador ao vivo de aberto/fechado (fuso de São Paulo), mapa embutido e links diretos para Google Maps e Waze.
 - **`admin.html` — Painel Administrativo CRM**:
-  - Acesso por senha (`simone2026`), visão em tabela (desktop) e cartões (celular), cadastro manual (`+ Novo`), edição de notas/observações, alteração de status, teste real de conexão Supabase, WhatsApp direto e exportação CSV.
+  - Acesso por conta autorizada no Supabase, visão em tabela (desktop) e cartões (celular), cadastro manual (`+ Novo`), edição de notas/observações, alteração de status, teste real de conexão Supabase, WhatsApp direto e exportação CSV.
 - **Modo Aplicativo (PWA)**:
   - Manifesto (`manifest.webmanifest`), Service Worker (`sw.js`) com cache offline, ícone vetorial e barra de navegação inferior fixa no mobile.
 
@@ -57,7 +57,8 @@ MEU_PRIMEIRO_SITE/
 ## 🔐 Acesso ao Painel Administrativo
 
 - **Arquivo**: `admin.html`
-- **Senha padrão inicial**: `simone2026`
+- **Acesso seguro**: cria-se uma conta autorizada em **Authentication > Users** no Supabase
+- **Login**: e-mail e senha da conta criada no Supabase
 - **Acesso online**: `https://gmbjj19.github.io/STUDIO-SIMONE_TEST/admin.html`
 
 ---

@@ -1,35 +1,23 @@
-# 🌿 Studios e Salão de Beleza Simone
+# 🌿 Studios e Salão de Beleza Simone (Web App & PWA)
 
-> Website oficial e institucional do **Studios e Salão de Beleza Simone**, em São Paulo. Desenvolvido com foco em estética editorial de luxo, animações imersivas, agendamento via WhatsApp, banco de dados em nuvem (**Supabase PostgreSQL**) e Painel Administrativo para gestão de atendimentos.
-
----
-
-## 🌟 Demonstração & Destaques
-
-- **✨ Visual Imersivo & Sofisticado**: Tipografia elegante (*Cormorant Garamond* & *Plus Jakarta Sans*), iluminação ambiente difusa (*ambient glow*) e design clean e moderno.
-- **⚡ 100% Responsivo & Leve**: Criado com HTML5, CSS3 e JavaScript puro (Vanilla), sem frameworks pesados, garantindo carregamento instantâneo e 60 FPS.
-- **🗄️ Banco de Dados em Nuvem (Supabase)**: Cada agendamento solicitado é gravado automaticamente no PostgreSQL da nuvem e em backup local.
-- **🔒 Painel Administrativo da Simone (`admin.html`)**:
-  - Tela protegida por senha para a Simone gerenciar seus agendamentos.
-  - Indicadores em tempo real (Total, Pendentes, Confirmados, Atendidos).
-  - Botão de 1 clique para abrir conversa com o cliente no WhatsApp.
-  - Alteração de status dos agendamentos (*Pendente*, *Confirmado*, *Atendido*, *Cancelado*).
-  - Exportação da lista de clientes para planilha CSV (Excel).
-  - Configuração visual das chaves do Supabase diretamente pelo painel.
-- **📱 Integração Direta com WhatsApp**: Formulário com mensagem personalizada e prévia dinâmica em tempo real.
-- **🔢 Máscara Automática de Telefone**: Formatação automática no padrão `(11) 98375-8528`.
-- **📅 Bloqueio Inteligente de Datas**: Não permite a seleção de datas passadas no agendamento.
-- **💡 Seleção Rápida de Serviços**: Botão nos cartões de serviços que rola suavemente até o formulário e pré-seleciona a especialidade desejada.
-- **❓ FAQ Interativo**: Sanfona (*accordion*) animada com respostas às dúvidas mais frequentes.
-- **♿ Acessibilidade**: Suporte a leitores de tela e respeito à preferência de redução de movimento (`prefers-reduced-motion`).
+> Web App oficial e institucional do **Studios e Salão de Beleza Simone**, em São Paulo. Desenvolvido com estética editorial de luxo, animações fluidas, experiência estilo aplicativo (**PWA instalável** + barra de navegação inferior no celular), banco de dados em nuvem (**Supabase PostgreSQL**) e Painel Administrativo CRM.
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## 🌟 Páginas e Funcionalidades
 
-- **HTML5 & CSS3 Moderno**: Grid, Flexbox, Glassmorphism, Variáveis CSS e Animações com Keyframes.
-- **JavaScript (ES6+)**: Intersection Observer para Scroll Reveal, manipulação de estado, formatação dinâmica de strings e chamadas assíncronas via `fetch`/SDK.
-- **Banco de Dados**: **Supabase (PostgreSQL)** com Row Level Security (RLS) habilitado.
+- **`index.html` — Início & Agendamento Rápido**:
+  - Hero imersivo, atalhos rápidos do app, menu em destaque, diferenciais, depoimentos, FAQ e formulário de agendamento com **Bottom Sheet de Confirmação** (sem bloqueio de pop-up no celular).
+- **`servicos.html` — Serviços & Monte seu Combo**:
+  - Catálogo pesquisável com filtros por categoria, duração estimada e bandeja flutuante para combinar vários serviços em 1 clique.
+- **`galeria.html` — Galeria & Antes/Depois**:
+  - Portfólio com filtros, Lightbox interativo (setas e teclado) e comparador deslizante *Antes & Depois*.
+- **`sobre.html` — O Espaço & Localização**:
+  - História do studio, pilares de biossegurança, indicador ao vivo de aberto/fechado (fuso de São Paulo), mapa embutido e links diretos para Google Maps e Waze.
+- **`admin.html` — Painel Administrativo CRM**:
+  - Acesso por senha (`simone2026`), visão em tabela (desktop) e cartões (celular), cadastro manual (`+ Novo`), edição de notas/observações, alteração de status, teste real de conexão Supabase, WhatsApp direto e exportação CSV.
+- **Modo Aplicativo (PWA)**:
+  - Manifesto (`manifest.webmanifest`), Service Worker (`sw.js`) com cache offline, ícone vetorial e barra de navegação inferior fixa no mobile.
 
 ---
 
@@ -37,52 +25,21 @@
 
 ```text
 MEU_PRIMEIRO_SITE/
-├── index.html            # Site público com animações e formulário de agendamento
-├── admin.html            # Painel administrativo da Simone com senha e tabela de clientes
-├── supabase-config.js    # Conexão e credenciais do banco Supabase
-├── supabase-schema.sql   # Código SQL pronto para criar a tabela e regras no Supabase
-├── README.md             # Documentação completa do projeto
-└── .gitignore            # Arquivos ignorados pelo controle de versão
+├── index.html              # Página inicial e agendamento
+├── servicos.html           # Catálogo de tratamentos e montador de combos
+├── galeria.html            # Portfólio, Lightbox e comparador Antes/Depois
+├── sobre.html              # História, horários ao vivo e mapa interativo
+├── admin.html              # Painel administrativo CRM responsivo
+├── assets/
+│   ├── css/app.css         # Estilos compartilhados, PWA tab bar e animações
+│   ├── js/app.js           # Shell do app, toasts, máscaras e Service Worker
+│   └── icons/icon.svg      # Ícone vetorial do aplicativo
+├── manifest.webmanifest    # Configuração PWA para instalação no celular
+├── sw.js                   # Service Worker para carregamento rápido/offline
+├── supabase-config.js      # Conexão com o banco Supabase
+├── supabase-schema.sql     # SQL de criação da tabela e políticas RLS
+└── README.md               # Documentação do projeto
 ```
-
----
-
-## ⚡ Como Conectar o Supabase em 3 Passos:
-
-1. **Criar o Projeto no Supabase**:
-   - Acesse [supabase.com](https://supabase.com) e crie uma conta gratuita (pode entrar com seu próprio GitHub).
-   - Clique em **New Project**, dê o nome de `studios-simone` e defina uma senha para o banco.
-
-2. **Criar a Tabela no Banco**:
-   - No menu lateral do Supabase, vá em **SQL Editor**.
-   - Clique em **New Query**, cole todo o conteúdo do arquivo [`supabase-schema.sql`](./supabase-schema.sql) e clique em **Run**.
-   - A tabela `agendamentos` com todas as permissões de segurança estará criada!
-
-3. **Conectar ao Site**:
-   - No menu lateral do Supabase, vá em **Project Settings** > **API**.
-   - Copie o **Project URL** e o **anon public key**.
-   - Abra o arquivo `admin.html` (ou acesse pelo navegador), clique no botão **⚙️ Conexão Supabase** e cole a URL e a Chave.
-   - Pronto! O site público e o painel administrativo já estarão salvando e sincronizando tudo no banco de dados na nuvem!
-
----
-
-## 🔐 Acesso ao Painel Administrativo
-
-- **Arquivo**: `admin.html`
-- **Senha padrão inicial**: `simone2026`
-- **Acesso online**: `https://gmbjj19.github.io/STUDIO-SIMONE_TEST/admin.html`
-
----
-
-## 🌐 Publicação no GitHub Pages
-
-Para colocar o site no ar pelo GitHub:
-
-1. Acesse **[Settings > Pages](https://github.com/Gmbjj19/STUDIO-SIMONE_TEST/settings/pages)**.
-2. Em **Branch**, selecione `main` e a pasta `/ (root)`.
-3. Clique em **Save**.
-4. Em 1 minuto, seu site estará disponível no endereço:
-   👉 **`https://gmbjj19.github.io/STUDIO-SIMONE_TEST/`**
 
 ---
 
@@ -91,9 +48,3 @@ Para colocar o site no ar pelo GitHub:
 - **Nome**: Studios e Salão de Beleza Simone
 - **Endereço**: Rua Antonio de Alencar, 213 · São Paulo - SP
 - **WhatsApp**: (11) 98375-8528
-
----
-
-## 📄 Licença
-
-Este projeto foi desenvolvido para fins profissionais e institucionais. Todos os direitos reservados.

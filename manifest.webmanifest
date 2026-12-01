@@ -1,0 +1,20 @@
+{
+  "name": "Studios e Salão de Beleza Simone",
+  "short_name": "Studio Simone",
+  "description": "Experiência exclusiva em estética capilar, manicure e pedicure, design de sobrancelhas e bem-estar em São Paulo.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF7F2",
+  "theme_color": "#2F3B25",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "./assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

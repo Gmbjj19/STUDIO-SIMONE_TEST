@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2F3B25">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="description" content="Galeria de resultados, inspirações e ambiente do Studios e Salão de Beleza Simone.">
+  <title>Galeria & Resultados | Studios e Salão de Beleza Simone</title>
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
+  <link rel="apple-touch-icon" href="assets/icons/icon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/app.css">
+
+  <style>
+    .gallery-section {
+      position: relative;
+      z-index: 2;
+      padding-block: 48px 96px;
+    }
+
+    .gallery-filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .chip-btn {
+      padding: 9px 18px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--sand);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .chip-btn.active {
+      background: var(--olive-dark);
+      color: #FFF;
+      border-color: var(--olive-dark);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .gallery-card {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1px solid rgba(197, 164, 109, 0.3);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--gold);
+    }
+
+    .gallery-art {
+      aspect-ratio: 4/3;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      overflow: hidden;
+      color: #FFFFFF;
+    }
+
+    .gallery-art::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    .gallery-art .art-icon {
+      font-size: 46px;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.22));
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-card:hover .gallery-art .art-icon {
+      transform: scale(1.1) rotate(-3deg);
+    }
+
+    .gallery-art .art-subtitle {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-style: italic;
+      color: #FFF;
+      line-height: 1.25;
+      max-width: 240px;
+    }
+
+    .gallery-zoom-pill {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(6px);
+      color: #FFF;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .gallery-info {
+      padding: 20px 22px;
+    }
+
+    .gallery-cat {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--olive);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .gallery-info h3 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .gallery-info p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Interactive Before / After Comparison Slider */
+    .compare-section {
+      margin-top: 72px;
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 44px 36px;
+      border: 1px solid rgba(197, 164, 109, 0.3);
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .compare-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/10;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      user-select: none;
+      border: 1px solid var(--sand);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .compare-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .layer-before {
+      background: linear-gradient(135deg, #cfc8bc, #b2aa9c);
+      color: #3a3630;
+    }
+
+    .layer-after {
+      background: linear-gradient(135deg, #2F3B25, #5A6B48);
+      color: #FFFFFF;
+      clip-path: inset(0 0 0 50%);
+    }
+
+    .compare-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .layer-before .compare-tag {
+      background: rgba(255, 255, 255, 0.55);
+      color: #3a3630;
+    }
+
+    .layer-after .compare-tag {
+      background: rgba(197, 164, 109, 0.3);
+      color: var(--gold-light);
+      border: 1px solid rgba(232, 216, 186, 0.4);
+    }
+
+    .compare-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: #FFFFFF;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .compare-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: var(--olive-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    .compare-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 5;
+    }
+
+    /* Lightbox */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1150;
+      background: rgba(20, 26, 21, 0.85);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox-overlay.open {
+      display: flex;
+    }
+
+    .lightbox-card {
+      background: #FFFFFF;
+      width: min(560px, 100%);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.4);
+      animation: sheetUp 0.3s ease;
+    }
+
+    .lightbox-body {
+      padding: 26px 28px;
+    }
+
+    .lightbox-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      gap: 10px;
+    }
+
+    @media (max-width: 960px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .compare-section {
+        grid-template-columns: 1fr;
+        padding: 28px 20px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+  </div>
+
+  <div class="announcement">
+    <span class="badge-sparkle">✦</span>
+    <span>Inspirações, cuidados e detalhes do nosso espaço</span>
+    <span class="badge-sparkle">✦</span>
+  </div>
+
+  <header id="main-header">
+    <nav class="nav container" aria-label="Navegação principal">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>STUDIOS E SALÃO<br>DE BELEZA SIMONE</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" data-nav-page="index.html">Início</a>
+        <a href="servicos.html" data-nav-page="servicos.html">Serviços & Combos</a>
+        <a href="galeria.html" data-nav-page="galeria.html">Galeria</a>
+        <a href="sobre.html" data-nav-page="sobre.html">O Espaço</a>
+        <a href="index.html#agendamento">Agendar</a>
+      </div>
+      <div class="nav-actions-right">
+        <div class="studio-status-pill" data-studio-status>
+          <span class="dot"></span>
+          <span class="status-text">Verificando...</span>
+        </div>
+        <a class="btn btn-primary btn-sm" href="index.html#agendamento">Agendar</a>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" id="drawer-backdrop"></div>
+    <div class="mobile-drawer-panel" role="dialog" aria-label="Menu de navegação">
+      <div class="drawer-header">
+        <strong style="font-family: var(--font-serif); font-size: 20px; color: var(--olive-dark);">Studio Simone</strong>
+        <button class="drawer-close" id="drawer-close" aria-label="Fechar menu">✕</button>
+      </div>
+      <a class="drawer-link" href="index.html" data-nav-page="index.html">🏠 Início</a>
+      <a class="drawer-link" href="servicos.html" data-nav-page="servicos.html">✨ Serviços & Monte seu Combo</a>
+      <a class="drawer-link" href="galeria.html" data-nav-page="galeria.html">📸 Galeria & Resultados</a>
+      <a class="drawer-link" href="sobre.html" data-nav-page="sobre.html">🌿 O Espaço & Localização</a>
+      <a class="drawer-link" href="index.html#agendamento">📅 Solicitar Agendamento</a>
+      <a class="drawer-link" href="admin.html">🔒 Painel da Simone</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container reveal">
+        <div class="breadcrumb">
+          <a href="index.html">Início</a>
+          <span>›</span>
+          <span>Galeria & Resultados</span>
+        </div>
+        <h1>Inspiração & <em>Acabamento Impecável</em></h1>
+        <p>Conheça o padrão de cuidado do Studio Simone em cada especialidade. Toque em qualquer cartão para ampliar e solicitar o mesmo protocolo.</p>
+      </div>
+    </section>
+
+    <section class="gallery-section container">
+      <div class="gallery-filters reveal" id="gallery-filters">
+        <button class="chip-btn active" data-cat="todos">Todos</button>
+        <button class="chip-btn" data-cat="Estética capilar">Cabelos</button>
+        <button class="chip-btn" data-cat="Unhas (manicure/pedicure)">Unhas & Spa</button>
+        <button class="chip-btn" data-cat="Sobrancelhas">Sobrancelhas</button>
+        <button class="chip-btn" data-cat="Beleza e estética">O Espaço</button>
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid"></div>
+
+      <!-- Interactive Before & After -->
+      <div class="compare-section reveal">
+        <div>
+          <span class="section-eyebrow">Simulador Interativo</span>
+          <h2 style="font-family: var(--font-serif); font-size: clamp(28px, 3.5vw, 40px); line-height: 1.15; margin-bottom: 12px; color: var(--olive-dark);">
+            Transformação Capilar Simone
+          </h2>
+          <p style="color: var(--muted); font-size: 14.5px; margin-bottom: 20px;">
+            Arraste o controle deslizante ao lado para comparar a diferença de um tratamento de nutrição e reconstrução profunda realizado no studio.
+          </p>
+          <a href="index.html?servico=Est%C3%A9tica%20capilar&obs=Quero%20fazer%20tratamento%20de%20reconstru%C3%A7%C3%A3o%20e%20brilho#agendamento" class="btn btn-primary btn-sm">
+            Agendar Tratamento Capilar →
+          </a>
+        </div>
+
+        <div class="compare-box" id="compare-box">
+          <div class="compare-layer layer-before">
+            <span class="compare-tag">Antes do Ritual</span>
+            <strong style="font-family: var(--font-serif); font-size: 26px; margin-bottom: 6px;">Fios Opacos & Porosos</strong>
+            <span style="font-size: 13px; max-width: 260px;">Pontas ressecadas pelo calor térmico, frizz acentuado e falta de elasticidade.</span>
+          </div>
+
+          <div class="compare-layer layer-after" id="layer-after">
+            <span class="compare-tag">Pós Studio Simone</span>
+            <strong style="font-family: var(--font-serif); font-size: 26px; color: var(--gold-light); margin-bottom: 6px;">Brilho Espelhado & Seda</strong>
+            <span style="font-size: 13px; max-width: 260px; color: rgba(255,255,255,0.88);">Cutículas seladas, movimento leve, maciez duradoura e toque aveludado.</span>
+          </div>
+
+          <div class="compare-divider" id="compare-divider">
+            <div class="compare-knob">↔</div>
+          </div>
+          <input type="range" min="5" max="95" value="50" class="compare-range" id="compare-range" aria-label="Comparador antes e depois">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizador da galeria">
+    <div class="lightbox-card">
+      <div class="gallery-art" id="lb-art" style="aspect-ratio: 16/10;">
+        <div class="art-icon" id="lb-icon">✨</div>
+        <div class="art-subtitle" id="lb-quote"></div>
+      </div>
+      <div class="lightbox-body">
+        <span class="gallery-cat" id="lb-cat"></span>
+        <h3 id="lb-title" style="font-family: var(--font-serif); font-size: 26px; margin-bottom: 8px;"></h3>
+        <p id="lb-desc" style="font-size: 14px; color: var(--muted); line-height: 1.6;"></p>
+
+        <div class="lightbox-nav">
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="lb-prev">← Anterior</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="lb-next">Próximo →</button>
+          </div>
+          <button type="button" class="drawer-close" id="lb-close" aria-label="Fechar">✕</button>
+        </div>
+        <div style="margin-top: 16px;">
+          <a id="lb-cta" href="index.html#agendamento" class="btn btn-primary" style="width: 100%;">
+            Quero agendar este cuidado →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-brand">Studios e Salão de Beleza Simone</div>
+      <div class="footer-links">
+        <a href="index.html">Início</a>
+        <a href="servicos.html">Serviços & Combos</a>
+        <a href="galeria.html">Galeria</a>
+        <a href="sobre.html">O Espaço</a>
+        <a href="index.html#agendamento">Agendamento</a>
+      </div>
+      <p class="footer-copy">
+        © 2026 Studios e Salão de Beleza Simone · Rua Antonio de Alencar, 213, São Paulo ·
+        <a href="admin.html" style="text-decoration: underline; opacity: 0.78;">Painel da Simone 🔒</a>
+      </p>
+    </div>
+  </footer>
+
+  <nav class="app-bottom-nav" aria-label="Menu rápido do aplicativo">
+    <a href="index.html" class="tab-item" data-nav-page="index.html">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Início</span>
+    </a>
+    <a href="servicos.html" class="tab-item" data-nav-page="servicos.html">
+      <svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg>
+      <span>Serviços</span>
+    </a>
+    <a href="index.html#agendamento" class="tab-item tab-highlight">
+      <div class="tab-highlight-pill">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
+      </div>
+      <span>Agendar</span>
+    </a>
+    <a href="galeria.html" class="tab-item" data-nav-page="galeria.html">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-7 7"/></svg>
+      <span>Galeria</span>
+    </a>
+    <a href="sobre.html" class="tab-item" data-nav-page="sobre.html">
+      <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      <span>Espaço</span>
+    </a>
+  </nav>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    const GALLERY_ITEMS = [
+      {
+        id: 1,
+        cat: "Estética capilar",
+        icon: "💇‍♀️",
+        quote: "Brilho, leveza e movimento",
+        title: "Escova & Hidratação Seda",
+        desc: "Protocolo de reposição hídrica aliado à escova modelada com proteção térmica para fios soltos e luminosos.",
+        gradient: "linear-gradient(135deg, #32402b, #5A6B48)"
+      },
+      {
+        id: 2,
+        cat: "Unhas (manicure/pedicure)",
+        icon: "💅",
+        quote: "Acabamento fino e duradouro",
+        title: "Manicure Clássica & Esmaltação",
+        desc: "Cutilagem cuidadosa, hidratação das mãos e esmaltação uniforme com tons clássicos ou modernos.",
+        gradient: "linear-gradient(135deg, #8c5a4f, #c88d7e)"
+      },
+      {
+        id: 3,
+        cat: "Sobrancelhas",
+        icon: "👁️",
+        quote: "Harmonia que valoriza o olhar",
+        title: "Design Estratégico com Henna",
+        desc: "Mapeamento personalizado respeitando o formato do seu rosto, com preenchimento natural em henna.",
+        gradient: "linear-gradient(135deg, #4b4338, #8c765a)"
+      },
+      {
+        id: 4,
+        cat: "Estética capilar",
+        icon: "✨",
+        quote: "Fios fortes da raiz às pontas",
+        title: "Cronograma & Reconstrução",
+        desc: "Recuperação da fibra capilar para cabelos que passaram por coloração ou uso frequente de chapinha.",
+        gradient: "linear-gradient(135deg, #253024, #495d42)"
+      },
+      {
+        id: 5,
+        cat: "Unhas (manicure/pedicure)",
+        icon: "🌸",
+        quote: "Pausa relaxante para os pés",
+        title: "Spa dos Pés Revitalizante",
+        desc: "Esfoliação suave, hidratação profunda e pedicure completa para renovar o conforto no seu dia.",
+        gradient: "linear-gradient(135deg, #6e5c52, #b3925c)"
+      },
+      {
+        id: 6,
+        cat: "Beleza e estética",
+        icon: "🌿",
+        quote: "Um refúgio em São Paulo",
+        title: "Ambiente Studios Simone",
+        desc: "Espaço tranquilo, climatizado e higienizado, preparado com café e acolhimento para hora marcada sem pressa.",
+        gradient: "linear-gradient(135deg, #1E251F, #3d4b34)"
+      }
+    ];
+
+    let activeGalleryCat = "todos";
+    let filteredItems = [...GALLERY_ITEMS];
+    let currentIndex = 0;
+
+    const grid = document.querySelector("#gallery-grid");
+    const lightbox = document.querySelector("#lightbox");
+
+    function renderGallery() {
+      filteredItems = GALLERY_ITEMS.filter((i) => activeGalleryCat === "todos" || i.cat === activeGalleryCat);
+      grid.innerHTML = filteredItems.map((item, idx) => `
+        <article class="gallery-card" role="button" tabindex="0" onclick="openLightbox(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(${idx});}">
+          <div class="gallery-art" style="background: ${item.gradient};">
+            <span class="gallery-zoom-pill">Ampliar ↗</span>
+            <div class="art-icon">${item.icon}</div>
+            <div class="art-subtitle">${escapeHtmlSafe(item.quote)}</div>
+          </div>
+          <div class="gallery-info">
+            <span class="gallery-cat">${escapeHtmlSafe(item.cat)}</span>
+            <h3>${escapeHtmlSafe(item.title)}</h3>
+            <p>${escapeHtmlSafe(item.desc)}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openLightbox(idx) {
+      currentIndex = idx;
+      updateLightbox();
+      lightbox.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function updateLightbox() {
+      const item = filteredItems[currentIndex];
+      if (!item) return;
+      document.querySelector("#lb-art").style.background = item.gradient;
+      document.querySelector("#lb-icon").textContent = item.icon;
+      document.querySelector("#lb-quote").textContent = item.quote;
+      document.querySelector("#lb-cat").textContent = item.cat;
+      document.querySelector("#lb-title").textContent = item.title;
+      document.querySelector("#lb-desc").textContent = item.desc;
+      document.querySelector("#lb-cta").href = `index.html?servico=${encodeURIComponent(item.cat)}&obs=${encodeURIComponent("Interesse em: " + item.title)}#agendamento`;
+    }
+
+    document.querySelector("#lb-prev").addEventListener("click", () => {
+      currentIndex = (currentIndex - 1 + filteredItems.length) % filteredItems.length;
+      updateLightbox();
+    });
+
+    document.querySelector("#lb-next").addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % filteredItems.length;
+      updateLightbox();
+    });
+
+    document.querySelector("#lb-close").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") document.querySelector("#lb-prev").click();
+      if (e.key === "ArrowRight") document.querySelector("#lb-next").click();
+    });
+
+    document.querySelectorAll("#gallery-filters .chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#gallery-filters .chip-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeGalleryCat = btn.dataset.cat;
+        renderGallery();
+      });
+    });
+
+    // Before/After Slider
+    const rangeInput = document.querySelector("#compare-range");
+    const layerAfter = document.querySelector("#layer-after");
+    const divider = document.querySelector("#compare-divider");
+    rangeInput.addEventListener("input", () => {
+      const val = rangeInput.value;
+      layerAfter.style.clipPath = `inset(0 0 0 ${val}%)`;
+      divider.style.left = `${val}%`;
+    });
+
+    renderGallery();
+  </script>
+</body>
+
+</html>

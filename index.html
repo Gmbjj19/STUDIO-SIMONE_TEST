@@ -3,386 +3,32 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#2d382e">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2F3B25">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="description"
     content="Studios e Salão de Beleza Simone em São Paulo. Experiência exclusiva em estética capilar, manicure e pedicure, design de sobrancelhas e bem-estar.">
   <title>Studios e Salão de Beleza Simone | Cuidado & Elegância em São Paulo</title>
 
-  <!-- Google Fonts para tipografia editorial sofisticada -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
+  <link rel="apple-touch-icon" href="assets/icons/icon.svg">
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
     rel="stylesheet">
 
+  <link rel="stylesheet" href="assets/css/app.css">
+
   <style>
-    :root {
-      --bg-cream: #FAF7F2;
-      --bg-paper: #FFFFFF;
-      --bg-warm: #F4EFE6;
-      --bg-dark: #1E251F;
-      --ink: #22201D;
-      --muted: #6E6961;
-      --olive: #5A6B48;
-      --olive-dark: #2F3B25;
-      --olive-light: #8E9C7B;
-      --gold: #C5A46D;
-      --gold-light: #E8D8BA;
-      --sand: #E6DFD3;
-      --rose-accent: #D9A092;
-
-      --font-serif: "Cormorant Garamond", Georgia, serif;
-      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-
-      --shadow-sm: 0 4px 12px rgba(34, 32, 29, 0.04);
-      --shadow-md: 0 12px 32px rgba(34, 32, 29, 0.08);
-      --shadow-lg: 0 24px 50px rgba(34, 32, 29, 0.12);
-      --shadow-glow: 0 0 35px rgba(197, 164, 109, 0.25);
-
-      --radius-sm: 8px;
-      --radius-md: 16px;
-      --radius-lg: 28px;
-      --radius-full: 9999px;
-
-      --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: var(--bg-cream);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      line-height: 1.68;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button,
-    input,
-    select,
-    textarea {
-      font: inherit;
-    }
-
-    .container {
-      width: min(1180px, calc(100% - 48px));
-      margin-inline: auto;
-    }
-
-    /* Scroll Progress Bar */
-    #scroll-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--gold), var(--olive-light), var(--gold));
-      z-index: 1000;
-      width: 0%;
-      transition: width 0.1s ease-out;
-    }
-
-    /* Ambient Animated Glow Elements */
-    .ambient-glow {
-      position: absolute;
-      width: 480px;
-      height: 480px;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 0;
-      filter: blur(90px);
-      opacity: 0.45;
-      animation: ambientFloat 14s infinite alternate ease-in-out;
-    }
-
-    .glow-1 {
-      top: 100px;
-      right: -120px;
-      background: radial-gradient(circle, rgba(197, 164, 109, 0.5), transparent 70%);
-    }
-
-    .glow-2 {
-      top: 900px;
-      left: -150px;
-      background: radial-gradient(circle, rgba(90, 107, 72, 0.35), transparent 70%);
-      animation-delay: -5s;
-    }
-
-    .glow-3 {
-      bottom: 600px;
-      right: -100px;
-      background: radial-gradient(circle, rgba(217, 160, 146, 0.3), transparent 70%);
-      animation-delay: -9s;
-    }
-
-    @keyframes ambientFloat {
-      0% {
-        transform: translateY(0) scale(1);
-      }
-
-      50% {
-        transform: translateY(-40px) scale(1.1);
-      }
-
-      100% {
-        transform: translateY(30px) scale(0.95);
-      }
-    }
-
-    /* Top Announcement Bar */
-    .announcement {
-      background: linear-gradient(90deg, var(--olive-dark), #1d251a, var(--olive-dark));
-      color: #F8F5F0;
-      text-align: center;
-      padding: 10px 20px;
-      font-size: 11.5px;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      position: relative;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-    }
-
-    .announcement .badge-sparkle {
-      color: var(--gold-light);
-      display: inline-block;
-      animation: spinSlow 10s linear infinite;
-    }
-
-    @keyframes spinSlow {
-      from {
-        transform: rotate(0deg);
-      }
-
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    /* Header & Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 900;
-      background: rgba(250, 247, 242, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(197, 164, 109, 0.2);
-      transition: var(--transition);
-    }
-
-    header.scrolled {
-      background: rgba(255, 255, 255, 0.95);
-      box-shadow: 0 10px 30px rgba(34, 32, 29, 0.05);
-    }
-
-    .nav {
-      min-height: 82px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      transition: min-height 0.3s ease;
-    }
-
-    header.scrolled .nav {
-      min-height: 70px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-family: var(--font-serif);
-      font-weight: 700;
-      font-size: 18px;
-      letter-spacing: 0.02em;
-      line-height: 1.15;
-      color: var(--olive-dark);
-      transition: transform 0.3s ease;
-    }
-
-    .brand:hover {
-      transform: scale(1.02);
-    }
-
-    .brand-mark {
-      width: 44px;
-      height: 44px;
-      display: grid;
-      place-items: center;
-      border: 1.5px solid var(--gold);
-      border-radius: 50%;
-      color: var(--olive-dark);
-      font: italic 26px var(--font-serif);
-      background: radial-gradient(circle at 30% 30%, #FFF, #F3ECE1);
-      box-shadow: 0 4px 15px rgba(197, 164, 109, 0.25);
-      position: relative;
-    }
-
-    .brand-mark::after {
-      content: "";
-      position: absolute;
-      inset: -4px;
-      border-radius: 50%;
-      border: 1px dashed rgba(197, 164, 109, 0.4);
-      animation: spinSlow 30s linear infinite;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-      font-size: 13.5px;
-      font-weight: 500;
-    }
-
-    .nav-links a:not(.btn-primary) {
-      position: relative;
-      color: var(--ink);
-      transition: color 0.3s ease;
-      padding: 6px 0;
-    }
-
-    .nav-links a:not(.btn-primary)::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 0%;
-      height: 2px;
-      background: var(--gold);
-      transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      border-radius: 2px;
-    }
-
-    .nav-links a:not(.btn-primary):hover {
-      color: var(--olive);
-    }
-
-    .nav-links a:not(.btn-primary):hover::after {
-      width: 100%;
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-height: 50px;
-      padding: 0 28px;
-      font-size: 13.5px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      border-radius: var(--radius-full);
-      cursor: pointer;
-      position: relative;
-      overflow: hidden;
-      border: 1px solid transparent;
-      transition: var(--transition);
-      z-index: 1;
-    }
-
-    .btn::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
-      transition: left 0.6s ease;
-      z-index: -1;
-    }
-
-    .btn:hover::before {
-      left: 100%;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--olive-dark), #3f4e31);
-      color: #FFFFFF;
-      box-shadow: 0 6px 20px rgba(47, 59, 37, 0.25);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px rgba(47, 59, 37, 0.35);
-      background: linear-gradient(135deg, var(--olive), var(--olive-dark));
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, #c5a46d, #b3925c);
-      color: #FFFFFF;
-      box-shadow: 0 6px 20px rgba(197, 164, 109, 0.35);
-    }
-
-    .btn-gold:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 28px rgba(197, 164, 109, 0.45);
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.8);
-      color: var(--olive-dark);
-      border-color: rgba(90, 107, 72, 0.3);
-      backdrop-filter: blur(8px);
-    }
-
-    .btn-secondary:hover {
-      background: var(--olive-dark);
-      color: #FFFFFF;
-      border-color: var(--olive-dark);
-      transform: translateY(-2px);
-    }
-
-    /* Mobile Menu Toggle */
-    .mobile-toggle {
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      gap: 5px;
-      width: 42px;
-      height: 42px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--sand);
-      background: transparent;
-      cursor: pointer;
-      padding: 8px;
-    }
-
-    .mobile-toggle span {
-      display: block;
-      width: 100%;
-      height: 2px;
-      background: var(--ink);
-      border-radius: 2px;
-      transition: var(--transition);
-    }
-
     /* Hero Section */
     .hero {
       position: relative;
-      padding-block: 80px 100px;
+      padding-block: 68px 92px;
       z-index: 2;
     }
 
@@ -390,7 +36,7 @@
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       align-items: center;
-      gap: 60px;
+      gap: 56px;
     }
 
     .hero-badge {
@@ -406,27 +52,22 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       animation: pulseGlow 3s infinite alternate ease-in-out;
     }
 
     @keyframes pulseGlow {
-      0% {
-        box-shadow: 0 0 0 rgba(197, 164, 109, 0);
-      }
-
-      100% {
-        box-shadow: 0 0 20px rgba(197, 164, 109, 0.25);
-      }
+      0% { box-shadow: 0 0 0 rgba(197, 164, 109, 0); }
+      100% { box-shadow: 0 0 20px rgba(197, 164, 109, 0.25); }
     }
 
     .hero h1 {
       font-family: var(--font-serif);
       font-weight: 600;
-      font-size: clamp(48px, 6.5vw, 76px);
+      font-size: clamp(44px, 6.2vw, 74px);
       line-height: 1.05;
       letter-spacing: -0.025em;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       color: var(--ink);
     }
 
@@ -450,26 +91,27 @@
     }
 
     .hero-lead {
-      font-size: 17.5px;
+      font-size: 17px;
       color: var(--muted);
       max-width: 520px;
       line-height: 1.7;
-      margin-bottom: 36px;
+      margin-bottom: 32px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 48px;
+      gap: 14px;
+      margin-bottom: 42px;
     }
 
     .hero-stats {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 36px;
-      padding-top: 32px;
+      gap: 28px 36px;
+      padding-top: 28px;
       border-top: 1px solid rgba(197, 164, 109, 0.3);
     }
 
@@ -483,7 +125,7 @@
     }
 
     .stat-item p {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -500,7 +142,7 @@
     .visual-card-wrap {
       position: relative;
       width: 100%;
-      max-width: 440px;
+      max-width: 420px;
       aspect-ratio: 4/5;
       border-radius: 200px 200px 32px 32px;
       padding: 10px;
@@ -535,25 +177,19 @@
 
     .monogram-art {
       font-family: var(--font-serif);
-      font-size: 140px;
+      font-size: 136px;
       font-style: italic;
       line-height: 1;
       color: rgba(255, 255, 255, 0.95);
       text-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       z-index: 1;
-      transform: translateY(-10px);
       animation: floatSubtle 6s ease-in-out infinite alternate;
     }
 
     @keyframes floatSubtle {
-      0% {
-        transform: translateY(-10px);
-      }
-
-      100% {
-        transform: translateY(6px);
-      }
+      0% { transform: translateY(-10px); }
+      100% { transform: translateY(6px); }
     }
 
     .visual-quote {
@@ -570,15 +206,14 @@
       font-size: 12px;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.7);
+      color: rgba(255, 255, 255, 0.72);
       z-index: 1;
     }
 
-    /* Floating badges on hero */
     .floating-card {
       position: absolute;
-      padding: 14px 20px;
-      background: rgba(255, 255, 255, 0.94);
+      padding: 13px 18px;
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(197, 164, 109, 0.35);
       border-radius: var(--radius-md);
@@ -592,24 +227,19 @@
 
     .badge-top-left {
       top: 15%;
-      left: -30px;
+      left: -24px;
       animation-delay: -1s;
     }
 
     .badge-bottom-right {
       bottom: 8%;
-      right: -25px;
+      right: -18px;
       animation-delay: -3s;
     }
 
     @keyframes floatBadge {
-      0% {
-        transform: translateY(0px) rotate(0deg);
-      }
-
-      100% {
-        transform: translateY(-12px) rotate(1deg);
-      }
+      0% { transform: translateY(0px) rotate(0deg); }
+      100% { transform: translateY(-12px) rotate(1deg); }
     }
 
     .badge-icon {
@@ -621,11 +251,12 @@
       display: grid;
       place-items: center;
       font-size: 18px;
+      flex-shrink: 0;
     }
 
     .badge-text strong {
       display: block;
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--ink);
     }
 
@@ -634,56 +265,77 @@
       color: var(--muted);
     }
 
-    /* Section Headers */
-    .section-header {
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto 56px;
+    /* Quick App Shortcuts Strip (Mobile & Desktop) */
+    .quick-shortcuts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 2;
     }
 
-    .section-eyebrow {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--olive);
-      margin-bottom: 12px;
+    .shortcut-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(197, 164, 109, 0.28);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
     }
 
-    .section-header h2 {
-      font-family: var(--font-serif);
-      font-size: clamp(34px, 4.2vw, 48px);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      margin-bottom: 16px;
+    .shortcut-pill:hover {
+      transform: translateY(-3px);
+      background: #FFFFFF;
+      border-color: var(--gold);
+      box-shadow: var(--shadow-md);
     }
 
-    .section-header p {
+    .shortcut-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--bg-warm);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .shortcut-pill strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--olive-dark);
+    }
+
+    .shortcut-pill span {
+      font-size: 11.5px;
       color: var(--muted);
-      font-size: 15.5px;
-      line-height: 1.65;
     }
 
     /* Services Section */
     .services-section {
-      padding-block: 100px;
+      padding-block: 92px;
       background: var(--bg-paper);
       position: relative;
+      z-index: 2;
     }
 
     .services-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
+      gap: 22px;
     }
 
     .service-card {
       background: var(--bg-cream);
       border: 1px solid rgba(197, 164, 109, 0.25);
       border-radius: var(--radius-md);
-      padding: 32px 26px;
+      padding: 30px 24px;
       position: relative;
       overflow: hidden;
       display: flex;
@@ -716,20 +368,16 @@
       opacity: 1;
     }
 
-    .service-top {
-      margin-bottom: 24px;
-    }
-
     .service-icon-box {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       border-radius: 14px;
       background: var(--bg-warm);
       color: var(--olive-dark);
       display: grid;
       place-items: center;
-      margin-bottom: 20px;
-      font-size: 24px;
+      margin-bottom: 18px;
+      font-size: 23px;
       transition: var(--transition);
       border: 1px solid rgba(197, 164, 109, 0.3);
     }
@@ -745,7 +393,7 @@
       font-size: 15px;
       font-style: italic;
       color: var(--gold);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .service-card h3 {
@@ -754,19 +402,19 @@
       font-weight: 600;
       line-height: 1.2;
       color: var(--ink);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .service-card p {
       font-size: 13.5px;
       color: var(--muted);
       line-height: 1.6;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .service-features {
       list-style: none;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .service-features li {
@@ -775,7 +423,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .service-features li span {
@@ -792,7 +440,7 @@
       align-items: center;
       gap: 6px;
       padding: 8px 0;
-      border-top: 1px dashed rgba(197, 164, 109, 0.3);
+      border-top: 1px dashed rgba(197, 164, 109, 0.35);
       transition: gap 0.2s ease, color 0.2s ease;
     }
 
@@ -801,22 +449,19 @@
       gap: 10px;
     }
 
-    /* Experience / Diferenciais Section */
+    /* Experience Section */
     .experience-section {
-      padding-block: 100px;
+      padding-block: 96px;
       background: linear-gradient(180deg, var(--bg-cream), var(--bg-warm));
       position: relative;
+      z-index: 2;
     }
 
     .experience-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       align-items: center;
-      gap: 70px;
-    }
-
-    .experience-visual {
-      position: relative;
+      gap: 64px;
     }
 
     .experience-image-card {
@@ -826,7 +471,7 @@
       box-shadow: var(--shadow-lg);
       border: 1px solid rgba(197, 164, 109, 0.4);
       background: linear-gradient(135deg, #32402b, #1b2416);
-      padding: 60px 40px;
+      padding: 56px 36px;
       color: #FFF;
       text-align: center;
     }
@@ -847,9 +492,9 @@
 
     .experience-image-card p {
       font-size: 15px;
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba(255, 255, 255, 0.82);
       max-width: 380px;
-      margin: 0 auto 30px;
+      margin: 0 auto 28px;
     }
 
     .experience-tags {
@@ -863,15 +508,14 @@
       padding: 6px 14px;
       border-radius: var(--radius-full);
       background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       font-size: 12px;
       color: #FFFFFF;
-      letter-spacing: 0.04em;
     }
 
     .diff-list {
       display: grid;
-      gap: 24px;
+      gap: 20px;
     }
 
     .diff-item {
@@ -879,7 +523,7 @@
       gap: 18px;
       padding: 20px;
       border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(197, 164, 109, 0.25);
       transition: var(--transition);
@@ -908,7 +552,7 @@
     .diff-item h4 {
       font-family: var(--font-serif);
       font-size: 20px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       color: var(--olive-dark);
     }
 
@@ -920,8 +564,10 @@
 
     /* Testimonials Section */
     .testimonials-section {
-      padding-block: 100px;
+      padding-block: 96px;
       background: var(--bg-paper);
+      position: relative;
+      z-index: 2;
     }
 
     .testimonials-grid {
@@ -934,7 +580,7 @@
       background: var(--bg-cream);
       border: 1px solid rgba(197, 164, 109, 0.25);
       border-radius: var(--radius-md);
-      padding: 32px 28px;
+      padding: 30px 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -950,7 +596,7 @@
     .stars {
       color: #E2A63B;
       font-size: 16px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       letter-spacing: 2px;
     }
 
@@ -960,7 +606,7 @@
       font-style: italic;
       color: var(--ink);
       line-height: 1.5;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .testimonial-author {
@@ -979,8 +625,9 @@
       color: var(--gold-light);
       display: grid;
       place-items: center;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
+      flex-shrink: 0;
     }
 
     .author-info strong {
@@ -996,26 +643,27 @@
 
     /* Booking Section */
     .booking-section {
-      padding-block: 100px;
+      padding-block: 96px;
       background: linear-gradient(135deg, #f1ece4, #e8e2d6);
       position: relative;
+      z-index: 2;
     }
 
     .booking-layout {
       display: grid;
       grid-template-columns: 0.85fr 1.15fr;
       align-items: start;
-      gap: 60px;
+      gap: 56px;
     }
 
     .booking-info {
       position: sticky;
-      top: 110px;
+      top: 104px;
     }
 
     .booking-info h2 {
       font-family: var(--font-serif);
-      font-size: clamp(36px, 4vw, 50px);
+      font-size: clamp(34px, 4vw, 48px);
       line-height: 1.1;
       margin-bottom: 18px;
       color: var(--olive-dark);
@@ -1025,7 +673,7 @@
       color: var(--muted);
       font-size: 15.5px;
       line-height: 1.7;
-      margin-bottom: 30px;
+      margin-bottom: 26px;
     }
 
     .booking-perks {
@@ -1052,13 +700,13 @@
       display: grid;
       place-items: center;
       font-size: 12px;
+      flex-shrink: 0;
     }
 
-    /* Form Container */
     .form-container {
       background: #FFFFFF;
       border-radius: var(--radius-lg);
-      padding: 42px;
+      padding: 40px;
       border: 1px solid rgba(197, 164, 109, 0.35);
       box-shadow: var(--shadow-lg);
       position: relative;
@@ -1068,26 +716,26 @@
       font-family: var(--font-serif);
       font-size: 26px;
       font-weight: 600;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       color: var(--olive-dark);
     }
 
     .form-subtitle {
       font-size: 13px;
       color: var(--muted);
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .booking-form {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 20px 18px;
+      gap: 18px 16px;
     }
 
     .form-group {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .form-group.full {
@@ -1098,15 +746,14 @@
       font-size: 12.5px;
       font-weight: 600;
       color: var(--ink);
-      letter-spacing: 0.02em;
     }
 
     .form-group input,
     .form-group select,
     .form-group textarea {
       width: 100%;
-      min-height: 50px;
-      padding: 12px 16px;
+      min-height: 48px;
+      padding: 11px 14px;
       border: 1.5px solid var(--sand);
       border-radius: var(--radius-sm);
       color: var(--ink);
@@ -1116,7 +763,7 @@
     }
 
     .form-group textarea {
-      min-height: 95px;
+      min-height: 92px;
       resize: vertical;
     }
 
@@ -1129,13 +776,12 @@
       box-shadow: 0 0 0 3px rgba(90, 107, 72, 0.18);
     }
 
-    /* Live Message Preview Box */
     .preview-box {
       grid-column: 1 / -1;
       background: #F4EFE6;
       border: 1px dashed rgba(197, 164, 109, 0.6);
       border-radius: var(--radius-sm);
-      padding: 14px 18px;
+      padding: 14px 16px;
       font-size: 12.5px;
       color: var(--muted);
       display: flex;
@@ -1145,16 +791,17 @@
 
     .preview-box strong {
       color: var(--olive-dark);
-      font-size: 11.5px;
+      font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
     }
 
     .preview-text {
       white-space: pre-wrap;
-      font-family: monospace;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12px;
       color: #384232;
+      word-break: break-word;
     }
 
     .form-footer-note {
@@ -1180,15 +827,17 @@
 
     /* FAQ Section */
     .faq-section {
-      padding-block: 100px;
+      padding-block: 92px;
       background: var(--bg-cream);
+      position: relative;
+      z-index: 2;
     }
 
     .faq-list {
       max-width: 760px;
       margin: 0 auto;
       display: grid;
-      gap: 16px;
+      gap: 14px;
     }
 
     .faq-item {
@@ -1205,7 +854,7 @@
 
     .faq-question {
       width: 100%;
-      padding: 22px 28px;
+      padding: 20px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -1243,28 +892,30 @@
       max-height: 0;
       overflow: hidden;
       transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-      padding: 0 28px;
+      padding: 0 24px;
       color: var(--muted);
       font-size: 14px;
       line-height: 1.65;
     }
 
     .faq-item.active .faq-answer {
-      padding-bottom: 24px;
+      padding-bottom: 22px;
     }
 
     /* Location & Contact Section */
     .contact-section {
-      padding-block: 90px;
+      padding-block: 88px;
       background: #FFFFFF;
       border-top: 1px solid var(--sand);
       text-align: center;
+      position: relative;
+      z-index: 2;
     }
 
     .contact-card-wrap {
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
-      padding: 40px;
+      padding: 40px 32px;
       background: var(--bg-cream);
       border-radius: var(--radius-lg);
       border: 1px solid rgba(197, 164, 109, 0.35);
@@ -1281,26 +932,26 @@
     .contact-card-wrap p {
       color: var(--muted);
       font-size: 15px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .contact-info-pills {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 16px;
-      margin: 28px 0;
+      gap: 12px;
+      margin: 24px 0;
     }
 
     .info-pill {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 10px 20px;
+      gap: 8px;
+      padding: 10px 18px;
       border-radius: var(--radius-full);
       background: #FFFFFF;
       border: 1px solid var(--sand);
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--ink);
     }
 
@@ -1309,159 +960,48 @@
       font-weight: 600;
     }
 
-    .info-pill a:hover {
-      text-decoration: underline;
-    }
-
-    /* Footer */
-    footer {
-      background: var(--bg-dark);
-      color: rgba(255, 255, 255, 0.7);
-      padding-block: 50px 30px;
-      font-size: 13px;
-      text-align: center;
-    }
-
-    .footer-brand {
-      font-family: var(--font-serif);
-      font-size: 24px;
-      color: #FFFFFF;
-      margin-bottom: 12px;
-    }
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 24px;
-      margin-bottom: 28px;
-    }
-
-    .footer-links a:hover {
-      color: var(--gold-light);
-    }
-
-    .footer-copy {
-      font-size: 11.5px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      padding-top: 24px;
-      color: rgba(255, 255, 255, 0.45);
-    }
-
-    /* Floating WhatsApp Button */
-    .whatsapp-float {
-      position: fixed;
-      bottom: 28px;
-      right: 28px;
-      z-index: 999;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 20px;
-      background: #25D366;
-      color: #FFFFFF;
-      border-radius: var(--radius-full);
-      box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
-      font-size: 13.5px;
-      font-weight: 600;
-      transition: var(--transition);
-      animation: pulseBtn 3s infinite;
-    }
-
-    .whatsapp-float:hover {
-      transform: translateY(-4px) scale(1.03);
-      box-shadow: 0 16px 36px rgba(37, 211, 102, 0.55);
-      color: #FFFFFF;
-    }
-
-    .wa-icon-svg {
-      width: 22px;
-      height: 22px;
-      fill: currentColor;
-    }
-
-    .online-indicator {
-      width: 9px;
-      height: 9px;
+    /* Booking Success Sheet */
+    .confirm-check-circle {
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
-      background: #FFFFFF;
+      background: linear-gradient(135deg, #25D366, #1da851);
+      color: #FFF;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      margin: 0 auto 16px;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
+    }
+
+    .protocol-pill {
       display: inline-block;
-      animation: blink 2s infinite ease-in-out;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      background: var(--bg-warm);
+      border: 1px solid var(--sand);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--olive-dark);
+      margin-bottom: 16px;
     }
 
-    @keyframes blink {
-
-      0%,
-      100% {
-        opacity: 1;
-      }
-
-      50% {
-        opacity: 0.3;
-      }
+    .confirm-summary {
+      background: var(--bg-cream);
+      border: 1px solid var(--sand);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 13px;
+      margin-bottom: 20px;
+      display: grid;
+      gap: 6px;
     }
 
-    @keyframes pulseBtn {
-      0% {
-        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6);
-      }
-
-      70% {
-        box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
-      }
-
-      100% {
-        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
-      }
-    }
-
-    /* Scroll Animation Reveal Classes */
-    .reveal {
-      opacity: 0;
-      transform: translateY(35px);
-      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .reveal-left {
-      opacity: 0;
-      transform: translateX(-40px);
-      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .reveal-right {
-      opacity: 0;
-      transform: translateX(40px);
-      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .reveal.active,
-    .reveal-left.active,
-    .reveal-right.active {
-      opacity: 1;
-      transform: translate(0, 0);
-    }
-
-    /* Stagger Delays */
-    .delay-1 {
-      transition-delay: 0.1s;
-    }
-
-    .delay-2 {
-      transition-delay: 0.2s;
-    }
-
-    .delay-3 {
-      transition-delay: 0.3s;
-    }
-
-    .delay-4 {
-      transition-delay: 0.4s;
-    }
-
-    /* Responsive Adjustments */
     @media (max-width: 992px) {
       .hero-grid {
         grid-template-columns: 1fr;
-        gap: 48px;
+        gap: 40px;
       }
 
       .hero-visual {
@@ -1469,8 +1009,12 @@
       }
 
       .visual-card-wrap {
-        max-width: 360px;
+        max-width: 340px;
         margin-inline: auto;
+      }
+
+      .quick-shortcuts {
+        grid-template-columns: repeat(2, 1fr);
       }
 
       .services-grid {
@@ -1479,7 +1023,7 @@
 
       .experience-grid {
         grid-template-columns: 1fr;
-        gap: 48px;
+        gap: 40px;
       }
 
       .testimonials-grid {
@@ -1488,7 +1032,7 @@
 
       .booking-layout {
         grid-template-columns: 1fr;
-        gap: 40px;
+        gap: 36px;
       }
 
       .booking-info {
@@ -1497,36 +1041,26 @@
     }
 
     @media (max-width: 768px) {
-      .nav-links {
-        position: fixed;
-        top: 82px;
-        right: 0;
-        left: 0;
-        background: rgba(250, 247, 242, 0.98);
-        backdrop-filter: blur(20px);
-        flex-direction: column;
-        padding: 30px;
-        gap: 20px;
-        border-bottom: 1px solid var(--sand);
-        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-        transform: translateY(-120%);
-        opacity: 0;
-        pointer-events: none;
-        transition: transform 0.4s ease, opacity 0.3s ease;
-      }
-
-      .nav-links.open {
-        transform: translateY(0);
-        opacity: 1;
-        pointer-events: auto;
-      }
-
-      .mobile-toggle {
-        display: flex;
+      .hero {
+        padding-block: 36px 64px;
       }
 
       .hero h1 {
-        font-size: 42px;
+        font-size: 40px;
+      }
+
+      .hero-stats {
+        gap: 20px;
+      }
+
+      .quick-shortcuts {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .shortcut-pill {
+        padding: 12px;
+        gap: 10px;
       }
 
       .services-grid {
@@ -1534,90 +1068,102 @@
       }
 
       .form-container {
-        padding: 26px 20px;
+        padding: 26px 18px;
       }
 
       .booking-form {
         grid-template-columns: 1fr;
       }
 
-      .whatsapp-float span.wa-label {
-        display: none;
-      }
-
-      .whatsapp-float {
-        padding: 14px;
-        border-radius: 50%;
-      }
-
       .floating-card {
         display: none;
       }
+
+      .contact-card-wrap {
+        padding: 28px 18px;
+      }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.001ms !important;
-        transition-duration: 0.001ms !important;
-      }
-
-      .reveal,
-      .reveal-left,
-      .reveal-right {
-        opacity: 1 !important;
-        transform: none !important;
+    @media (max-width: 440px) {
+      .quick-shortcuts {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 
 <body>
-
-  <!-- Barra de progresso de rolagem -->
   <div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Ambient background glow elements -->
-  <div class="ambient-glow glow-1" aria-hidden="true"></div>
-  <div class="ambient-glow glow-2" aria-hidden="true"></div>
-  <div class="ambient-glow glow-3" aria-hidden="true"></div>
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="ambient-glow glow-3"></div>
+  </div>
 
   <!-- Top Announcement Bar -->
   <div class="announcement">
     <span class="badge-sparkle">✦</span>
-    <span>Salão & Studio Simone · Beleza, cuidado e bem-estar em São Paulo</span>
+    <span>Salão & Studio Simone · Beleza e bem-estar em São Paulo</span>
     <span class="badge-sparkle">✦</span>
   </div>
 
-  <!-- Header & Navigation -->
+  <!-- Header -->
   <header id="main-header">
     <nav class="nav container" aria-label="Navegação principal">
-      <a class="brand" href="#inicio" aria-label="Studios e Salão de Beleza Simone, voltar ao início">
+      <a class="brand" href="index.html" aria-label="Studios e Salão de Beleza Simone, início">
         <span class="brand-mark" aria-hidden="true">S</span>
         <span>STUDIOS E SALÃO<br>DE BELEZA SIMONE</span>
       </a>
 
-      <div class="nav-links" id="nav-menu">
-        <a href="#servicos">Serviços</a>
-        <a href="#experiencia">O Espaço</a>
-        <a href="#depoimentos">Depoimentos</a>
-        <a href="#faq">Dúvidas</a>
-        <a href="#localizacao">Localização</a>
-        <a class="btn btn-primary" href="#agendamento">Agendar Horário</a>
+      <div class="nav-links">
+        <a href="index.html" data-nav-page="index.html">Início</a>
+        <a href="servicos.html" data-nav-page="servicos.html">Serviços & Combos</a>
+        <a href="galeria.html" data-nav-page="galeria.html">Galeria</a>
+        <a href="sobre.html" data-nav-page="sobre.html">O Espaço</a>
+        <a href="#agendamento">Agendar</a>
       </div>
 
-      <button class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menu de navegação" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <div class="nav-actions-right">
+        <div class="studio-status-pill" data-studio-status title="Horário de atendimento em São Paulo">
+          <span class="dot"></span>
+          <span class="status-text">Verificando...</span>
+        </div>
+        <a class="btn btn-primary btn-sm" href="#agendamento" style="display: inline-flex;">Agendar</a>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </nav>
   </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" id="drawer-backdrop"></div>
+    <div class="mobile-drawer-panel" role="dialog" aria-label="Menu de navegação">
+      <div class="drawer-header">
+        <strong style="font-family: var(--font-serif); font-size: 20px; color: var(--olive-dark);">Studio Simone</strong>
+        <button class="drawer-close" id="drawer-close" aria-label="Fechar menu">✕</button>
+      </div>
+      <div class="studio-status-pill" data-studio-status style="align-self: flex-start; margin-bottom: 6px;">
+        <span class="dot"></span>
+        <span class="status-text">Ter–Sáb · 09h às 19h</span>
+      </div>
+      <a class="drawer-link" href="index.html" data-nav-page="index.html">🏠 Início</a>
+      <a class="drawer-link" href="servicos.html" data-nav-page="servicos.html">✨ Serviços & Monte seu Combo</a>
+      <a class="drawer-link" href="galeria.html" data-nav-page="galeria.html">📸 Galeria & Resultados</a>
+      <a class="drawer-link" href="sobre.html" data-nav-page="sobre.html">🌿 O Espaço & Localização</a>
+      <a class="drawer-link" href="#agendamento">📅 Solicitar Agendamento</a>
+      <a class="drawer-link" href="admin.html">🔒 Painel da Simone</a>
+      <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid var(--sand);">
+        <a class="btn btn-whatsapp" style="width: 100%;" href="https://wa.me/5511983758528" target="_blank" rel="noopener noreferrer">
+          💬 Falar no WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
 
   <main>
     <!-- HERO SECTION -->
@@ -1640,7 +1186,7 @@
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
             </a>
-            <a class="btn btn-secondary" href="#servicos">Conhecer Serviços</a>
+            <a class="btn btn-secondary" href="servicos.html">Explorar Menu & Combos</a>
           </div>
 
           <div class="hero-stats">
@@ -1668,7 +1214,6 @@
             </div>
           </div>
 
-          <!-- Floating Badges -->
           <div class="floating-card badge-top-left" aria-hidden="true">
             <div class="badge-icon">🌿</div>
             <div class="badge-text">
@@ -1688,18 +1233,53 @@
       </div>
     </section>
 
+    <!-- APP QUICK SHORTCUTS -->
+    <section class="container reveal" aria-label="Atalhos rápidos do aplicativo">
+      <div class="quick-shortcuts">
+        <a href="servicos.html" class="shortcut-pill">
+          <div class="shortcut-icon">💎</div>
+          <div>
+            <strong>Monte seu Combo</strong>
+            <span>Combine serviços em 1 clique</span>
+          </div>
+        </a>
+        <a href="galeria.html" class="shortcut-pill">
+          <div class="shortcut-icon">📸</div>
+          <div>
+            <strong>Galeria & Antes/Depois</strong>
+            <span>Veja nossos resultados</span>
+          </div>
+        </a>
+        <a href="sobre.html" class="shortcut-pill">
+          <div class="shortcut-icon">📍</div>
+          <div>
+            <strong>Como Chegar</strong>
+            <span>Mapa, Waze e horários</span>
+          </div>
+        </a>
+        <a href="#agendamento" class="shortcut-pill">
+          <div class="shortcut-icon">📅</div>
+          <div>
+            <strong>Agendar Horário</strong>
+            <span>Confirmação via WhatsApp</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
     <!-- SERVICES SECTION -->
     <section class="services-section" id="servicos">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-eyebrow">Nosso Menu de Tratamentos</span>
           <h2>Cuidado completo para cada detalhe</h2>
-          <p>Técnicas modernas e produtos de primeira linha para valorizar o melhor da sua beleza.</p>
+          <p>Toque em uma especialidade para agendar ou explore o catálogo completo para montar seu combo.</p>
         </div>
 
         <div class="services-grid">
-          <!-- Card 1 -->
-          <article class="service-card reveal delay-1" onclick="selectServiceAndScroll('Estética capilar')">
+          <article class="service-card reveal delay-1" role="button" tabindex="0"
+            onclick="selectServiceAndScroll('Estética capilar')"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectServiceAndScroll('Estética capilar');}">
             <div class="service-top">
               <div class="service-icon-box">💇‍♀️</div>
               <div class="service-number">01</div>
@@ -1719,8 +1299,9 @@
             </div>
           </article>
 
-          <!-- Card 2 -->
-          <article class="service-card reveal delay-2" onclick="selectServiceAndScroll('Unhas (manicure/pedicure)')">
+          <article class="service-card reveal delay-2" role="button" tabindex="0"
+            onclick="selectServiceAndScroll('Unhas (manicure/pedicure)')"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectServiceAndScroll('Unhas (manicure/pedicure)');}">
             <div class="service-top">
               <div class="service-icon-box">💅</div>
               <div class="service-number">02</div>
@@ -1740,8 +1321,9 @@
             </div>
           </article>
 
-          <!-- Card 3 -->
-          <article class="service-card reveal delay-3" onclick="selectServiceAndScroll('Sobrancelhas')">
+          <article class="service-card reveal delay-3" role="button" tabindex="0"
+            onclick="selectServiceAndScroll('Sobrancelhas')"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectServiceAndScroll('Sobrancelhas');}">
             <div class="service-top">
               <div class="service-icon-box">👁️</div>
               <div class="service-number">03</div>
@@ -1761,8 +1343,9 @@
             </div>
           </article>
 
-          <!-- Card 4 -->
-          <article class="service-card reveal delay-4" onclick="selectServiceAndScroll('Beleza e estética')">
+          <article class="service-card reveal delay-4" role="button" tabindex="0"
+            onclick="selectServiceAndScroll('Beleza e estética')"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectServiceAndScroll('Beleza e estética');}">
             <div class="service-top">
               <div class="service-icon-box">🌸</div>
               <div class="service-number">04</div>
@@ -1782,6 +1365,10 @@
             </div>
           </article>
         </div>
+
+        <div style="text-align: center; margin-top: 36px;" class="reveal">
+          <a href="servicos.html" class="btn btn-secondary">Ver todos os tratamentos e montar combo →</a>
+        </div>
       </div>
     </section>
 
@@ -1800,13 +1387,16 @@
                 <span class="exp-pill">✨ Atendimento Calmo</span>
                 <span class="exp-pill">📍 Fácil Acesso</span>
               </div>
+              <div style="margin-top: 26px;">
+                <a href="sobre.html" class="btn btn-gold btn-sm">Conhecer nossa história</a>
+              </div>
             </div>
           </div>
 
           <div class="experience-content reveal-right">
             <span class="section-eyebrow">Por que nos escolher</span>
             <h2
-              style="font-family: var(--font-serif); font-size: clamp(34px, 4vw, 46px); line-height: 1.15; margin-bottom: 24px;">
+              style="font-family: var(--font-serif); font-size: clamp(32px, 4vw, 46px); line-height: 1.15; margin-bottom: 24px;">
               Cada minuto planejado para renovar sua confiança.
             </h2>
 
@@ -1907,13 +1497,13 @@
           <span class="section-eyebrow">Agendamento Fácil</span>
           <h2>Vamos agendar o seu momento especial?</h2>
           <p>
-            Preencha os campos ao lado com as informações desejadas. Ao clicar em continuar, direcionaremos você
-            diretamente para o nosso WhatsApp com os dados organizados para confirmação rápida da equipe.
+            Preencha os campos ao lado com as informações desejadas. Ao enviar, seu pedido é registrado com segurança e
+            preparamos seu contato direto no WhatsApp da Simone para confirmar o horário.
           </p>
           <ul class="booking-perks">
             <li>
               <span class="check-icon">✓</span>
-              <span>Resposta ágil da equipe</span>
+              <span>Registro imediato no sistema do salão</span>
             </li>
             <li>
               <span class="check-icon">✓</span>
@@ -1921,7 +1511,7 @@
             </li>
             <li>
               <span class="check-icon">✓</span>
-              <span>Nenhum dado é salvo no site (100% privado)</span>
+              <span>Confirmação personalizada pelo WhatsApp</span>
             </li>
           </ul>
         </div>
@@ -1951,6 +1541,7 @@
                 <option value="Unhas (manicure/pedicure)">Unhas (manicure/pedicure / spa)</option>
                 <option value="Sobrancelhas">Design de Sobrancelhas</option>
                 <option value="Beleza e estética">Beleza e estética geral</option>
+                <option value="Combo Personalizado">Combo Personalizado (vários serviços)</option>
                 <option value="Outro serviço">Outro serviço / Consulta personalizada</option>
               </select>
             </div>
@@ -1962,21 +1553,19 @@
 
             <div class="form-group full">
               <label for="details">Observações ou preferências (opcional)</label>
-              <textarea id="details" name="details" maxlength="300"
+              <textarea id="details" name="details" maxlength="350"
                 placeholder="Ex: prefiro no período da tarde, tenho química recente no cabelo, etc."></textarea>
             </div>
 
-            <!-- Preview em tempo real da mensagem -->
             <div class="preview-box" id="preview-box">
               <strong>Prévia da sua mensagem:</strong>
               <div class="preview-text" id="preview-text">Preencha o formulário para visualizar a mensagem...</div>
             </div>
 
-            <p class="form-footer-note">Ao clicar abaixo, o WhatsApp abrirá com sua mensagem preenchida para envio à
-              Simone.</p>
+            <p class="form-footer-note">Ao confirmar, seu agendamento será registrado e o WhatsApp abrirá com a mensagem pronta.</p>
 
             <button class="btn btn-primary btn-submit" type="submit" id="submit-btn">
-              <span>Continuar e Abrir WhatsApp</span>
+              <span>Confirmar & Abrir WhatsApp</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
@@ -1999,29 +1588,28 @@
 
         <div class="faq-list reveal">
           <div class="faq-item">
-            <button class="faq-question">
+            <button class="faq-question" type="button" aria-expanded="false">
               <span>Como funciona a confirmação do agendamento?</span>
               <span class="faq-toggle-icon">+</span>
             </button>
             <div class="faq-answer">
-              <p>Ao preencher o formulário, você será direcionada para o WhatsApp do salão. A Simone ou nossa equipe
-                responderá confirmando os horários disponíveis e reservando a sua vaga.</p>
+              <p>Ao preencher o formulário, seu pedido fica registrado no sistema e geramos o link direto para o WhatsApp
+                do salão. A Simone ou nossa equipe responderá confirmando os horários disponíveis.</p>
             </div>
           </div>
 
           <div class="faq-item">
-            <button class="faq-question">
+            <button class="faq-question" type="button" aria-expanded="false">
               <span>Quais são as formas de pagamento aceitas?</span>
               <span class="faq-toggle-icon">+</span>
             </button>
             <div class="faq-answer">
-              <p>Aceitamos Pix, cartões de crédito e débito das principais bandeiras e pagamento em dinheiro no local.
-              </p>
+              <p>Aceitamos Pix, cartões de crédito e débito das principais bandeiras e pagamento em dinheiro no local.</p>
             </div>
           </div>
 
           <div class="faq-item">
-            <button class="faq-question">
+            <button class="faq-question" type="button" aria-expanded="false">
               <span>É necessário agendar com quanto tempo de antecedência?</span>
               <span class="faq-toggle-icon">+</span>
             </button>
@@ -2032,13 +1620,12 @@
           </div>
 
           <div class="faq-item">
-            <button class="faq-question">
+            <button class="faq-question" type="button" aria-expanded="false">
               <span>Posso fazer mais de um procedimento no mesmo dia?</span>
               <span class="faq-toggle-icon">+</span>
             </button>
             <div class="faq-answer">
-              <p>Com certeza! Você pode combinar cabelo, unhas e sobrancelhas no mesmo atendimento para otimizar o seu
-                tempo.</p>
+              <p>Com certeza! Na página <a href="servicos.html" style="color: var(--olive-dark); font-weight: 600; text-decoration: underline;">Serviços & Combos</a> você pode selecionar vários procedimentos juntos para otimizar seu tempo.</p>
             </div>
           </div>
         </div>
@@ -2060,12 +1647,11 @@
             </div>
             <div class="info-pill">
               <span>💬</span>
-              <a href="https://wa.me/5511983758528" target="_blank" rel="noopener noreferrer">WhatsApp: (11)
-                98375-8528</a>
+              <a href="https://wa.me/5511983758528" target="_blank" rel="noopener noreferrer">WhatsApp: (11) 98375-8528</a>
             </div>
           </div>
 
-          <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
+          <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
             <a class="btn btn-primary"
               href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Antonio+de+Alencar+213%2C+S%C3%A3o+Paulo"
               target="_blank" rel="noopener noreferrer">
@@ -2074,8 +1660,8 @@
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
               </svg>
             </a>
-            <a class="btn btn-secondary" href="https://wa.me/5511983758528" target="_blank" rel="noopener noreferrer">
-              <span>Falar no WhatsApp</span>
+            <a class="btn btn-secondary" href="sobre.html">
+              <span>Horários & Rotas</span>
             </a>
           </div>
         </div>
@@ -2088,15 +1674,15 @@
     <div class="container">
       <div class="footer-brand">Studios e Salão de Beleza Simone</div>
       <div class="footer-links">
-        <a href="#inicio">Início</a>
-        <a href="#servicos">Serviços</a>
-        <a href="#experiencia">Espaço</a>
+        <a href="index.html">Início</a>
+        <a href="servicos.html">Serviços & Combos</a>
+        <a href="galeria.html">Galeria</a>
+        <a href="sobre.html">O Espaço</a>
         <a href="#agendamento">Agendamento</a>
-        <a href="#localizacao">Localização</a>
       </div>
       <p class="footer-copy">
-        © 2026 Studios e Salão de Beleza Simone · Rua Antonio de Alencar, 213, São Paulo · Todos os direitos reservados. · 
-        <a href="admin.html" style="text-decoration: underline; opacity: 0.7;">Painel da Simone 🔒</a>
+        © 2026 Studios e Salão de Beleza Simone · Rua Antonio de Alencar, 213, São Paulo · Todos os direitos reservados. ·
+        <a href="admin.html" style="text-decoration: underline; opacity: 0.78;">Painel da Simone 🔒</a>
       </p>
     </div>
   </footer>
@@ -2107,18 +1693,82 @@
     <span class="online-indicator" aria-hidden="true"></span>
     <svg class="wa-icon-svg" viewBox="0 0 24 24">
       <path
-        d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.78 14.07c-.24.67-1.39 1.29-1.93 1.37-.5.08-1.14.12-3.67-.93-3.23-1.34-5.32-4.63-5.48-4.84-.16-.21-1.3-1.73-1.3-3.3s.82-2.35 1.11-2.67c.29-.32.64-.4 86-.4.22 0 .43.01.62.02.2.01.46-.07.72.55.26.62.9 2.19.98 2.35.08.16.13.35.03.56-.1.21-.16.34-.31.52-.16.18-.33.4-.47.54-.16.16-.33.34-.14.66.19.32.85 1.4 1.82 2.27 1.26 1.12 2.32 1.47 2.64 1.63.32.16.51.14.7-.08.19-.22.82-.96 1.04-1.29.22-.33.45-.27.75-.16.31.11 1.95.92 2.29 1.09.34.17.56.25.64.39.09.14.09.82-.15 1.49z" />
+        d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.78 14.07c-.24.67-1.39 1.29-1.93 1.37-.5.08-1.14.12-3.67-.93-3.23-1.34-5.32-4.63-5.48-4.84-.16-.21-1.3-1.73-1.3-3.3s.82-2.35 1.11-2.67c.29-.32.64-.4.86-.4.22 0 .43.01.62.02.2.01.46-.07.72.55.26.62.9 2.19.98 2.35.08.16.13.35.03.56-.1.21-.16.34-.31.52-.16.18-.33.4-.47.54-.16.16-.33.34-.14.66.19.32.85 1.4 1.82 2.27 1.26 1.12 2.32 1.47 2.64 1.63.32.16.51.14.7-.08.19-.22.82-.96 1.04-1.29.22-.33.45-.27.75-.16.31.11 1.95.92 2.29 1.09.34.17.56.25.64.39.09.14.09.82-.15 1.49z" />
     </svg>
     <span class="wa-label">Atendimento WhatsApp</span>
   </a>
 
-  <!-- SUPABASE CLIENT & CONFIG -->
+  <!-- MOBILE APP BOTTOM TAB BAR -->
+  <nav class="app-bottom-nav" aria-label="Menu rápido do aplicativo">
+    <a href="index.html" class="tab-item" data-nav-page="index.html">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Início</span>
+    </a>
+    <a href="servicos.html" class="tab-item" data-nav-page="servicos.html">
+      <svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg>
+      <span>Serviços</span>
+    </a>
+    <a href="#agendamento" class="tab-item tab-highlight">
+      <div class="tab-highlight-pill">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
+      </div>
+      <span>Agendar</span>
+    </a>
+    <a href="galeria.html" class="tab-item" data-nav-page="galeria.html">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-7 7"/></svg>
+      <span>Galeria</span>
+    </a>
+    <a href="sobre.html" class="tab-item" data-nav-page="sobre.html">
+      <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      <span>Espaço</span>
+    </a>
+  </nav>
+
+  <!-- PWA INSTALL BANNER -->
+  <div class="pwa-install-banner" id="pwa-install-banner" role="dialog" aria-label="Instalar aplicativo">
+    <div>
+      <strong style="display:block; font-size: 13.5px;">Instalar App Studio Simone</strong>
+      <span style="font-size: 11.5px; color: rgba(255,255,255,0.72);">Acesse agendamentos direto da tela inicial</span>
+    </div>
+    <div style="display:flex; gap:8px; flex-shrink:0;">
+      <button type="button" class="btn btn-gold btn-sm" id="pwa-install-btn">Instalar</button>
+      <button type="button" class="drawer-close" id="pwa-dismiss-btn" style="width:32px;height:32px;background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.2);" aria-label="Dispensar">✕</button>
+    </div>
+  </div>
+
+  <!-- BOOKING CONFIRMATION BOTTOM SHEET / MODAL -->
+  <div class="app-modal-overlay" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="app-modal-sheet" style="text-align: center;">
+      <div class="sheet-handle"></div>
+      <div class="confirm-check-circle">✓</div>
+      <div class="protocol-pill" id="confirm-protocol">Protocolo #0000</div>
+      <h3 id="confirm-title" style="font-family: var(--font-serif); font-size: 28px; color: var(--olive-dark); margin-bottom: 8px;">Solicitação Registrada!</h3>
+      <p style="font-size: 13.5px; color: var(--muted); margin-bottom: 18px;">
+        Seu pedido já foi salvo para a equipe. Agora toque no botão abaixo para enviar a confirmação no WhatsApp da Simone.
+      </p>
+
+      <div class="confirm-summary" id="confirm-summary"></div>
+
+      <div style="display: grid; gap: 10px;">
+        <a id="confirm-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="width: 100%;">
+          💬 Abrir WhatsApp com Mensagem Pronta
+        </a>
+        <button type="button" id="confirm-copy-btn" class="btn btn-secondary btn-sm" style="width: 100%;">
+          📋 Copiar mensagem de agendamento
+        </button>
+        <button type="button" id="confirm-close-btn" style="background:none;border:none;color:var(--muted);font-size:13px;padding:8px;cursor:pointer;">
+          Fechar e voltar ao site
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUPABASE CLIENT & SHARED APP -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
+  <script src="assets/js/app.js"></script>
 
-  <!-- SCRIPTS -->
   <script>
-    const whatsappNumber = "5511983758528";
     const bookingForm = document.querySelector("#booking-form");
     const nameInput = document.querySelector("#customer-name");
     const phoneInput = document.querySelector("#customer-phone");
@@ -2127,58 +1777,30 @@
     const detailsInput = document.querySelector("#details");
     const previewText = document.querySelector("#preview-text");
     const formStatus = document.querySelector("#form-status");
-    const header = document.querySelector("#main-header");
-    const scrollProgress = document.querySelector("#scroll-progress");
+
+    const confirmModal = document.querySelector("#confirm-modal");
+    const confirmProtocol = document.querySelector("#confirm-protocol");
+    const confirmSummary = document.querySelector("#confirm-summary");
+    const confirmWaLink = document.querySelector("#confirm-wa-link");
+    const confirmCopyBtn = document.querySelector("#confirm-copy-btn");
+    const confirmCloseBtn = document.querySelector("#confirm-close-btn");
 
     // Configurar data mínima (hoje)
     const localDate = new Date();
     localDate.setMinutes(localDate.getMinutes() - localDate.getTimezoneOffset());
     preferredDate.min = localDate.toISOString().slice(0, 10);
 
-    // Scroll Progress & Header effect
-    window.addEventListener("scroll", () => {
-      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      scrollProgress.style.width = scrolled + "%";
-
-      if (winScroll > 40) {
-        header.classList.add("scrolled");
-      } else {
-        header.classList.remove("scrolled");
-      }
-    });
-
-    // Mobile Menu Toggle
-    const mobileToggle = document.querySelector("#mobile-toggle");
-    const navMenu = document.querySelector("#nav-menu");
-
-    mobileToggle.addEventListener("click", () => {
-      const isOpen = navMenu.classList.toggle("open");
-      mobileToggle.setAttribute("aria-expanded", isOpen);
-    });
-
-    // Fechar menu mobile ao clicar em um link
-    navMenu.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        navMenu.classList.remove("open");
-        mobileToggle.setAttribute("aria-expanded", false);
-      });
-    });
-
-    // Máscara de telefone interativa (XX) XXXXX-XXXX
+    // Máscara de telefone interativa (suporta 10 e 11 dígitos)
     phoneInput.addEventListener("input", (e) => {
-      let x = e.target.value.replace(/\D/g, '').match(/(\d{0,2})(\d{0,5})(\d{0,4})/);
-      e.target.value = !x[2] ? x[1] : '(' + x[1] + ') ' + x[2] + (x[3] ? '-' + x[3] : '');
+      e.target.value = applyPhoneMask(e.target.value);
       updatePreview();
     });
 
-    // Atualização da Prévia da Mensagem
     function updatePreview() {
       const name = nameInput.value.trim() || "[Seu Nome]";
       const phone = phoneInput.value.trim() || "[Seu Telefone]";
       const service = serviceSelect.value || "[Serviço Desejado]";
-      const date = preferredDate.value ? formatDate(preferredDate.value) : "A combinar";
+      const date = preferredDate.value ? formatBrDate(preferredDate.value) : "A combinar";
       const details = detailsInput.value.trim();
 
       let msg = `Olá Simone! Gostaria de solicitar um agendamento no salão:\n\n` +
@@ -2193,13 +1815,7 @@
       previewText.textContent = msg;
     }
 
-    function formatDate(val) {
-      const parts = val.split("-");
-      if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
-      return val;
-    }
-
-    [nameInput, serviceSelect, preferredDate, detailsInput].forEach(elem => {
+    [nameInput, serviceSelect, preferredDate, detailsInput].forEach((elem) => {
       elem.addEventListener("input", updatePreview);
       elem.addEventListener("change", updatePreview);
     });
@@ -2212,17 +1828,56 @@
       }
       const agendamento = document.querySelector("#agendamento");
       if (agendamento) {
-        agendamento.scrollIntoView({ behavior: 'smooth' });
-        setTimeout(() => {
-          nameInput.focus();
-        }, 600);
+        agendamento.scrollIntoView({ behavior: "smooth" });
+        setTimeout(() => nameInput.focus(), 550);
       }
     }
 
-    // Submissão do Formulário de Agendamento com salvamento no Supabase
+    // Pré-preencher se veio de servicos.html (combo) ou galeria.html (?servico=...)
+    (function checkIncomingSelection() {
+      const params = new URLSearchParams(window.location.search);
+      const paramService = params.get("servico");
+      const paramObs = params.get("obs");
+      const savedCombo = sessionStorage.getItem("studio_combo_details");
+
+      if (paramService) {
+        const optionExists = Array.from(serviceSelect.options).some((opt) => opt.value === paramService);
+        if (optionExists) {
+          serviceSelect.value = paramService;
+        } else {
+          serviceSelect.value = "Combo Personalizado";
+        }
+      }
+
+      if (savedCombo) {
+        serviceSelect.value = "Combo Personalizado";
+        detailsInput.value = savedCombo;
+        sessionStorage.removeItem("studio_combo_details");
+        showAppToast("Combo importado para o formulário!", "success");
+      } else if (paramObs) {
+        detailsInput.value = paramObs;
+      }
+
+      if (paramService || savedCombo) {
+        setTimeout(() => {
+          const ag = document.querySelector("#agendamento");
+          if (ag) ag.scrollIntoView({ behavior: "smooth" });
+        }, 300);
+      }
+    })();
+
+    // Submissão do Formulário de Agendamento com salvamento no Supabase + Modal Sem Bloqueio
+    let lastGeneratedMessage = "";
     bookingForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (!bookingForm.reportValidity()) return;
+
+      const phoneDigits = phoneInput.value.replace(/\D/g, "");
+      if (phoneDigits.length < 10) {
+        showAppToast("Por favor, informe um telefone válido com DDD.", "error");
+        phoneInput.focus();
+        return;
+      }
 
       const submitBtn = document.querySelector("#submit-btn");
       const originalBtnHtml = submitBtn.innerHTML;
@@ -2234,10 +1889,10 @@
       const phone = formData.get("phone").trim();
       const service = formData.get("service");
       const dateVal = formData.get("date");
-      const dateFormatted = dateVal ? formatDate(dateVal) : "A combinar com o salão";
+      const dateFormatted = dateVal ? formatBrDate(dateVal) : "A combinar com o salão";
       const details = (formData.get("details") || "").trim();
+      const protocolNum = String(Date.now()).slice(-5);
 
-      // Registro para o banco de dados
       const newRecord = {
         id: Date.now(),
         nome: name,
@@ -2249,36 +1904,36 @@
         criado_em: new Date().toISOString()
       };
 
-      // 1. Salvar no Supabase se o cliente estiver configurado
+      // 1. Salvar no Supabase
+      let savedCloud = false;
       const client = getSupabaseClient();
       if (client) {
         try {
-          const { error } = await client.from('agendamentos').insert([{
+          const { error } = await client.from("agendamentos").insert([{
             nome: newRecord.nome,
             telefone: newRecord.telefone,
             servico: newRecord.servico,
             data_preferencia: newRecord.data_preferencia,
             observacoes: newRecord.observacoes,
-            status: 'Pendente'
+            status: "Pendente"
           }]);
-          if (error) console.warn("Aviso ao salvar no Supabase:", error);
+          if (!error) savedCloud = true;
+          else console.warn("Aviso Supabase:", error);
         } catch (err) {
           console.warn("Falha de rede Supabase:", err);
         }
       }
 
-      // 2. Sempre manter um backup local no navegador
+      // 2. Backup local
       try {
-        const localList = JSON.parse(localStorage.getItem('studio_local_appointments') || '[]');
+        const localList = JSON.parse(localStorage.getItem("studio_local_appointments") || "[]");
         localList.unshift(newRecord);
-        localStorage.setItem('studio_local_appointments', JSON.stringify(localList));
-      } catch (e) {
-        console.warn("Falha no armazenamento local:", e);
-      }
+        localStorage.setItem("studio_local_appointments", JSON.stringify(localList));
+      } catch (e) {}
 
-      // 3. Montar mensagem formatada e abrir o WhatsApp
-      const message = [
-        "Olá Simone! Gostaria de solicitar um agendamento no Studios e Salão de Beleza Simone.",
+      // 3. Montar mensagem WhatsApp
+      lastGeneratedMessage = [
+        `Olá Simone! Gostaria de solicitar um agendamento no Studios e Salão de Beleza Simone. (Protocolo #${protocolNum})`,
         "",
         `✨ Nome: ${name}`,
         `📱 Telefone: ${phone}`,
@@ -2287,59 +1942,67 @@
         details ? `📝 Observações: ${details}` : ""
       ].filter(Boolean).join("\n");
 
-      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-      
-      submitBtn.innerHTML = `<span>✓ Agendado! Abrindo WhatsApp...</span>`;
-      formStatus.textContent = "Agendamento registrado no sistema com sucesso! Abrindo o WhatsApp...";
+      const whatsappUrl = `https://wa.me/${STUDIO_WHATSAPP}?text=${encodeURIComponent(lastGeneratedMessage)}`;
 
-      setTimeout(() => {
-        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalBtnHtml;
-      }, 700);
+      // Preencher e abrir Sheet de Confirmação (evita popup blocker no mobile)
+      confirmProtocol.textContent = `Protocolo #${protocolNum} · ${savedCloud ? "Salvo na nuvem ✓" : "Registrado ✓"}`;
+      confirmSummary.innerHTML = `
+        <div><strong>Cliente:</strong> ${escapeHtmlSafe(name)}</div>
+        <div><strong>Serviço:</strong> ${escapeHtmlSafe(service)}</div>
+        <div><strong>Data:</strong> ${escapeHtmlSafe(dateFormatted)}</div>
+        ${details ? `<div><strong>Obs:</strong> ${escapeHtmlSafe(details)}</div>` : ""}
+      `;
+      confirmWaLink.href = whatsappUrl;
+      confirmModal.classList.add("open");
+
+      formStatus.textContent = "Solicitação registrada com sucesso! Toque no botão do WhatsApp para enviar à Simone.";
+      showAppToast("Agendamento registrado com sucesso!", "success");
+
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalBtnHtml;
+    });
+
+    confirmCopyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(lastGeneratedMessage);
+        showAppToast("Mensagem copiada! Agora é só colar no WhatsApp.", "success");
+      } catch (e) {
+        showAppToast("Use o botão verde acima para abrir direto no WhatsApp.", "info");
+      }
+    });
+
+    confirmCloseBtn.addEventListener("click", () => confirmModal.classList.remove("open"));
+    confirmModal.addEventListener("click", (e) => {
+      if (e.target === confirmModal) confirmModal.classList.remove("open");
     });
 
     // FAQ Accordion
-    document.querySelectorAll(".faq-question").forEach(button => {
+    document.querySelectorAll(".faq-question").forEach((button) => {
       button.addEventListener("click", () => {
         const item = button.parentElement;
         const answer = item.querySelector(".faq-answer");
         const isActive = item.classList.contains("active");
 
-        // Fechar outros itens
-        document.querySelectorAll(".faq-item").forEach(other => {
+        document.querySelectorAll(".faq-item").forEach((other) => {
           if (other !== item) {
             other.classList.remove("active");
+            other.querySelector(".faq-question").setAttribute("aria-expanded", "false");
             other.querySelector(".faq-answer").style.maxHeight = null;
           }
         });
 
         if (isActive) {
           item.classList.remove("active");
+          button.setAttribute("aria-expanded", "false");
           answer.style.maxHeight = null;
         } else {
           item.classList.add("active");
+          button.setAttribute("aria-expanded", "true");
           answer.style.maxHeight = answer.scrollHeight + 30 + "px";
         }
       });
     });
 
-    // Scroll Reveal com Intersection Observer
-    const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, {
-      root: null,
-      threshold: 0.12,
-      rootMargin: "0px 0px -40px 0px"
-    });
-
-    revealElements.forEach(el => revealObserver.observe(el));
     updatePreview();
   </script>
 </body>

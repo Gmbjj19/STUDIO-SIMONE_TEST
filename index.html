@@ -1,2044 +1,384 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#2F3B25">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="description"
-    content="Studios e Salão de Beleza Simone em São Paulo. Experiência exclusiva em estética capilar, manicure e pedicure, design de sobrancelhas e bem-estar.">
-  <title>Studios e Salão de Beleza Simone | Cuidado & Elegância em São Paulo</title>
-
+  <meta name="theme-color" content="#9f6d72">
+  <meta name="description" content="Studios e Salão de Beleza Simone: cabelos, unhas, sobrancelhas e estética em São Paulo. Agende seu momento de beleza.">
+  <title>Simone Beauty Experience | Studios e Salão de Beleza</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
-  <link rel="apple-touch-icon" href="assets/icons/icon.svg">
-
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/app.css">
-
   <style>
-    /* Hero Section */
-    .hero {
-      position: relative;
-      padding-block: 68px 92px;
-      z-index: 2;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      align-items: center;
-      gap: 56px;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 16px;
-      border-radius: var(--radius-full);
-      background: rgba(197, 164, 109, 0.15);
-      border: 1px solid rgba(197, 164, 109, 0.35);
-      color: var(--olive-dark);
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 22px;
-      animation: pulseGlow 3s infinite alternate ease-in-out;
-    }
-
-    @keyframes pulseGlow {
-      0% { box-shadow: 0 0 0 rgba(197, 164, 109, 0); }
-      100% { box-shadow: 0 0 20px rgba(197, 164, 109, 0.25); }
-    }
-
-    .hero h1 {
-      font-family: var(--font-serif);
-      font-weight: 600;
-      font-size: clamp(44px, 6.2vw, 74px);
-      line-height: 1.05;
-      letter-spacing: -0.025em;
-      margin-bottom: 22px;
-      color: var(--ink);
-    }
-
-    .hero h1 em {
-      font-style: italic;
-      color: var(--olive);
-      position: relative;
-      font-weight: 400;
-    }
-
-    .hero h1 em::after {
-      content: "";
-      position: absolute;
-      bottom: 4px;
-      left: 0;
-      width: 100%;
-      height: 6px;
-      background: rgba(197, 164, 109, 0.35);
-      border-radius: 4px;
-      z-index: -1;
-    }
-
-    .hero-lead {
-      font-size: 17px;
-      color: var(--muted);
-      max-width: 520px;
-      line-height: 1.7;
-      margin-bottom: 32px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 42px;
-    }
-
-    .hero-stats {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 28px 36px;
-      padding-top: 28px;
-      border-top: 1px solid rgba(197, 164, 109, 0.3);
-    }
-
-    .stat-item h4 {
-      font-family: var(--font-serif);
-      font-size: 32px;
-      font-weight: 700;
-      color: var(--olive-dark);
-      line-height: 1;
-      margin-bottom: 4px;
-    }
-
-    .stat-item p {
-      font-size: 11.5px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    /* Hero Visual Showcase */
-    .hero-visual {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .visual-card-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 420px;
-      aspect-ratio: 4/5;
-      border-radius: 200px 200px 32px 32px;
-      padding: 10px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(244, 239, 230, 0.5));
-      border: 1px solid rgba(197, 164, 109, 0.35);
-      box-shadow: var(--shadow-lg), var(--shadow-glow);
-    }
-
-    .visual-card-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 190px 190px 24px 24px;
-      overflow: hidden;
-      position: relative;
-      background: linear-gradient(160deg, #303d29, #1c2418);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      color: #FFF;
-      padding: 40px 24px;
-    }
-
-    .visual-card-inner::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 50% 30%, rgba(197, 164, 109, 0.45) 0%, transparent 60%);
-      pointer-events: none;
-    }
-
-    .monogram-art {
-      font-family: var(--font-serif);
-      font-size: 136px;
-      font-style: italic;
-      line-height: 1;
-      color: rgba(255, 255, 255, 0.95);
-      text-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
-      margin-bottom: 18px;
-      z-index: 1;
-      animation: floatSubtle 6s ease-in-out infinite alternate;
-    }
-
-    @keyframes floatSubtle {
-      0% { transform: translateY(-10px); }
-      100% { transform: translateY(6px); }
-    }
-
-    .visual-quote {
-      font-family: var(--font-serif);
-      font-size: 24px;
-      font-style: italic;
-      color: var(--gold-light);
-      z-index: 1;
-      line-height: 1.3;
-      margin-bottom: 6px;
-    }
-
-    .visual-sub {
-      font-size: 12px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.72);
-      z-index: 1;
-    }
-
-    .floating-card {
-      position: absolute;
-      padding: 13px 18px;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(197, 164, 109, 0.35);
-      border-radius: var(--radius-md);
-      box-shadow: 0 16px 36px rgba(34, 32, 29, 0.12);
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      animation: floatBadge 5s ease-in-out infinite alternate;
-    }
-
-    .badge-top-left {
-      top: 15%;
-      left: -24px;
-      animation-delay: -1s;
-    }
-
-    .badge-bottom-right {
-      bottom: 8%;
-      right: -18px;
-      animation-delay: -3s;
-    }
-
-    @keyframes floatBadge {
-      0% { transform: translateY(0px) rotate(0deg); }
-      100% { transform: translateY(-12px) rotate(1deg); }
-    }
-
-    .badge-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: #F4EFE6;
-      color: var(--gold);
-      display: grid;
-      place-items: center;
-      font-size: 18px;
-      flex-shrink: 0;
-    }
-
-    .badge-text strong {
-      display: block;
-      font-size: 13px;
-      color: var(--ink);
-    }
-
-    .badge-text span {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    /* Quick App Shortcuts Strip (Mobile & Desktop) */
-    .quick-shortcuts {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 24px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .shortcut-pill {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 14px 18px;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(197, 164, 109, 0.28);
-      box-shadow: var(--shadow-sm);
-      transition: var(--transition);
-    }
-
-    .shortcut-pill:hover {
-      transform: translateY(-3px);
-      background: #FFFFFF;
-      border-color: var(--gold);
-      box-shadow: var(--shadow-md);
-    }
-
-    .shortcut-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--bg-warm);
-      display: grid;
-      place-items: center;
-      font-size: 18px;
-      flex-shrink: 0;
-    }
-
-    .shortcut-pill strong {
-      display: block;
-      font-size: 13.5px;
-      color: var(--olive-dark);
-    }
-
-    .shortcut-pill span {
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    /* Services Section */
-    .services-section {
-      padding-block: 92px;
-      background: var(--bg-paper);
-      position: relative;
-      z-index: 2;
-    }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 22px;
-    }
-
-    .service-card {
-      background: var(--bg-cream);
-      border: 1px solid rgba(197, 164, 109, 0.25);
-      border-radius: var(--radius-md);
-      padding: 30px 24px;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: var(--transition);
-      cursor: pointer;
-    }
-
-    .service-card::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 3px;
-      background: linear-gradient(90deg, var(--gold), var(--olive));
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    .service-card:hover {
-      transform: translateY(-8px);
-      box-shadow: var(--shadow-lg);
-      border-color: rgba(197, 164, 109, 0.6);
-      background: #FFFFFF;
-    }
-
-    .service-card:hover::after {
-      opacity: 1;
-    }
-
-    .service-icon-box {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      background: var(--bg-warm);
-      color: var(--olive-dark);
-      display: grid;
-      place-items: center;
-      margin-bottom: 18px;
-      font-size: 23px;
-      transition: var(--transition);
-      border: 1px solid rgba(197, 164, 109, 0.3);
-    }
-
-    .service-card:hover .service-icon-box {
-      background: var(--olive-dark);
-      color: var(--gold-light);
-      transform: rotate(6deg) scale(1.05);
-    }
-
-    .service-number {
-      font-family: var(--font-serif);
-      font-size: 15px;
-      font-style: italic;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
-
-    .service-card h3 {
-      font-family: var(--font-serif);
-      font-size: 24px;
-      font-weight: 600;
-      line-height: 1.2;
-      color: var(--ink);
-      margin-bottom: 10px;
-    }
-
-    .service-card p {
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.6;
-      margin-bottom: 18px;
-    }
-
-    .service-features {
-      list-style: none;
-      margin-bottom: 22px;
-    }
-
-    .service-features li {
-      font-size: 12.5px;
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 7px;
-    }
-
-    .service-features li span {
-      color: var(--olive);
-      font-weight: bold;
-    }
-
-    .service-btn {
-      margin-top: auto;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--olive-dark);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 0;
-      border-top: 1px dashed rgba(197, 164, 109, 0.35);
-      transition: gap 0.2s ease, color 0.2s ease;
-    }
-
-    .service-card:hover .service-btn {
-      color: var(--olive);
-      gap: 10px;
-    }
-
-    /* Experience Section */
-    .experience-section {
-      padding-block: 96px;
-      background: linear-gradient(180deg, var(--bg-cream), var(--bg-warm));
-      position: relative;
-      z-index: 2;
-    }
-
-    .experience-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: 64px;
-    }
-
-    .experience-image-card {
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      position: relative;
-      box-shadow: var(--shadow-lg);
-      border: 1px solid rgba(197, 164, 109, 0.4);
-      background: linear-gradient(135deg, #32402b, #1b2416);
-      padding: 56px 36px;
-      color: #FFF;
-      text-align: center;
-    }
-
-    .experience-image-card h3 {
-      font-family: var(--font-serif);
-      font-size: 38px;
-      font-weight: 400;
-      margin-bottom: 16px;
-      color: #FFF;
-    }
-
-    .experience-image-card h3 em {
-      color: var(--gold-light);
-      display: block;
-      font-style: italic;
-    }
-
-    .experience-image-card p {
-      font-size: 15px;
-      color: rgba(255, 255, 255, 0.82);
-      max-width: 380px;
-      margin: 0 auto 28px;
-    }
-
-    .experience-tags {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .exp-pill {
-      padding: 6px 14px;
-      border-radius: var(--radius-full);
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      font-size: 12px;
-      color: #FFFFFF;
-    }
-
-    .diff-list {
-      display: grid;
-      gap: 20px;
-    }
-
-    .diff-item {
-      display: flex;
-      gap: 18px;
-      padding: 20px;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(197, 164, 109, 0.25);
-      transition: var(--transition);
-    }
-
-    .diff-item:hover {
-      transform: translateX(6px);
-      background: #FFFFFF;
-      box-shadow: var(--shadow-md);
-      border-color: var(--gold);
-    }
-
-    .diff-icon {
-      width: 48px;
-      height: 48px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      background: var(--bg-cream);
-      border: 1px solid var(--sand);
-      display: grid;
-      place-items: center;
-      color: var(--olive);
-      font-size: 20px;
-    }
-
-    .diff-item h4 {
-      font-family: var(--font-serif);
-      font-size: 20px;
-      margin-bottom: 5px;
-      color: var(--olive-dark);
-    }
-
-    .diff-item p {
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    /* Testimonials Section */
-    .testimonials-section {
-      padding-block: 96px;
-      background: var(--bg-paper);
-      position: relative;
-      z-index: 2;
-    }
-
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .testimonial-card {
-      background: var(--bg-cream);
-      border: 1px solid rgba(197, 164, 109, 0.25);
-      border-radius: var(--radius-md);
-      padding: 30px 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: var(--transition);
-    }
-
-    .testimonial-card:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--gold);
-    }
-
-    .stars {
-      color: #E2A63B;
-      font-size: 16px;
-      margin-bottom: 14px;
-      letter-spacing: 2px;
-    }
-
-    .testimonial-text {
-      font-family: var(--font-serif);
-      font-size: 18px;
-      font-style: italic;
-      color: var(--ink);
-      line-height: 1.5;
-      margin-bottom: 22px;
-    }
-
-    .testimonial-author {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      border-top: 1px solid rgba(197, 164, 109, 0.2);
-      padding-top: 16px;
-    }
-
-    .author-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: var(--olive-dark);
-      color: var(--gold-light);
-      display: grid;
-      place-items: center;
-      font-size: 14px;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .author-info strong {
-      display: block;
-      font-size: 13.5px;
-      color: var(--ink);
-    }
-
-    .author-info span {
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    /* Booking Section */
-    .booking-section {
-      padding-block: 96px;
-      background: linear-gradient(135deg, #f1ece4, #e8e2d6);
-      position: relative;
-      z-index: 2;
-    }
-
-    .booking-layout {
-      display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
-      align-items: start;
-      gap: 56px;
-    }
-
-    .booking-info {
-      position: sticky;
-      top: 104px;
-    }
-
-    .booking-info h2 {
-      font-family: var(--font-serif);
-      font-size: clamp(34px, 4vw, 48px);
-      line-height: 1.1;
-      margin-bottom: 18px;
-      color: var(--olive-dark);
-    }
-
-    .booking-info p {
-      color: var(--muted);
-      font-size: 15.5px;
-      line-height: 1.7;
-      margin-bottom: 26px;
-    }
-
-    .booking-perks {
-      list-style: none;
-      display: grid;
-      gap: 14px;
-    }
-
-    .booking-perks li {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--ink);
-    }
-
-    .booking-perks li .check-icon {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--olive);
-      color: white;
-      display: grid;
-      place-items: center;
-      font-size: 12px;
-      flex-shrink: 0;
-    }
-
-    .form-container {
-      background: #FFFFFF;
-      border-radius: var(--radius-lg);
-      padding: 40px;
-      border: 1px solid rgba(197, 164, 109, 0.35);
-      box-shadow: var(--shadow-lg);
-      position: relative;
-    }
-
-    .form-title {
-      font-family: var(--font-serif);
-      font-size: 26px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--olive-dark);
-    }
-
-    .form-subtitle {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 24px;
-    }
-
-    .booking-form {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px 16px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .form-group.full {
-      grid-column: 1 / -1;
-    }
-
-    .form-group label {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      min-height: 48px;
-      padding: 11px 14px;
-      border: 1.5px solid var(--sand);
-      border-radius: var(--radius-sm);
-      color: var(--ink);
-      background: #FAF7F2;
-      font-size: 14px;
-      transition: var(--transition);
-    }
-
-    .form-group textarea {
-      min-height: 92px;
-      resize: vertical;
-    }
-
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      outline: none;
-      border-color: var(--olive);
-      background: #FFFFFF;
-      box-shadow: 0 0 0 3px rgba(90, 107, 72, 0.18);
-    }
-
-    .preview-box {
-      grid-column: 1 / -1;
-      background: #F4EFE6;
-      border: 1px dashed rgba(197, 164, 109, 0.6);
-      border-radius: var(--radius-sm);
-      padding: 14px 16px;
-      font-size: 12.5px;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .preview-box strong {
-      color: var(--olive-dark);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    .preview-text {
-      white-space: pre-wrap;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      color: #384232;
-      word-break: break-word;
-    }
-
-    .form-footer-note {
-      grid-column: 1 / -1;
-      font-size: 11.5px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .consent-row {
-      grid-column: 1 / -1;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      color: var(--muted);
-      font-size: 11.5px;
-      line-height: 1.55;
-    }
-
-    .consent-row input {
-      width: 18px;
-      height: 18px;
-      margin-top: 2px;
-      accent-color: var(--olive);
-      flex-shrink: 0;
-    }
-
-    .booking-form .btn-submit {
-      grid-column: 1 / -1;
-      min-height: 54px;
-      font-size: 14.5px;
-    }
-
-    .form-status {
-      grid-column: 1 / -1;
-      font-size: 12.5px;
-      text-align: center;
-      color: var(--olive-dark);
-      min-height: 20px;
-    }
-
-    /* FAQ Section */
-    .faq-section {
-      padding-block: 92px;
-      background: var(--bg-cream);
-      position: relative;
-      z-index: 2;
-    }
-
-    .faq-list {
-      max-width: 760px;
-      margin: 0 auto;
-      display: grid;
-      gap: 14px;
-    }
-
-    .faq-item {
-      background: #FFFFFF;
-      border: 1px solid rgba(197, 164, 109, 0.25);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      transition: var(--transition);
-    }
-
-    .faq-item:hover {
-      border-color: var(--gold);
-    }
-
-    .faq-question {
-      width: 100%;
-      padding: 20px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      text-align: left;
-      font-family: var(--font-serif);
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--ink);
-      gap: 16px;
-    }
-
-    .faq-toggle-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--bg-cream);
-      display: grid;
-      place-items: center;
-      font-size: 14px;
-      flex-shrink: 0;
-      color: var(--olive);
-      transition: transform 0.3s ease;
-    }
-
-    .faq-item.active .faq-toggle-icon {
-      transform: rotate(45deg);
-      background: var(--olive);
-      color: #FFFFFF;
-    }
-
-    .faq-answer {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-      padding: 0 24px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.65;
-    }
-
-    .faq-item.active .faq-answer {
-      padding-bottom: 22px;
-    }
-
-    /* Location & Contact Section */
-    .contact-section {
-      padding-block: 88px;
-      background: #FFFFFF;
-      border-top: 1px solid var(--sand);
-      text-align: center;
-      position: relative;
-      z-index: 2;
-    }
-
-    .contact-card-wrap {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 40px 32px;
-      background: var(--bg-cream);
-      border-radius: var(--radius-lg);
-      border: 1px solid rgba(197, 164, 109, 0.35);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .contact-card-wrap h2 {
-      font-family: var(--font-serif);
-      font-size: clamp(32px, 3.8vw, 44px);
-      margin-bottom: 12px;
-      color: var(--olive-dark);
-    }
-
-    .contact-card-wrap p {
-      color: var(--muted);
-      font-size: 15px;
-      margin-bottom: 22px;
-    }
-
-    .contact-info-pills {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin: 24px 0;
-    }
-
-    .info-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: var(--radius-full);
-      background: #FFFFFF;
-      border: 1px solid var(--sand);
-      font-size: 13px;
-      color: var(--ink);
-    }
-
-    .info-pill a {
-      color: var(--olive-dark);
-      font-weight: 600;
-    }
-
-    /* Booking Success Sheet */
-    .confirm-check-circle {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #25D366, #1da851);
-      color: #FFF;
-      display: grid;
-      place-items: center;
-      font-size: 28px;
-      margin: 0 auto 16px;
-      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
-    }
-
-    .protocol-pill {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: var(--radius-full);
-      background: var(--bg-warm);
-      border: 1px solid var(--sand);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--olive-dark);
-      margin-bottom: 16px;
-    }
-
-    .confirm-summary {
-      background: var(--bg-cream);
-      border: 1px solid var(--sand);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      text-align: left;
-      font-size: 13px;
-      margin-bottom: 20px;
-      display: grid;
-      gap: 6px;
-    }
-
-    @media (max-width: 992px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-      }
-
-      .hero-visual {
-        order: -1;
-      }
-
-      .visual-card-wrap {
-        max-width: 340px;
-        margin-inline: auto;
-      }
-
-      .quick-shortcuts {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .services-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .experience-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-      }
-
-      .testimonials-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .booking-layout {
-        grid-template-columns: 1fr;
-        gap: 36px;
-      }
-
-      .booking-info {
-        position: static;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .hero {
-        padding-block: 36px 64px;
-      }
-
-      .hero h1 {
-        font-size: 40px;
-      }
-
-      .hero-stats {
-        gap: 20px;
-      }
-
-      .quick-shortcuts {
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
-
-      .shortcut-pill {
-        padding: 12px;
-        gap: 10px;
-      }
-
-      .services-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .form-container {
-        padding: 26px 18px;
-      }
-
-      .booking-form {
-        grid-template-columns: 1fr;
-      }
-
-      .floating-card {
-        display: none;
-      }
-
-      .contact-card-wrap {
-        padding: 28px 18px;
-      }
-    }
-
-    @media (max-width: 440px) {
-      .quick-shortcuts {
-        grid-template-columns: 1fr;
-      }
+    :root {
+      --olive:#2f3a2a;
+      --olive-deep:#20281f;
+      --blush:#c79093;
+      --rose:#b9767c;
+      --champagne:#c7a96d;
+      --ivory:#fbf8f4;
+      --paper:#fffdf9;
+      --ink:#302825;
+      --muted:#756d69;
+      --font-serif:"Cormorant Garamond",Georgia,serif;
+      --font-sans:"DM Sans",Arial,sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--font-sans);overflow-x:hidden}
+    img{display:block;width:100%;object-fit:cover}
+    a{text-decoration:none;color:inherit}
+    button,input,select,textarea{font:inherit}
+    .container{width:min(1180px,calc(100% - 48px));margin-inline:auto}
+    .eyebrow{margin:0 0 14px;color:var(--rose);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2,h3{font-family:var(--font-serif);font-weight:500}
+    .button{min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--olive);border-radius:999px;padding:0 24px;background:var(--olive);color:#fff;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:.25s ease}
+    .button:hover{background:var(--olive-deep);transform:translateY(-2px)}
+    .button-light{background:var(--ivory);border-color:rgba(255,255,255,.75);color:var(--olive)}
+    .button-light:hover{background:#fff;color:var(--olive)}
+    .button-outline{background:transparent;color:var(--olive);border-color:rgba(47,58,42,.35)}
+    .button-outline:hover{background:var(--olive);color:#fff}
+    .announcement{height:31px;display:grid;place-items:center;background:var(--olive-deep);color:#f7efe8;font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+    .header{position:absolute;z-index:20;top:31px;left:0;width:100%;color:#fff;border-bottom:1px solid rgba(255,255,255,.15);transition:.35s ease}
+    .header.scrolled{position:fixed;top:0;background:rgba(255,253,249,.96);color:var(--ink);box-shadow:0 10px 35px rgba(48,40,37,.08);backdrop-filter:blur(14px)}
+    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;font-family:var(--font-serif);font-size:17px;line-height:1.05;text-transform:uppercase}
+    .brand-mark{width:43px;height:43px;display:grid;place-items:center;border:1px solid var(--champagne);border-radius:50%;font-size:27px;font-style:italic}
+    .nav-links{display:flex;align-items:center;gap:22px;font-size:12px}
+    .nav-links>a:not(.button):hover{color:var(--champagne)}
+    .header.scrolled .nav-links>a:not(.button):hover{color:var(--rose)}
+    .nav-links .button{min-height:43px;padding-inline:18px}
+    .menu-button{display:none;width:44px;height:44px;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:transparent;color:inherit}
+    .header.scrolled .menu-button{border-color:rgba(48,40,37,.15)}
+
+    .hero{min-height:730px;position:relative;display:flex;align-items:center;overflow:hidden;color:#fff;background:#2c251f}
+    .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(29,30,23,.88) 0%,rgba(29,30,23,.5) 43%,rgba(29,30,23,.08) 76%),url("assets/img/hero-portrait.jpg") 58% 38%/cover;transform:scale(1.01)}
+    .hero::after{content:"";position:absolute;inset:auto 0 0;height:160px;background:linear-gradient(transparent,rgba(35,30,25,.22))}
+    .hero-inner{position:relative;z-index:2;padding-top:96px}
+    .hero-copy{max-width:620px}
+    .hero .eyebrow{color:#dec69b}
+    .hero h1{max-width:620px;margin-bottom:22px;font-size:clamp(58px,7vw,88px);line-height:.92;letter-spacing:-.055em}
+    .hero h1 em{display:block;font-weight:400;color:#dfbfc0}
+    .hero-lead{max-width:520px;margin-bottom:32px;color:rgba(255,255,255,.82);font-size:16px;line-height:1.75}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .hero-trust{display:flex;gap:28px;margin-top:48px;padding-top:22px;border-top:1px solid rgba(255,255,255,.18)}
+    .trust-item{display:flex;align-items:center;gap:11px;font-size:11px;line-height:1.35}
+    .trust-icon{width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(222,198,155,.5);border-radius:50%;color:#dec69b}
+
+    .section{padding-block:96px}
+    .section-heading{max-width:650px;margin-bottom:38px}
+    .section-heading h2{margin-bottom:12px;font-size:clamp(42px,5vw,64px);line-height:.98;letter-spacing:-.04em}
+    .section-heading p:not(.eyebrow){color:var(--muted);font-size:15px}
+    .heading-row{display:flex;align-items:end;justify-content:space-between;gap:30px}
+
+    .services{background:var(--paper)}
+    .service-grid{display:grid;grid-template-columns:1.25fr repeat(4,.9fr);gap:14px}
+    .service-card{position:relative;min-height:420px;overflow:hidden;border-radius:3px;background:#d8ccc4}
+    .service-card:first-child{min-height:420px}
+    .service-card img{height:100%;filter:saturate(.78) contrast(.96);transition:.6s ease}
+    .service-card:hover img{transform:scale(1.035);filter:saturate(.92)}
+    .service-card::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(35,28,25,.78))}
+    .service-copy{position:absolute;z-index:2;right:18px;bottom:18px;left:18px;color:#fff}
+    .service-copy h3{margin-bottom:5px;font-size:27px}
+    .service-copy p{min-height:38px;margin-bottom:12px;font-size:11px;line-height:1.45;color:rgba(255,255,255,.82)}
+    .service-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid rgba(255,255,255,.28);font-size:10px}
+    .service-meta a{display:flex;align-items:center;gap:5px;font-weight:600;text-transform:uppercase}
+
+    .experience{background:#eee2dc}
+    .experience-grid{display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:68px}
+    .experience-image{height:560px;position:relative;overflow:hidden;border-radius:240px 240px 4px 4px}
+    .experience-image img{height:100%;object-position:center 35%}
+    .experience-image::after{content:"";position:absolute;inset:20px;border:1px solid rgba(255,255,255,.65);border-radius:220px 220px 2px 2px}
+    .experience-copy h2{max-width:500px;margin-bottom:20px;font-size:clamp(44px,5vw,66px);line-height:.98;letter-spacing:-.04em}
+    .experience-copy>p:not(.eyebrow){color:var(--muted);line-height:1.75}
+    .feature-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0}
+    .feature{display:flex;align-items:flex-start;gap:11px;padding:14px;border:1px solid rgba(185,118,124,.22);background:rgba(255,255,255,.48)}
+    .feature span:first-child{color:var(--rose)}
+    .feature strong{display:block;font-size:12px}
+    .feature small{display:block;margin-top:3px;color:var(--muted);font-size:10px}
+
+    .gallery{background:var(--paper)}
+    .gallery-grid{display:grid;grid-template-columns:1.25fr .75fr .75fr;grid-template-rows:260px 260px;gap:12px}
+    .gallery-item{position:relative;overflow:hidden}
+    .gallery-item:first-child{grid-row:1/3}
+    .gallery-item:last-child{grid-column:2/4}
+    .gallery-item img{height:100%;transition:.6s ease}
+    .gallery-item:hover img{transform:scale(1.025)}
+    .gallery-label{position:absolute;left:16px;bottom:14px;padding:7px 10px;background:rgba(255,255,255,.88);font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+
+    .booking{position:relative;background:var(--olive-deep);color:#fff}
+    .booking::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 50%,rgba(199,169,109,.12),transparent 28%),radial-gradient(circle at 85% 20%,rgba(199,144,147,.12),transparent 24%)}
+    .booking-layout{position:relative;display:grid;grid-template-columns:.82fr 1.18fr;gap:70px;align-items:start}
+    .booking-copy{position:sticky;top:120px}
+    .booking-copy h2{margin-bottom:18px;font-size:clamp(48px,5vw,68px);line-height:.98;letter-spacing:-.04em}
+    .booking-copy p{max-width:420px;color:rgba(255,255,255,.68)}
+    .booking-steps{display:grid;gap:12px;margin-top:28px}
+    .booking-step{display:flex;align-items:center;gap:12px;font-size:12px}
+    .booking-step span{width:30px;height:30px;display:grid;place-items:center;border:1px solid rgba(199,169,109,.5);border-radius:50%;color:#dec69b}
+    .booking-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:34px;background:var(--paper);color:var(--ink);box-shadow:0 28px 70px rgba(0,0,0,.18)}
+    .field{display:grid;gap:7px}
+    .field.full,.form-consent,.booking-form button,.form-status{grid-column:1/-1}
+    .field label{font-size:11px;font-weight:600}
+    .field input,.field select,.field textarea{width:100%;min-height:48px;border:1px solid #dfd6cf;border-radius:2px;background:#fff;padding:11px 13px;color:var(--ink)}
+    .field textarea{min-height:82px;resize:vertical}
+    .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid rgba(185,118,124,.18);border-color:var(--rose)}
+    .form-consent{display:flex;align-items:flex-start;gap:9px;color:var(--muted);font-size:10px}
+    .form-consent input{accent-color:var(--rose)}
+    .booking-form button{width:100%;border:0;cursor:pointer}
+    .form-status{min-height:18px;margin:0;text-align:center;color:var(--olive);font-size:11px}
+
+    .location{padding-block:78px;background:var(--ivory)}
+    .location-card{display:grid;grid-template-columns:1fr 1fr;min-height:360px;background:var(--paper);border:1px solid #eadfd7}
+    .location-info{display:flex;flex-direction:column;justify-content:center;padding:52px}
+    .location-info h2{margin-bottom:12px;font-size:52px;line-height:.96}
+    .location-info p{color:var(--muted)}
+    .location-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .location-map{min-height:360px;background:url("assets/img/studio-interior.jpg") center/cover}
+    footer{padding:38px 0;border-top:1px solid #e7ded6;color:var(--muted);font-size:11px}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px}
+    .mobile-drawer{display:none}
+    :focus-visible{outline:3px solid #d4b6a9;outline-offset:3px}
+    @media(max-width:980px){
+      .nav-links>a:not(.button){display:none}.nav-links .button{display:none}.menu-button{display:grid;place-items:center}
+      .hero{min-height:680px}.hero::before{background:linear-gradient(90deg,rgba(29,30,23,.75),rgba(29,30,23,.14)),url("assets/img/hero-portrait.jpg") 62% center/cover}
+      .hero-copy{max-width:540px}.hero-trust{flex-wrap:wrap}
+      .service-grid{grid-template-columns:1fr 1fr}.service-card:first-child{grid-column:1/-1}.service-card{min-height:350px}
+      .experience-grid,.booking-layout,.location-card{grid-template-columns:1fr}.experience-image{height:480px}.booking-copy{position:static}.location-info{padding:42px 32px}
+      .mobile-drawer{display:block;position:fixed;z-index:40;inset:0;visibility:hidden;pointer-events:none}.mobile-drawer.open{visibility:visible;pointer-events:auto}
+      .drawer-backdrop{position:absolute;inset:0;background:rgba(32,40,31,.5);opacity:0}.mobile-drawer.open .drawer-backdrop{opacity:1}
+      .drawer-panel{position:absolute;right:0;top:0;width:min(360px,88vw);height:100%;display:flex;flex-direction:column;gap:7px;padding:24px;background:var(--ivory);transform:translateX(100%);transition:.35s ease}
+      .mobile-drawer.open .drawer-panel{transform:none}.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;color:var(--ink)}
+      .drawer-head button{width:40px;height:40px;border:1px solid #ddd;border-radius:50%;background:#fff}
+      .drawer-panel>a:not(.button){padding:13px 4px;border-bottom:1px solid #ebe3dc;color:var(--ink);font-family:var(--font-serif);font-size:20px}
+      .drawer-panel .button{margin-top:18px}
+    }
+    @media(max-width:620px){
+      .container{width:min(100% - 36px,560px)}.announcement{font-size:8px}.header{top:31px}.nav{height:68px}.brand{font-size:14px}.brand-mark{width:38px;height:38px;font-size:23px}
+      .hero{min-height:680px}.hero-inner{padding-top:78px}.hero h1{font-size:48px}.hero-lead{font-size:14px}.hero-actions{align-items:stretch;flex-direction:column}.hero-actions .button{width:100%}
+      .hero-trust{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}.trust-item:last-child{display:none}
+      .section{padding-block:66px}.heading-row{align-items:flex-start;flex-direction:column}.section-heading h2{font-size:44px}
+      .service-grid{grid-template-columns:1fr}.service-card,.service-card:first-child{min-height:390px}.service-card{grid-column:auto}
+      .experience-grid{gap:34px}.experience-image{height:390px}.experience-copy h2{font-size:44px}.feature-row{grid-template-columns:1fr}
+      .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:300px 190px 190px}.gallery-item:first-child{grid-column:1/-1;grid-row:auto}.gallery-item:last-child{grid-column:1/-1}
+      .booking-layout{gap:36px}.booking-copy h2{font-size:46px}.booking-form{grid-template-columns:1fr;padding:24px 18px}.field.full,.form-consent,.booking-form button,.form-status{grid-column:1}
+      .location-info{padding:36px 22px}.location-info h2{font-size:44px}.location-card{min-height:0}.location-map{min-height:260px}.location-actions{flex-direction:column}.location-actions .button{width:100%}
+      .footer-inner{flex-direction:column}
     }
   </style>
 </head>
-
 <body>
-  <div id="scroll-progress" aria-hidden="true"></div>
-
-  <div class="ambient-layer" aria-hidden="true">
-    <div class="ambient-glow glow-1"></div>
-    <div class="ambient-glow glow-2"></div>
-    <div class="ambient-glow glow-3"></div>
-  </div>
-
-  <!-- Top Announcement Bar -->
-  <div class="announcement">
-    <span class="badge-sparkle">✦</span>
-    <span>Salão & Studio Simone · Beleza e bem-estar em São Paulo</span>
-    <span class="badge-sparkle">✦</span>
-  </div>
-
-  <!-- Header -->
-  <header id="main-header">
-    <nav class="nav container" aria-label="Navegação principal">
-      <a class="brand" href="index.html" aria-label="Studios e Salão de Beleza Simone, início">
-        <span class="brand-mark" aria-hidden="true">S</span>
-        <span>STUDIOS E SALÃO<br>DE BELEZA SIMONE</span>
+  <div class="announcement">Uma experiência de beleza feita para você</div>
+  <header class="header" id="main-header">
+    <nav class="nav container">
+      <a class="brand" href="index.html" aria-label="Simone, início">
+        <span class="brand-mark">S</span>
+        <span>Studios &amp; Salão<br>de Beleza Simone</span>
       </a>
-
       <div class="nav-links">
-        <a href="index.html" data-nav-page="index.html">Início</a>
-        <a href="servicos.html" data-nav-page="servicos.html">Serviços & Combos</a>
-        <a href="galeria.html" data-nav-page="galeria.html">Galeria</a>
-        <a href="sobre.html" data-nav-page="sobre.html">O Espaço</a>
-        <a href="conta.html" data-nav-page="conta.html">Minha Conta</a>
-        <a href="#agendamento">Agendar</a>
+        <a href="index.html">Início</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#espaco">O Espaço</a>
+        <a href="#galeria">Galeria</a>
+        <a href="conta.html">Minha Conta</a>
+        <a href="#contato">Contato</a>
+        <a class="button" href="#agendamento">Agendar horário</a>
       </div>
-
-      <div class="nav-actions-right">
-        <div class="studio-status-pill" data-studio-status title="Horário de atendimento em São Paulo">
-          <span class="dot"></span>
-          <span class="status-text">Horário sob consulta</span>
-        </div>
-        <a class="btn btn-primary btn-sm" href="#agendamento" style="display: inline-flex;">Agendar</a>
-        <button class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
+      <button class="menu-button" id="menu-button" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
     </nav>
   </header>
-
-  <!-- Mobile Drawer -->
-  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
-    <div class="mobile-drawer-backdrop" id="drawer-backdrop"></div>
-    <div class="mobile-drawer-panel" role="dialog" aria-label="Menu de navegação">
-      <div class="drawer-header">
-        <strong style="font-family: var(--font-serif); font-size: 20px; color: var(--olive-dark);">Studio Simone</strong>
-        <button class="drawer-close" id="drawer-close" aria-label="Fechar menu">✕</button>
-      </div>
-      <div class="studio-status-pill" data-studio-status style="align-self: flex-start; margin-bottom: 6px;">
-        <span class="dot"></span>
-        <span class="status-text">Horário sob consulta</span>
-      </div>
-      <a class="drawer-link" href="index.html" data-nav-page="index.html">🏠 Início</a>
-      <a class="drawer-link" href="servicos.html" data-nav-page="servicos.html">✨ Serviços & Monte seu Combo</a>
-      <a class="drawer-link" href="galeria.html" data-nav-page="galeria.html">📸 Galeria & Resultados</a>
-      <a class="drawer-link" href="sobre.html" data-nav-page="sobre.html">🌿 O Espaço & Localização</a>
-      <a class="drawer-link" href="conta.html" data-nav-page="conta.html">👤 Minha Conta</a>
-      <a class="drawer-link" href="#agendamento">📅 Solicitar Agendamento</a>
-      <a class="drawer-link" href="admin.html">🔒 Painel da Simone</a>
-      <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid var(--sand);">
-        <a class="btn btn-whatsapp" style="width: 100%;" href="https://wa.me/5511983758528" target="_blank" rel="noopener noreferrer">
-          💬 Falar no WhatsApp
-        </a>
-      </div>
-    </div>
+  <div class="mobile-drawer" id="mobile-drawer">
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+    <nav class="drawer-panel" aria-label="Menu mobile">
+      <div class="drawer-head"><strong>Studio Simone</strong><button type="button" id="drawer-close" aria-label="Fechar menu">×</button></div>
+      <a href="index.html">Início</a><a href="#servicos">Serviços</a><a href="#espaco">O Espaço</a><a href="#galeria">Galeria</a><a href="conta.html">Minha Conta</a><a href="#contato">Contato</a>
+      <a class="button" href="#agendamento">Agendar horário</a>
+    </nav>
   </div>
 
   <main>
-    <!-- HERO SECTION -->
-    <section class="hero container" id="inicio" aria-labelledby="hero-title">
-      <div class="hero-grid">
-        <div class="hero-copy reveal">
-          <div class="hero-badge">
-            <span>✨</span> Cuidado exclusivo & personalizado
-          </div>
-          <h1 id="hero-title">A arte de realçar a <em>sua beleza natural.</em></h1>
-          <p class="hero-lead">
-            Um refúgio de tranquilidade e sofisticação em São Paulo. Especialistas em estética capilar, unhas e design
-            de sobrancelhas pensados exclusivamente para você.
-          </p>
+    <section class="hero" id="inicio">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Beleza · autoestima · bem-estar</p>
+          <h1>Sua beleza merece um <em>momento especial.</em></h1>
+          <p class="hero-lead">Um espaço pensado para cuidar de você, valorizar sua essência e transformar seus momentos de autocuidado em experiências inesquecíveis.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#agendamento">
-              <span>Solicitar Agendamento</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </a>
-            <a class="btn btn-secondary" href="servicos.html">Explorar Menu & Combos</a>
+            <a class="button" href="#agendamento">Agendar meu horário</a>
+            <a class="button button-light" href="#servicos">Conhecer os serviços</a>
           </div>
-
-          <div class="hero-stats">
-            <div class="stat-item">
-              <h4>1:1</h4>
-              <p>Atendimento individual</p>
-            </div>
-            <div class="stat-item">
-              <h4>Direto</h4>
-              <p>Contato pelo WhatsApp</p>
-            </div>
-            <div class="stat-item">
-              <h4>Completo</h4>
-              <p>Beleza em um só lugar</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-visual reveal-right">
-          <div class="visual-card-wrap">
-            <div class="visual-card-inner">
-              <span class="monogram-art" aria-hidden="true">S</span>
-              <div class="visual-quote">Um momento seu.</div>
-              <div class="visual-sub">Cuidado com carinho & excelência</div>
-            </div>
-          </div>
-
-          <div class="floating-card badge-top-left" aria-hidden="true">
-            <div class="badge-icon">🌿</div>
-            <div class="badge-text">
-              <strong>Produtos Selecionados</strong>
-              <span>Alta performance & brilho</span>
-            </div>
-          </div>
-
-          <div class="floating-card badge-bottom-right" aria-hidden="true">
-            <div class="badge-icon">⭐</div>
-            <div class="badge-text">
-              <strong>Ambiente Acolhedor</strong>
-              <span>Conforto e atenção única</span>
-            </div>
+          <div class="hero-trust">
+            <div class="trust-item"><span class="trust-icon">♢</span><span>Atendimento<br>personalizado</span></div>
+            <div class="trust-item"><span class="trust-icon">✦</span><span>Profissionais<br>especializados</span></div>
+            <div class="trust-item"><span class="trust-icon">♡</span><span>Experiência<br>exclusiva</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- APP QUICK SHORTCUTS -->
-    <section class="container reveal" aria-label="Atalhos rápidos do aplicativo">
-      <div class="quick-shortcuts">
-        <a href="servicos.html" class="shortcut-pill">
-          <div class="shortcut-icon">💎</div>
-          <div>
-            <strong>Monte seu Combo</strong>
-            <span>Combine serviços em 1 clique</span>
-          </div>
-        </a>
-        <a href="galeria.html" class="shortcut-pill">
-          <div class="shortcut-icon">📸</div>
-          <div>
-            <strong>Galeria & Antes/Depois</strong>
-            <span>Veja nossos resultados</span>
-          </div>
-        </a>
-        <a href="sobre.html" class="shortcut-pill">
-          <div class="shortcut-icon">📍</div>
-          <div>
-            <strong>Como Chegar</strong>
-            <span>Mapa, Waze e horários</span>
-          </div>
-        </a>
-        <a href="#agendamento" class="shortcut-pill">
-          <div class="shortcut-icon">📅</div>
-          <div>
-            <strong>Agendar Horário</strong>
-            <span>Confirmação via WhatsApp</span>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <!-- SERVICES SECTION -->
-    <section class="services-section" id="servicos">
+    <section class="section services" id="servicos">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Nosso Menu de Tratamentos</span>
-          <h2>Cuidado completo para cada detalhe</h2>
-          <p>Toque em uma especialidade para agendar ou explore o catálogo completo para montar seu combo.</p>
+        <div class="heading-row">
+          <div class="section-heading">
+            <p class="eyebrow">Nossos serviços</p>
+            <h2>Cuidado completo para sua beleza.</h2>
+            <p>Cuidados especializados para realçar o que existe de mais bonito em você.</p>
+          </div>
+          <a class="button button-outline" href="#agendamento">Ver disponibilidade</a>
         </div>
-
-        <div class="services-grid">
-          <article class="service-card reveal delay-1" role="button" tabindex="0"
-            onclick="selectServiceAndScroll('Estética capilar')"
-            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectServiceAndScroll('Estética capilar');}">
-            <div class="service-top">
-              <div class="service-icon-box">💇‍♀️</div>
-              <div class="service-number">01</div>
-              <h3>Estética Capilar</h3>
-              <p>Tratamentos profundos, hidratação, nutrição, corte personalizado e escovas impecáveis.</p>
-              <ul class="service-features">
-                <li><span>✓</span> Cronograma capilar</li>
-                <li><span>✓</span> Hidratação & Reconstrução</li>
-                <li><span>✓</span> Corte e finalização</li>
-              </ul>
-            </div>
-            <div class="service-btn">
-              <span>Agendar este serviço</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <img src="assets/img/svc-corte.jpg" alt="Cabelo produzido em salão" loading="lazy">
+            <div class="service-copy"><h3>Cabelos</h3><p>Corte, escova, hidratação e coloração.</p><div class="service-meta"><span>Desde R$ 65</span><a href="#agendamento" data-service="Estética capilar">Agendar →</a></div></div>
           </article>
-
-          <article class="service-card reveal delay-2" role="button" tabindex="0"
-            onclick="selectServiceAndScroll('Unhas (manicure/pedicure)')"
-            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectServiceAndScroll('Unhas (manicure/pedicure)');}">
-            <div class="service-top">
-              <div class="service-icon-box">💅</div>
-              <div class="service-number">02</div>
-              <h3>Unhas & Spa dos Pés</h3>
-              <p>Manicure, pedicure tradicional, esmaltação de alta durabilidade e spa com esfoliação.</p>
-              <ul class="service-features">
-                <li><span>✓</span> Manicure & Pedicure</li>
-                <li><span>✓</span> Cutilagem com acabamento fino</li>
-                <li><span>✓</span> Spa dos pés relaxante</li>
-              </ul>
-            </div>
-            <div class="service-btn">
-              <span>Agendar este serviço</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </div>
+          <article class="service-card">
+            <img src="assets/img/svc-unhas.jpg" alt="Manicure profissional" loading="lazy">
+            <div class="service-copy"><h3>Unhas</h3><p>Manicure, pedicure e esmaltação.</p><div class="service-meta"><span>Desde R$ 45</span><a href="#agendamento" data-service="Unhas (manicure/pedicure)">Agendar →</a></div></div>
           </article>
-
-          <article class="service-card reveal delay-3" role="button" tabindex="0"
-            onclick="selectServiceAndScroll('Sobrancelhas')"
-            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectServiceAndScroll('Sobrancelhas');}">
-            <div class="service-top">
-              <div class="service-icon-box">👁️</div>
-              <div class="service-number">03</div>
-              <h3>Design de Sobrancelhas</h3>
-              <p>Harmonização facial respeitando a anatomia dos seus traços para um olhar marcante e natural.</p>
-              <ul class="service-features">
-                <li><span>✓</span> Design estratégico</li>
-                <li><span>✓</span> Aplicação de henna</li>
-                <li><span>✓</span> Alinhamento de fios</li>
-              </ul>
-            </div>
-            <div class="service-btn">
-              <span>Agendar este serviço</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </div>
+          <article class="service-card">
+            <img src="assets/img/svc-sobrancelhas.jpg" alt="Design de sobrancelhas" loading="lazy">
+            <div class="service-copy"><h3>Sobrancelhas</h3><p>Design, correção e cuidados.</p><div class="service-meta"><span>Desde R$ 40</span><a href="#agendamento" data-service="Sobrancelhas">Agendar →</a></div></div>
           </article>
-
-          <article class="service-card reveal delay-4" role="button" tabindex="0"
-            onclick="selectServiceAndScroll('Beleza e estética')"
-            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectServiceAndScroll('Beleza e estética');}">
-            <div class="service-top">
-              <div class="service-icon-box">🌸</div>
-              <div class="service-number">04</div>
-              <h3>Beleza & Estética</h3>
-              <p>Procedimentos complementares para elevar sua autoestima e momentos de relaxamento.</p>
-              <ul class="service-features">
-                <li><span>✓</span> Atendimento personalizado</li>
-                <li><span>✓</span> Cuidados faciais e corporais</li>
-                <li><span>✓</span> Protocolos sob medida</li>
-              </ul>
-            </div>
-            <div class="service-btn">
-              <span>Agendar este serviço</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </div>
+          <article class="service-card">
+            <img src="assets/img/svc-maquiagem.jpg" alt="Tratamento facial" loading="lazy">
+            <div class="service-copy"><h3>Estética</h3><p>Tratamentos para autocuidado.</p><div class="service-meta"><span>Consultar</span><a href="#agendamento" data-service="Beleza e estética">Agendar →</a></div></div>
           </article>
-        </div>
-
-        <div style="text-align: center; margin-top: 36px;" class="reveal">
-          <a href="servicos.html" class="btn btn-secondary">Ver todos os tratamentos e montar combo →</a>
+          <article class="service-card">
+            <img src="assets/img/studio-interior.jpg" alt="Experiência de spa" loading="lazy">
+            <div class="service-copy"><h3>Combos</h3><p>Experiências completas de beleza.</p><div class="service-meta"><span>Personalizar</span><a href="#agendamento" data-service="Combo Personalizado">Agendar →</a></div></div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- EXPERIENCE & ABOUT SECTION -->
-    <section class="experience-section" id="experiencia">
+    <section class="section experience" id="espaco">
+      <div class="container experience-grid">
+        <div class="experience-image">
+          <img src="assets/img/studio-interior.jpg" alt="Ambiente sofisticado de salão de beleza" loading="lazy">
+        </div>
+        <div class="experience-copy">
+          <p class="eyebrow">O nosso espaço</p>
+          <h2>Beleza começa pelo ambiente.</h2>
+          <p>Um ambiente moderno, acolhedor e preparado para você desacelerar. Cada detalhe foi pensado para transformar sua visita em um momento de cuidado completo.</p>
+          <div class="feature-row">
+            <div class="feature"><span>♢</span><div><strong>Ambiente acolhedor</strong><small>Conforto em cada detalhe</small></div></div>
+            <div class="feature"><span>♡</span><div><strong>Atendimento exclusivo</strong><small>Tempo dedicado a você</small></div></div>
+            <div class="feature"><span>✦</span><div><strong>Profissionais especializados</strong><small>Cuidado com técnica</small></div></div>
+            <div class="feature"><span>✓</span><div><strong>Experiência personalizada</strong><small>Do seu jeito</small></div></div>
+          </div>
+          <a class="button button-outline" href="#contato">Conhecer o salão</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery" id="galeria">
       <div class="container">
-        <div class="experience-grid">
-          <div class="experience-visual reveal-left">
-            <div class="experience-image-card">
-              <h3>Studios Simone<em>Seu refúgio de bem-estar</em></h3>
-              <p>Criamos um ambiente onde você pode desconectar da rotina agitada de São Paulo e viver um ritual de
-                cuidado autêntico.</p>
-              <div class="experience-tags">
-                <span class="exp-pill">🌿 Conforto Absoluto</span>
-                <span class="exp-pill">☕ Café & Cortesia</span>
-                <span class="exp-pill">✨ Atendimento Calmo</span>
-                <span class="exp-pill">📍 Fácil Acesso</span>
-              </div>
-              <div style="margin-top: 26px;">
-                <a href="sobre.html" class="btn btn-gold btn-sm">Conhecer nossa história</a>
-              </div>
-            </div>
+        <div class="heading-row">
+          <div class="section-heading">
+            <p class="eyebrow">Nossa galeria</p>
+            <h2>Resultados que inspiram confiança.</h2>
           </div>
-
-          <div class="experience-content reveal-right">
-            <span class="section-eyebrow">Por que nos escolher</span>
-            <h2
-              style="font-family: var(--font-serif); font-size: clamp(32px, 4vw, 46px); line-height: 1.15; margin-bottom: 24px;">
-              Cada minuto planejado para renovar sua confiança.
-            </h2>
-
-            <div class="diff-list">
-              <div class="diff-item">
-                <div class="diff-icon">⏳</div>
-                <div>
-                  <h4>Hora Marcada Sem Filas</h4>
-                  <p>Respeito total ao seu tempo. Atendimento pontual e dedicado sem correria de salões lotados.</p>
-                </div>
-              </div>
-
-              <div class="diff-item">
-                <div class="diff-icon">💎</div>
-                <div>
-                  <h4>Produtos de Alta Qualidade</h4>
-                  <p>Utilizamos apenas marcas consagradas para garantir resultados visíveis e preservar a saúde dos seus
-                    fios e pele.</p>
-                </div>
-              </div>
-
-              <div class="diff-item">
-                <div class="diff-icon">🤍</div>
-                <div>
-                  <h4>Consultoria com a Simone</h4>
-                  <p>Antes de qualquer procedimento, avaliamos o que melhor se adapta ao seu estilo e desejo de
-                    transformação.</p>
-                </div>
-              </div>
-            </div>
-          </div>
+          <a class="button button-outline" href="galeria.html">Ver transformações</a>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-item"><img src="assets/img/svc-mechas.jpg" alt="Transformação capilar" loading="lazy"><span class="gallery-label">Cabelos</span></div>
+          <div class="gallery-item"><img src="assets/img/svc-unhas.jpg" alt="Unhas bem cuidadas" loading="lazy"><span class="gallery-label">Unhas</span></div>
+          <div class="gallery-item"><img src="assets/img/svc-sobrancelhas.jpg" alt="Design de sobrancelhas" loading="lazy"><span class="gallery-label">Sobrancelhas</span></div>
+          <div class="gallery-item"><img src="assets/img/studio-interior.jpg" alt="Interior do salão" loading="lazy"><span class="gallery-label">Nosso espaço</span></div>
         </div>
       </div>
     </section>
 
-    <!-- TRUST PRINCIPLES SECTION -->
-    <section class="testimonials-section" id="depoimentos">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Experiência Simone</span>
-          <h2>Cuidado pensado em cada detalhe</h2>
-          <p>Uma experiência simples de agendar, clara no atendimento e preparada para você.</p>
-        </div>
-
-        <div class="testimonials-grid">
-          <div class="testimonial-card reveal delay-1">
-            <div>
-              <div class="stars">01</div>
-              <p class="testimonial-text">Atendimento direto, sem intermediários. Conte o que você precisa e receba orientação personalizada no WhatsApp.</p>
-            </div>
-            <div class="testimonial-author">
-              <div class="author-avatar">✦</div>
-              <div class="author-info">
-                <strong>Personalização</strong>
-                <span>Escuta antes do procedimento</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="testimonial-card reveal delay-2">
-            <div>
-              <div class="stars">02</div>
-              <p class="testimonial-text">Serviços organizados em um único ambiente para facilitar seu planejamento de cabelo, unhas e sobrancelhas.</p>
-            </div>
-            <div class="testimonial-author">
-              <div class="author-avatar">♡</div>
-              <div class="author-info">
-                <strong>Praticidade</strong>
-                <span>Seu cuidado em um só lugar</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="testimonial-card reveal delay-3">
-            <div>
-              <div class="stars">03</div>
-              <p class="testimonial-text">Solicite seu horário com nome, preferência e observações. O salão confirma o atendimento antes da visita.</p>
-            </div>
-            <div class="testimonial-author">
-              <div class="author-avatar">✓</div>
-              <div class="author-info">
-                <strong>Confirmação clara</strong>
-                <span>Sem promessa automática de vaga</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- BOOKING SECTION -->
-    <section class="booking-section" id="agendamento">
+    <section class="section booking" id="agendamento">
       <div class="container booking-layout">
-        <div class="booking-info reveal-left">
-          <span class="section-eyebrow">Agendamento Fácil</span>
-          <h2>Vamos agendar o seu momento especial?</h2>
-          <p>
-            Preencha os campos ao lado com as informações desejadas. Ao enviar, seu pedido é registrado com segurança e
-            preparamos seu contato direto no WhatsApp da Simone para confirmar o horário.
-          </p>
-          <ul class="booking-perks">
-            <li>
-              <span class="check-icon">✓</span>
-              <span>Registro imediato no sistema do salão</span>
-            </li>
-            <li>
-              <span class="check-icon">✓</span>
-              <span>Flexibilidade de dias e horários</span>
-            </li>
-            <li>
-              <span class="check-icon">✓</span>
-              <span>Confirmação personalizada pelo WhatsApp</span>
-            </li>
-          </ul>
+        <div class="booking-copy">
+          <p class="eyebrow">Reserve seu momento</p>
+          <h2>Vamos cuidar de você.</h2>
+          <p>Escolha o serviço e informe suas preferências. Sua solicitação será registrada e enviada diretamente ao salão pelo WhatsApp.</p>
+          <div class="booking-steps">
+            <div class="booking-step"><span>1</span>Escolha o serviço</div>
+            <div class="booking-step"><span>2</span>Informe data e preferências</div>
+            <div class="booking-step"><span>3</span>Confirme pelo WhatsApp</div>
+          </div>
         </div>
-
-        <div class="form-container reveal-right">
-          <h3 class="form-title">Solicite seu Atendimento</h3>
-          <p class="form-subtitle">Campos marcados com * são obrigatórios</p>
-
-          <form class="booking-form" id="booking-form">
-            <div class="form-group">
-              <label for="customer-name">Seu nome completo *</label>
-              <input id="customer-name" name="name" autocomplete="name" required maxlength="80"
-                placeholder="Como podemos te chamar?">
-            </div>
-
-            <div class="form-group">
-              <label for="customer-phone">Seu WhatsApp / Telefone *</label>
-              <input id="customer-phone" name="phone" type="tel" autocomplete="tel" required maxlength="16"
-                placeholder="(11) 98375-8528">
-            </div>
-
-            <div class="form-group">
-              <label for="service">Serviço desejado *</label>
-              <select id="service" name="service" required>
-                <option value="" selected disabled>Escolha um serviço</option>
-                <option value="Estética capilar">Estética capilar & Tratamentos</option>
-                <option value="Unhas (manicure/pedicure)">Unhas (manicure/pedicure / spa)</option>
-                <option value="Sobrancelhas">Design de Sobrancelhas</option>
-                <option value="Beleza e estética">Beleza e estética geral</option>
-                <option value="Combo Personalizado">Combo Personalizado (vários serviços)</option>
-                <option value="Outro serviço">Outro serviço / Consulta personalizada</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="preferred-date">Data de preferência</label>
-              <input id="preferred-date" name="date" type="date">
-            </div>
-
-            <div class="form-group full">
-              <label for="details">Observações ou preferências (opcional)</label>
-              <textarea id="details" name="details" maxlength="350"
-                placeholder="Ex: prefiro no período da tarde, tenho química recente no cabelo, etc."></textarea>
-            </div>
-
-            <div class="preview-box" id="preview-box">
-              <strong>Prévia da sua mensagem:</strong>
-              <div class="preview-text" id="preview-text">Preencha o formulário para visualizar a mensagem...</div>
-            </div>
-
-            <p class="form-footer-note">Ao confirmar, seu agendamento será registrado e o WhatsApp abrirá com a mensagem pronta.</p>
-
-            <label class="consent-row" for="data-consent">
-              <input id="data-consent" name="consent" type="checkbox" required>
-              <span>Autorizo o uso dos meus dados informados neste formulário para atendimento e confirmação deste agendamento.</span>
-            </label>
-
-            <button class="btn btn-primary btn-submit" type="submit" id="submit-btn">
-              <span>Confirmar & Abrir WhatsApp</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </button>
-
-            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-          </form>
-        </div>
+        <form class="booking-form" id="booking-form">
+          <div class="field"><label for="customer-name">Seu nome *</label><input id="customer-name" name="name" autocomplete="name" required maxlength="80" placeholder="Como podemos chamar você?"></div>
+          <div class="field"><label for="customer-phone">WhatsApp / telefone *</label><input id="customer-phone" name="phone" type="tel" autocomplete="tel" required maxlength="16" placeholder="(11) 99999-9999"></div>
+          <div class="field"><label for="service">Serviço desejado *</label><select id="service" name="service" required><option value="" selected disabled>Selecione o serviço</option><option>Estética capilar</option><option>Unhas (manicure/pedicure)</option><option>Sobrancelhas</option><option>Beleza e estética</option><option>Combo Personalizado</option><option>Outro serviço</option></select></div>
+          <div class="field"><label for="preferred-date">Data de preferência</label><input id="preferred-date" name="date" type="date"></div>
+          <div class="field full"><label for="details">Observações</label><textarea id="details" name="details" maxlength="350" placeholder="Horário preferido, preferências ou informações importantes"></textarea></div>
+          <label class="form-consent" for="data-consent"><input id="data-consent" name="consent" type="checkbox" required><span>Autorizo o uso dos dados informados para atendimento e confirmação deste agendamento.</span></label>
+          <button class="button" type="submit" id="submit-btn">Solicitar agendamento</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
 
-    <!-- FAQ SECTION -->
-    <section class="faq-section" id="faq">
+    <section class="location" id="contato">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Tire Suas Dúvidas</span>
-          <h2>Perguntas Frequentes</h2>
-          <p>Tudo o que você precisa saber antes da sua visita.</p>
-        </div>
-
-        <div class="faq-list reveal">
-          <div class="faq-item">
-            <button class="faq-question" type="button" aria-expanded="false">
-              <span>Como funciona a confirmação do agendamento?</span>
-              <span class="faq-toggle-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>Ao preencher o formulário, seu pedido fica registrado no sistema e geramos o link direto para o WhatsApp
-                do salão. A Simone ou nossa equipe responderá confirmando os horários disponíveis.</p>
+        <div class="location-card">
+          <div class="location-info">
+            <p class="eyebrow">Estamos prontas para receber você</p>
+            <h2>Venha viver essa experiência.</h2>
+            <p>Rua Antonio de Alencar, 213 · São Paulo, SP</p>
+            <div class="location-actions">
+              <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Antonio+de+Alencar+213%2C+S%C3%A3o+Paulo" target="_blank" rel="noopener">Abrir no mapa</a>
+              <a class="button button-outline" href="https://wa.me/5511983758528" target="_blank" rel="noopener">Falar no WhatsApp</a>
             </div>
           </div>
-
-          <div class="faq-item">
-            <button class="faq-question" type="button" aria-expanded="false">
-              <span>Quais são as formas de pagamento aceitas?</span>
-              <span class="faq-toggle-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>As formas disponíveis podem ser confirmadas diretamente pelo WhatsApp antes do atendimento. Informe o que prefere usar para receber a orientação correta.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question" type="button" aria-expanded="false">
-              <span>É necessário agendar com quanto tempo de antecedência?</span>
-              <span class="faq-toggle-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>Envie sua solicitação informando o serviço e a data preferida. A equipe verificará os horários disponíveis e indicará as melhores opções.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question" type="button" aria-expanded="false">
-              <span>Posso fazer mais de um procedimento no mesmo dia?</span>
-              <span class="faq-toggle-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>Com certeza! Na página <a href="servicos.html" style="color: var(--olive-dark); font-weight: 600; text-decoration: underline;">Serviços & Combos</a> você pode selecionar vários procedimentos juntos para otimizar seu tempo.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT & LOCATION -->
-    <section class="contact-section" id="localizacao">
-      <div class="container">
-        <div class="contact-card-wrap reveal">
-          <span class="section-eyebrow">Visite Nosso Espaço</span>
-          <h2>Esperamos por você</h2>
-          <p>Localizado em ponto de fácil acesso em São Paulo, pronto para te receber com conforto.</p>
-
-          <div class="contact-info-pills">
-            <div class="info-pill">
-              <span>📍</span>
-              <span>Rua Antonio de Alencar, 213 · São Paulo, SP</span>
-            </div>
-            <div class="info-pill">
-              <span>💬</span>
-              <a href="https://wa.me/5511983758528" target="_blank" rel="noopener noreferrer">WhatsApp: (11) 98375-8528</a>
-            </div>
-          </div>
-
-          <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
-            <a class="btn btn-primary"
-              href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Antonio+de+Alencar+213%2C+S%C3%A3o+Paulo"
-              target="_blank" rel="noopener noreferrer">
-              <span>Abrir no Google Maps</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-              </svg>
-            </a>
-            <a class="btn btn-secondary" href="sobre.html">
-              <span>Horários & Rotas</span>
-            </a>
-          </div>
+          <div class="location-map" role="img" aria-label="Imagem ilustrativa do ambiente do salão"></div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
   <footer>
-    <div class="container">
-      <div class="footer-brand">Studios e Salão de Beleza Simone</div>
-      <div class="footer-links">
-        <a href="index.html">Início</a>
-        <a href="servicos.html">Serviços & Combos</a>
-        <a href="galeria.html">Galeria</a>
-        <a href="sobre.html">O Espaço</a>
-        <a href="conta.html">Minha Conta</a>
-        <a href="#agendamento">Agendamento</a>
-      </div>
-      <p class="footer-copy">
-        © 2026 Studios e Salão de Beleza Simone · Rua Antonio de Alencar, 213, São Paulo · Todos os direitos reservados. ·
-        <a href="admin.html" style="text-decoration: underline; opacity: 0.78;">Painel da Simone 🔒</a>
-      </p>
+    <div class="container footer-inner">
+      <span>© 2026 Studios e Salão de Beleza Simone</span>
+      <a href="admin.html">Acesso administrativo</a>
     </div>
   </footer>
 
-  <!-- FLOATING WHATSAPP BUTTON -->
-  <a class="whatsapp-float" href="https://wa.me/5511983758528" target="_blank" rel="noopener noreferrer"
-    aria-label="Falar conosco no WhatsApp">
-    <span class="online-indicator" aria-hidden="true"></span>
-    <svg class="wa-icon-svg" viewBox="0 0 24 24">
-      <path
-        d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.78 14.07c-.24.67-1.39 1.29-1.93 1.37-.5.08-1.14.12-3.67-.93-3.23-1.34-5.32-4.63-5.48-4.84-.16-.21-1.3-1.73-1.3-3.3s.82-2.35 1.11-2.67c.29-.32.64-.4.86-.4.22 0 .43.01.62.02.2.01.46-.07.72.55.26.62.9 2.19.98 2.35.08.16.13.35.03.56-.1.21-.16.34-.31.52-.16.18-.33.4-.47.54-.16.16-.33.34-.14.66.19.32.85 1.4 1.82 2.27 1.26 1.12 2.32 1.47 2.64 1.63.32.16.51.14.7-.08.19-.22.82-.96 1.04-1.29.22-.33.45-.27.75-.16.31.11 1.95.92 2.29 1.09.34.17.56.25.64.39.09.14.09.82-.15 1.49z" />
-    </svg>
-    <span class="wa-label">Atendimento WhatsApp</span>
-  </a>
-
-  <!-- MOBILE APP BOTTOM TAB BAR -->
-  <nav class="app-bottom-nav" aria-label="Menu rápido do aplicativo">
-    <a href="index.html" class="tab-item" data-nav-page="index.html">
-      <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
-      <span>Início</span>
-    </a>
-    <a href="servicos.html" class="tab-item" data-nav-page="servicos.html">
-      <svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg>
-      <span>Serviços</span>
-    </a>
-    <a href="#agendamento" class="tab-item tab-highlight">
-      <div class="tab-highlight-pill">
-        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
-      </div>
-      <span>Agendar</span>
-    </a>
-    <a href="galeria.html" class="tab-item" data-nav-page="galeria.html">
-      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-7 7"/></svg>
-      <span>Galeria</span>
-    </a>
-    <a href="sobre.html" class="tab-item" data-nav-page="sobre.html">
-      <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-      <span>Espaço</span>
-    </a>
-  </nav>
-
-  <!-- PWA INSTALL BANNER -->
-  <div class="pwa-install-banner" id="pwa-install-banner" role="dialog" aria-label="Instalar aplicativo">
-    <div>
-      <strong style="display:block; font-size: 13.5px;">Instalar App Studio Simone</strong>
-      <span style="font-size: 11.5px; color: rgba(255,255,255,0.72);">Acesse agendamentos direto da tela inicial</span>
-    </div>
-    <div style="display:flex; gap:8px; flex-shrink:0;">
-      <button type="button" class="btn btn-gold btn-sm" id="pwa-install-btn">Instalar</button>
-      <button type="button" class="drawer-close" id="pwa-dismiss-btn" style="width:32px;height:32px;background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.2);" aria-label="Dispensar">✕</button>
-    </div>
-  </div>
-
-  <!-- BOOKING CONFIRMATION BOTTOM SHEET / MODAL -->
-  <div class="app-modal-overlay" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
-    <div class="app-modal-sheet" style="text-align: center;">
-      <div class="sheet-handle"></div>
-      <div class="confirm-check-circle">✓</div>
-      <div class="protocol-pill" id="confirm-protocol">Protocolo #0000</div>
-      <h3 id="confirm-title" style="font-family: var(--font-serif); font-size: 28px; color: var(--olive-dark); margin-bottom: 8px;">Solicitação Registrada!</h3>
-      <p style="font-size: 13.5px; color: var(--muted); margin-bottom: 18px;">
-        Seu pedido já foi salvo para a equipe. Agora toque no botão abaixo para enviar a confirmação no WhatsApp da Simone.
-      </p>
-
-      <div class="confirm-summary" id="confirm-summary"></div>
-
-      <div style="display: grid; gap: 10px;">
-        <a id="confirm-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="width: 100%;">
-          💬 Abrir WhatsApp com Mensagem Pronta
-        </a>
-        <button type="button" id="confirm-copy-btn" class="btn btn-secondary btn-sm" style="width: 100%;">
-          📋 Copiar mensagem de agendamento
-        </button>
-        <button type="button" id="confirm-close-btn" style="background:none;border:none;color:var(--muted);font-size:13px;padding:8px;cursor:pointer;">
-          Fechar e voltar ao site
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- SUPABASE CLIENT & SHARED APP -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
   <script src="assets/js/app.js"></script>
-
   <script>
-    const bookingForm = document.querySelector("#booking-form");
-    const nameInput = document.querySelector("#customer-name");
-    const phoneInput = document.querySelector("#customer-phone");
-    const serviceSelect = document.querySelector("#service");
-    const preferredDate = document.querySelector("#preferred-date");
-    const detailsInput = document.querySelector("#details");
-    const previewText = document.querySelector("#preview-text");
-    const formStatus = document.querySelector("#form-status");
+    const header=document.querySelector("#main-header");
+    addEventListener("scroll",()=>header.classList.toggle("scrolled",scrollY>80),{passive:true});
+    const drawer=document.querySelector("#mobile-drawer"),menu=document.querySelector("#menu-button");
+    function setDrawer(open){drawer.classList.toggle("open",open);menu.setAttribute("aria-expanded",String(open));document.body.style.overflow=open?"hidden":""}
+    menu.addEventListener("click",()=>setDrawer(!drawer.classList.contains("open")));
+    document.querySelector("#drawer-close").addEventListener("click",()=>setDrawer(false));
+    document.querySelector("#drawer-backdrop").addEventListener("click",()=>setDrawer(false));
+    drawer.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setDrawer(false)));
+    const phone=document.querySelector("#customer-phone"),preferredDate=document.querySelector("#preferred-date");
+    phone.addEventListener("input",e=>e.target.value=applyPhoneMask(e.target.value));
+    const now=new Date();now.setMinutes(now.getMinutes()-now.getTimezoneOffset());preferredDate.min=now.toISOString().slice(0,10);
+    document.querySelectorAll("[data-service]").forEach(link=>link.addEventListener("click",()=>{const select=document.querySelector("#service");const value=link.dataset.service;if([...select.options].some(option=>option.value===value))select.value=value}));
 
-    const confirmModal = document.querySelector("#confirm-modal");
-    const confirmProtocol = document.querySelector("#confirm-protocol");
-    const confirmSummary = document.querySelector("#confirm-summary");
-    const confirmWaLink = document.querySelector("#confirm-wa-link");
-    const confirmCopyBtn = document.querySelector("#confirm-copy-btn");
-    const confirmCloseBtn = document.querySelector("#confirm-close-btn");
-
-    // Configurar data mínima (hoje)
-    const localDate = new Date();
-    localDate.setMinutes(localDate.getMinutes() - localDate.getTimezoneOffset());
-    preferredDate.min = localDate.toISOString().slice(0, 10);
-
-    // Máscara de telefone interativa (suporta 10 e 11 dígitos)
-    phoneInput.addEventListener("input", (e) => {
-      e.target.value = applyPhoneMask(e.target.value);
-      updatePreview();
-    });
-
-    function updatePreview() {
-      const name = nameInput.value.trim() || "[Seu Nome]";
-      const phone = phoneInput.value.trim() || "[Seu Telefone]";
-      const service = serviceSelect.value || "[Serviço Desejado]";
-      const date = preferredDate.value ? formatBrDate(preferredDate.value) : "A combinar";
-      const details = detailsInput.value.trim();
-
-      let msg = `Olá Simone! Gostaria de solicitar um agendamento no salão:\n\n` +
-        `• Nome: ${name}\n` +
-        `• Telefone: ${phone}\n` +
-        `• Serviço: ${service}\n` +
-        `• Preferência de data: ${date}`;
-      if (details) {
-        msg += `\n• Observações: ${details}`;
-      }
-
-      previewText.textContent = msg;
-    }
-
-    [nameInput, serviceSelect, preferredDate, detailsInput].forEach((elem) => {
-      elem.addEventListener("input", updatePreview);
-      elem.addEventListener("change", updatePreview);
-    });
-
-    // Função de selecionar serviço pelo card
-    function selectServiceAndScroll(serviceVal) {
-      if (serviceSelect) {
-        serviceSelect.value = serviceVal;
-        updatePreview();
-      }
-      const agendamento = document.querySelector("#agendamento");
-      if (agendamento) {
-        agendamento.scrollIntoView({ behavior: "smooth" });
-        setTimeout(() => nameInput.focus(), 550);
-      }
-    }
-
-    // Pré-preencher se veio de servicos.html (combo) ou galeria.html (?servico=...)
-    (function checkIncomingSelection() {
-      const params = new URLSearchParams(window.location.search);
-      const paramService = params.get("servico");
-      const paramObs = params.get("obs");
-      const savedCombo = sessionStorage.getItem("studio_combo_details");
-
-      if (paramService) {
-        const optionExists = Array.from(serviceSelect.options).some((opt) => opt.value === paramService);
-        if (optionExists) {
-          serviceSelect.value = paramService;
-        } else {
-          serviceSelect.value = "Combo Personalizado";
-        }
-      }
-
-      if (savedCombo) {
-        serviceSelect.value = "Combo Personalizado";
-        detailsInput.value = savedCombo;
-        sessionStorage.removeItem("studio_combo_details");
-        showAppToast("Combo importado para o formulário!", "success");
-      } else if (paramObs) {
-        detailsInput.value = paramObs;
-      }
-
-      if (paramService || savedCombo) {
-        setTimeout(() => {
-          const ag = document.querySelector("#agendamento");
-          if (ag) ag.scrollIntoView({ behavior: "smooth" });
-        }, 300);
-      }
-    })();
-
-    // Submissão do Formulário de Agendamento com salvamento no Supabase + Modal Sem Bloqueio
-    let lastGeneratedMessage = "";
-    bookingForm.addEventListener("submit", async (event) => {
+    document.querySelector("#booking-form").addEventListener("submit",async event=>{
       event.preventDefault();
-      if (!bookingForm.reportValidity()) return;
-
-      const phoneDigits = phoneInput.value.replace(/\D/g, "");
-      if (phoneDigits.length < 10) {
-        showAppToast("Por favor, informe um telefone válido com DDD.", "error");
-        phoneInput.focus();
-        return;
-      }
-
-      const submitBtn = document.querySelector("#submit-btn");
-      const originalBtnHtml = submitBtn.innerHTML;
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = `<span>Registrando agendamento...</span>`;
-
-      const formData = new FormData(bookingForm);
-      const name = formData.get("name").trim();
-      const phone = formData.get("phone").trim();
-      const service = formData.get("service");
-      const dateVal = formData.get("date");
-      const dateFormatted = dateVal ? formatBrDate(dateVal) : "A combinar com o salão";
-      const details = (formData.get("details") || "").trim();
-      const protocolNum = String(Date.now()).slice(-5);
-      let clienteId = null;
-      const clientForUser = getSupabaseClient();
-      if (clientForUser) {
-        const { data: userData } = await clientForUser.auth.getUser();
-        clienteId = userData?.user?.id || null;
-      }
-
-      const newRecord = {
-        id: Date.now(),
-        user_id: clienteId,
-        nome: name,
-        telefone: phone,
-        servico: service,
-        data_preferencia: dateVal || null,
-        observacoes: details || null,
-        consentimento_lgpd: true,
-        consentimento_em: new Date().toISOString(),
-        status: "Pendente",
-        criado_em: new Date().toISOString()
-      };
-
-      // 1. Salvar no Supabase
-      let savedCloud = false;
-      const client = getSupabaseClient();
-      if (client) {
-        try {
-          const { error } = await client.from("agendamentos").insert([{
-            user_id: newRecord.user_id,
-            nome: newRecord.nome,
-            telefone: newRecord.telefone,
-            servico: newRecord.servico,
-            data_preferencia: newRecord.data_preferencia,
-            observacoes: newRecord.observacoes,
-            consentimento_lgpd: newRecord.consentimento_lgpd,
-            consentimento_em: newRecord.consentimento_em,
-            status: "Pendente"
-          }]);
-          if (!error) savedCloud = true;
-          else console.warn("Aviso Supabase:", error);
-        } catch (err) {
-          console.warn("Falha de rede Supabase:", err);
-        }
-      }
-
-      // 2. Backup local
-      try {
-        const localList = JSON.parse(localStorage.getItem("studio_local_appointments") || "[]");
-        localList.unshift(newRecord);
-        localStorage.setItem("studio_local_appointments", JSON.stringify(localList));
-      } catch (e) {}
-
-      // 3. Montar mensagem WhatsApp
-      lastGeneratedMessage = [
-        `Olá Simone! Gostaria de solicitar um agendamento no Studios e Salão de Beleza Simone. (Protocolo #${protocolNum})`,
-        "",
-        `✨ Nome: ${name}`,
-        `📱 Telefone: ${phone}`,
-        `💆‍♀️ Serviço: ${service}`,
-        `📅 Data sugerida: ${dateFormatted}`,
-        details ? `📝 Observações: ${details}` : ""
-      ].filter(Boolean).join("\n");
-
-      const whatsappUrl = `https://wa.me/${STUDIO_WHATSAPP}?text=${encodeURIComponent(lastGeneratedMessage)}`;
-
-      // Preencher e abrir Sheet de Confirmação (evita popup blocker no mobile)
-      confirmProtocol.textContent = `Protocolo #${protocolNum} · ${savedCloud ? "Salvo na nuvem ✓" : "Registrado ✓"}`;
-      confirmSummary.innerHTML = `
-        <div><strong>Cliente:</strong> ${escapeHtmlSafe(name)}</div>
-        <div><strong>Serviço:</strong> ${escapeHtmlSafe(service)}</div>
-        <div><strong>Data:</strong> ${escapeHtmlSafe(dateFormatted)}</div>
-        ${details ? `<div><strong>Obs:</strong> ${escapeHtmlSafe(details)}</div>` : ""}
-      `;
-      confirmWaLink.href = whatsappUrl;
-      confirmModal.classList.add("open");
-
-      formStatus.textContent = "Solicitação registrada com sucesso! Toque no botão do WhatsApp para enviar à Simone.";
-      showAppToast("Agendamento registrado com sucesso!", "success");
-
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = originalBtnHtml;
+      const form=event.currentTarget;
+      if(!form.reportValidity())return;
+      if(phone.value.replace(/\D/g,"").length<10){showAppToast("Informe um telefone válido.","error");phone.focus();return}
+      const submit=document.querySelector("#submit-btn");submit.disabled=true;submit.textContent="Registrando...";
+      const data=new FormData(form),protocol=String(Date.now()).slice(-6);
+      const name=data.get("name").trim(),phoneValue=data.get("phone").trim(),service=data.get("service"),dateValue=data.get("date"),details=data.get("details").trim();
+      let userId=null;const supabase=getSupabaseClient();
+      if(supabase){const {data:userData}=await supabase.auth.getUser();userId=userData?.user?.id||null}
+      const record={user_id:userId,nome:name,telefone:phoneValue,servico:service,data_preferencia:dateValue||null,observacoes:details||null,status:"Pendente",consentimento_lgpd:true,consentimento_em:new Date().toISOString()};
+      if(supabase){try{await supabase.from("agendamentos").insert([record])}catch(error){console.warn(error)}}else{try{const list=JSON.parse(localStorage.getItem("studio_local_appointments")||"[]");list.unshift({id:Date.now(),...record,criado_em:new Date().toISOString()});localStorage.setItem("studio_local_appointments",JSON.stringify(list))}catch(error){console.warn(error)}}
+      const dateText=dateValue?formatBrDate(dateValue):"A combinar";
+      const message=`Olá Simone! Gostaria de solicitar um agendamento.\n\nProtocolo: #${protocol}\nNome: ${name}\nTelefone: ${phoneValue}\nServiço: ${service}\nData: ${dateText}${details?`\nObservações: ${details}`:""}`;
+      const url=`https://wa.me/5511983758528?text=${encodeURIComponent(message)}`;
+      document.querySelector("#form-status").textContent="Solicitação registrada. Envie a mensagem no WhatsApp para concluir.";
+      showAppToast("Solicitação preparada com sucesso.","success");
+      submit.disabled=false;submit.textContent="Solicitar agendamento";
+      window.open(url,"_blank","noopener,noreferrer");
     });
-
-    confirmCopyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(lastGeneratedMessage);
-        showAppToast("Mensagem copiada! Agora é só colar no WhatsApp.", "success");
-      } catch (e) {
-        showAppToast("Use o botão verde acima para abrir direto no WhatsApp.", "info");
-      }
-    });
-
-    confirmCloseBtn.addEventListener("click", () => confirmModal.classList.remove("open"));
-    confirmModal.addEventListener("click", (e) => {
-      if (e.target === confirmModal) confirmModal.classList.remove("open");
-    });
-
-    // FAQ Accordion
-    document.querySelectorAll(".faq-question").forEach((button) => {
-      button.addEventListener("click", () => {
-        const item = button.parentElement;
-        const answer = item.querySelector(".faq-answer");
-        const isActive = item.classList.contains("active");
-
-        document.querySelectorAll(".faq-item").forEach((other) => {
-          if (other !== item) {
-            other.classList.remove("active");
-            other.querySelector(".faq-question").setAttribute("aria-expanded", "false");
-            other.querySelector(".faq-answer").style.maxHeight = null;
-          }
-        });
-
-        if (isActive) {
-          item.classList.remove("active");
-          button.setAttribute("aria-expanded", "false");
-          answer.style.maxHeight = null;
-        } else {
-          item.classList.add("active");
-          button.setAttribute("aria-expanded", "true");
-          answer.style.maxHeight = answer.scrollHeight + 30 + "px";
-        }
-      });
-    });
-
-    updatePreview();
   </script>
 </body>
-
 </html>

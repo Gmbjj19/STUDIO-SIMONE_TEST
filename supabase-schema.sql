@@ -184,7 +184,12 @@ begin
   insert into public.perfis (id, nome, telefone)
   values (
     new.id,
-    coalesce(new.raw_user_meta_data->>'nome', split_part(coalesce(new.email, 'Cliente'), '@', 1)),
+    coalesce(
+      nullif(trim(new.raw_user_meta_data->>'nome'), ''),
+      nullif(trim(new.raw_user_meta_data->>'full_name'), ''),
+      nullif(trim(new.raw_user_meta_data->>'name'), ''),
+      split_part(coalesce(new.email, 'Cliente'), '@', 1)
+    ),
     coalesce(new.raw_user_meta_data->>'telefone', null)
   )
   on conflict (id) do update

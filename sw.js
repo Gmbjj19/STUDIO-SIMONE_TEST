@@ -1,4 +1,4 @@
-const CACHE_NAME = 'studio-simone-v5';
+const CACHE_NAME = 'studio-simone-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -10,7 +10,16 @@ const CORE_ASSETS = [
   './assets/css/app.css',
   './assets/js/app.js',
   './assets/js/conta.js',
-  './assets/icons/icon.svg',
+  './assets/icons/simone-app-icon-64.png',
+  './assets/icons/simone-app-icon-180.png',
+  './assets/icons/simone-app-icon-192.png',
+  './assets/icons/simone-app-icon-512.png',
+  './assets/images/logo-simone-branco.png',
+  './assets/images/logo-simone-branco-450.png',
+  './assets/images/logo-simone-dourado.png',
+  './assets/images/logo-simone-dourado-450.png',
+  './assets/images/logo-simone-vinho.png',
+  './assets/images/logo-simone-vinho-450.png',
   './supabase-config.js',
   './manifest.webmanifest'
 ];

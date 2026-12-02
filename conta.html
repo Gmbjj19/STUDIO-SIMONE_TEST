@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#61363D">
+  <meta name="theme-color" content="#5D3038">
   <meta name="description" content="Acesse sua conta no Studios e Salão de Beleza Simone.">
   <title>Minha Conta | Studios e Salão de Beleza Simone</title>
-  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/simone-app-icon-64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/simone-app-icon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -17,7 +18,7 @@
     .account-topbar { background: rgba(255,255,255,.92); border-bottom: 1px solid #f0e2e5; }
     .account-topbar .nav { min-height: 74px; }
     .account-brand { display: flex; align-items: center; gap: 13px; color: #663b44; font-size: 10px; font-weight: 700; letter-spacing: .11em; line-height: 1.35; }
-    .account-brand img { width: 146px; max-height: 42px; object-fit: contain; }
+    .account-brand img { width: 160px; max-height: 42px; object-fit: contain; }
     .account-main { min-height: calc(100vh - 160px); padding: 48px 0 76px; }
     .account-shell { max-width: 1320px; }
     .auth-card.account-auth { max-width: 520px; margin: 28px auto; padding: 34px; border: 1px solid #f0e0e4; border-radius: 24px; background: #fff; box-shadow: 0 18px 48px rgba(88,43,54,.09); }
@@ -32,6 +33,12 @@
     .account-form label { display: grid; gap: 7px; color: #5e4d52; font-size: 12px; font-weight: 600; }
     .account-form input, .account-form select { width: 100%; min-height: 46px; border: 1px solid #ead8dc; border-radius: 10px; background: #fffafb; padding: 10px 13px; color: #332b2e; }
     .account-form input:focus, .account-form select:focus { outline: none; border-color: #b56e7a; box-shadow: 0 0 0 3px rgba(181,110,122,.14); }
+    .auth-divider { display: flex; align-items: center; gap: 12px; margin: 18px 0 12px; color: #9a8b8f; font-size: 11px; }
+    .auth-divider::before, .auth-divider::after { height: 1px; flex: 1; background: #f0e5e7; content: ""; }
+    .google-button { display: flex; width: 100%; min-height: 46px; align-items: center; justify-content: center; gap: 10px; border: 1px solid #eadde0; border-radius: 10px; background: #fff; color: #58474c; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; transition: background .2s ease, border-color .2s ease; }
+    .google-button:hover { border-color: #d7bec4; background: #fffafb; }
+    .google-button:disabled { cursor: wait; opacity: .65; }
+    .google-mark { color: #4285f4; font-family: Arial, sans-serif; font-size: 19px; font-weight: 700; }
     .account-message { min-height: 20px; margin: 13px 0 0; color: #80515b; font-size: 12px; text-align: center; }
     .account-message.error { color: #b42318; }
     .account-message.success { color: #47745b; }
@@ -180,7 +187,7 @@
   <header class="account-topbar">
     <nav class="nav container" aria-label="Navegação principal">
       <a class="account-brand" href="index.html">
-        <img src="assets/icons/simone-logo-dark.svg" alt="Studios Simone">
+        <img src="assets/images/logo-simone-vinho.png" srcset="assets/images/logo-simone-vinho-450.png 450w, assets/images/logo-simone-vinho.png 900w" sizes="(max-width: 640px) 118px, 160px" width="900" height="193" alt="Logo Studios Simone">
         <span>ÁREA DA CLIENTE</span>
       </a>
       <a class="btn btn-secondary btn-sm" href="index.html">Voltar ao site</a>
@@ -223,6 +230,13 @@
           </label>
           <button class="btn btn-primary" type="submit">Criar minha conta</button>
         </form>
+        <div id="oauth-options">
+          <div class="auth-divider"><span>ou continue com</span></div>
+          <button class="google-button" type="button" id="google-signin">
+            <span class="google-mark" aria-hidden="true">G</span>
+            Continuar com Google
+          </button>
+        </div>
         <form class="account-form" id="reset-form" hidden>
           <label>Nova senha
             <input type="password" id="reset-password" autocomplete="new-password" required minlength="8" placeholder="Pelo menos 8 caracteres">
@@ -415,7 +429,7 @@
 
   <footer class="account-footer">
     <div class="container">
-      <div class="footer-brand">Studios e Salão de Beleza Simone</div>
+      <img class="footer-brand-logo" src="assets/images/logo-simone-dourado.png" srcset="assets/images/logo-simone-dourado-450.png 450w, assets/images/logo-simone-dourado.png 900w" sizes="(max-width: 620px) 80vw, 250px" width="900" height="193" loading="lazy" decoding="async" alt="Studios Simone Beauty & Experience">
       <p class="footer-copy">© 2026 Studios e Salão de Beleza Simone · São Paulo</p>
     </div>
   </footer>

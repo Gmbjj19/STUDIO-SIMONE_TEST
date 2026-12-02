@@ -4,11 +4,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#2F3B25">
+  <meta name="theme-color" content="#5d3038">
   <title>Painel Administrativo | Studios e Salão de Beleza Simone</title>
 
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/simone-app-icon-64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/simone-app-icon-180.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -332,7 +333,7 @@
       }
     }
 
-    .header-logo{width:205px;height:52px;object-fit:contain}
+    .header-logo{width:220px;height:auto;max-height:48px;object-fit:contain}
     .topbar-welcome{display:none;flex-direction:column;gap:1px;color:var(--ink);line-height:1.25}
     .topbar-welcome span{color:var(--olive);font-size:9px;font-weight:700;letter-spacing:.14em}
     .topbar-welcome strong{font-family:var(--font-serif);font-size:25px;font-weight:600}
@@ -347,7 +348,7 @@
     body.dashboard-active #dashboard-screen{width:auto;max-width:none;margin:0 0 0 258px;padding:84px 0 0}
     .dashboard-sidebar{position:fixed;z-index:1000;inset:0 auto 0 0;width:258px;display:flex;flex-direction:column;padding:23px 15px 16px;background:linear-gradient(180deg,#713b46,#5d303b);color:#fff;box-shadow:8px 0 30px rgba(74,38,47,.09)}
     .sidebar-brand{display:flex;align-items:center;gap:10px;min-height:70px;margin:0 5px 24px;color:#f7dce0}
-    .sidebar-brand img{width:58px;height:58px;object-fit:contain}
+    .sidebar-brand img{width:205px;height:auto;max-height:48px;object-fit:contain}
     .sidebar-brand span{font-size:8px;line-height:1.55;letter-spacing:.18em}
     .sidebar-brand strong{font-size:10px;font-weight:600;letter-spacing:.12em}
     .sidebar-caption{margin:0 12px 10px;color:rgba(255,239,241,.55);font-size:9px;font-weight:700;letter-spacing:.16em}
@@ -537,7 +538,7 @@
 <body>
   <header class="admin-header">
     <div class="brand-title">
-      <img src="assets/icons/simone-logo-dark.svg" alt="Studios Simone" class="header-logo">
+      <img src="assets/images/logo-simone-vinho.png" srcset="assets/images/logo-simone-vinho-450.png 450w, assets/images/logo-simone-vinho.png 900w" sizes="220px" width="900" height="193" alt="Logo Studios Simone" class="header-logo">
       <span class="brand-badge">Painel executivo</span>
     </div>
     <div class="topbar-welcome">
@@ -568,8 +569,7 @@
   <main class="admin-container" id="dashboard-screen" style="display: none;">
     <aside class="dashboard-sidebar" aria-label="Navegação administrativa">
       <a class="sidebar-brand" href="#overview" aria-label="Studios Simone, visão geral">
-        <img src="assets/icons/simone-logo.svg" alt="">
-        <span>GESTÃO INTELIGENTE<br><strong>STUDIOS SIMONE</strong></span>
+        <img src="assets/images/logo-simone-dourado.png" srcset="assets/images/logo-simone-dourado-450.png 450w, assets/images/logo-simone-dourado.png 900w" sizes="205px" width="900" height="193" alt="">
       </a>
       <div class="sidebar-caption">MENU PRINCIPAL</div>
       <nav class="sidebar-nav">

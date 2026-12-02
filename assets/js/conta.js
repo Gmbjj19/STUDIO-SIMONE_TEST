@@ -32,6 +32,7 @@
   const passwordForm = $("#password-form");
   const emailForm = $("#email-form");
   const resetForm = $("#reset-form");
+  const oauthOptions = $("#oauth-options");
 
   function getAccountSupabase() {
     if (!supabaseClient) supabaseClient = createSupabaseClient();
@@ -53,6 +54,13 @@
   function todayKey() {
     const now = new Date();
     return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  }
+
+  function getAuthRedirectUrl() {
+    const redirectUrl = new URL(window.location.href);
+    redirectUrl.search = "";
+    redirectUrl.hash = "";
+    return redirectUrl.toString();
   }
 
   function formatDate(value) {
@@ -418,6 +426,22 @@
   $("#login-tab").addEventListener("click", () => selectAuthTab("login"));
   $("#signup-tab").addEventListener("click", () => selectAuthTab("signup"));
 
+  $("#google-signin").addEventListener("click", async () => {
+    const supabase = getAccountSupabase();
+    if (!supabase) return setMessage(accountMessage, "O sistema de contas está indisponível. Tente novamente mais tarde.", true);
+    const button = $("#google-signin");
+    button.disabled = true;
+    setMessage(accountMessage, "Conectando com o Google...");
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: getAuthRedirectUrl() }
+    });
+    if (error) {
+      button.disabled = false;
+      return setMessage(accountMessage, "Não foi possível conectar com o Google. Verifique a configuração do provedor e tente novamente.", true);
+    }
+  });
+
   $("#login-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     const supabase = getAccountSupabase();
@@ -458,7 +482,7 @@
       password: $("#signup-password").value,
       options: {
         data: { nome: name, telefone: phone },
-        emailRedirectTo: window.location.href.split("?")[0]
+        emailRedirectTo: getAuthRedirectUrl()
       }
     });
     submit.disabled = false;
@@ -481,7 +505,7 @@
     if (!email) return setMessage(accountMessage, "Informe seu e-mail para receber o link de recuperação.", true);
     if (!supabase) return setMessage(accountMessage, "O sistema de contas está indisponível. Tente novamente mais tarde.", true);
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.href.split("?")[0]}?redefinir=1`
+      redirectTo: `${getAuthRedirectUrl()}?redefinir=1`
     });
     if (error) return setMessage(accountMessage, "Não foi possível enviar o link. Confira o e-mail e tente novamente.", true);
     setMessage(accountMessage, "Se houver uma conta com este e-mail, você receberá instruções para redefinir a senha.");
@@ -505,6 +529,7 @@
     $("#login-form").hidden = false;
     $("#signup-form").hidden = true;
     $("#forgot-password").hidden = false;
+    oauthOptions.hidden = false;
     selectAuthTab("login");
     setMessage(accountMessage, "Senha atualizada. Entre com sua nova senha.");
   });
@@ -725,6 +750,7 @@
       $("#login-form").hidden = true;
       $("#signup-form").hidden = true;
       $("#forgot-password").hidden = true;
+      oauthOptions.hidden = true;
       authTabs.hidden = true;
       resetForm.hidden = false;
       const { data, error } = await supabase.auth.getSession();
@@ -737,7 +763,13 @@
       setMessage(accountMessage, "Não foi possível verificar sua sessão. Atualize a página.", true);
       return;
     }
-    if (!data.session) return;
+    if (!data.session) {
+      const callbackParams = new URLSearchParams(`${window.location.search}&${window.location.hash.slice(1)}`);
+      if (callbackParams.has("error")) {
+        setMessage(accountMessage, "O acesso com Google não foi concluído. Tente novamente.", true);
+      }
+      return;
+    }
     const { data: isAdmin, error: roleError } = await supabase.rpc("is_admin_autorizado");
     if (roleError) {
       setMessage(accountMessage, "Não foi possível verificar as permissões desta conta.", true);

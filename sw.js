@@ -1,13 +1,15 @@
-const CACHE_NAME = 'studio-simone-v4';
+const CACHE_NAME = 'studio-simone-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './conta.html',
   './servicos.html',
   './galeria.html',
   './sobre.html',
   './admin.html',
   './assets/css/app.css',
   './assets/js/app.js',
+  './assets/js/conta.js',
   './assets/icons/icon.svg',
   './supabase-config.js',
   './manifest.webmanifest'

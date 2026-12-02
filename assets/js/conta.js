@@ -1,0 +1,754 @@
+(() => {
+  const $ = (selector) => document.querySelector(selector);
+  const state = {
+    user: null,
+    profile: null,
+    appointments: [],
+    appointmentsReady: false,
+    favorites: [],
+    favoritesReady: false,
+    notifications: [],
+    notificationsReady: false,
+    appointmentFilter: "upcoming"
+  };
+  const createSupabaseClient = getSupabaseClient;
+  let supabaseClient;
+  const fallbackServices = [
+    "Estética capilar",
+    "Unhas (manicure/pedicure)",
+    "Sobrancelhas",
+    "Beleza e estética",
+    "Combo Personalizado",
+    "Outro serviço"
+  ];
+
+  const authCard = $("#auth-card");
+  const authTabs = $(".auth-tabs");
+  const accountMessage = $("#account-message");
+  const dashboardNotice = $("#dashboard-notice");
+  const dashboard = $("#account-dashboard");
+  const profileForm = $("#profile-form");
+  const favoriteForm = $("#favorite-form");
+  const passwordForm = $("#password-form");
+  const emailForm = $("#email-form");
+  const resetForm = $("#reset-form");
+
+  function getAccountSupabase() {
+    if (!supabaseClient) supabaseClient = createSupabaseClient();
+    return supabaseClient;
+  }
+
+  function setMessage(element, message, error = false) {
+    element.textContent = message;
+    element.classList.toggle("error", error);
+    element.classList.toggle("success", Boolean(message) && !error);
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[character]);
+  }
+
+  function todayKey() {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  }
+
+  function formatDate(value) {
+    if (!value) return "Data a combinar";
+    const [year, month, day] = value.split("-").map(Number);
+    if (!year || !month || !day) return "Data a combinar";
+    return new Intl.DateTimeFormat("pt-BR", {
+      day: "numeric", month: "long", year: "numeric"
+    }).format(new Date(year, month - 1, day));
+  }
+
+  function getUpcomingAppointments() {
+    return state.appointments
+      .filter((appointment) =>
+        !["Atendido", "Cancelado"].includes(appointment.status) &&
+        (!appointment.data_preferencia || appointment.data_preferencia >= todayKey())
+      )
+      .sort((a, b) => (a.data_preferencia || "9999-12-31").localeCompare(b.data_preferencia || "9999-12-31"));
+  }
+
+  function getHistoryAppointments() {
+    return state.appointments
+      .filter((appointment) =>
+        ["Atendido", "Cancelado"].includes(appointment.status) ||
+        (appointment.data_preferencia && appointment.data_preferencia < todayKey())
+      )
+      .sort((a, b) => (b.data_preferencia || b.criado_em || "").localeCompare(a.data_preferencia || a.criado_em || ""));
+  }
+
+  function showAccountView(viewName) {
+    const visibleViewName = viewName === "history" ? "appointments" : viewName;
+    document.querySelectorAll("[data-account-view]").forEach((button) => {
+      const active = button.dataset.accountView === viewName;
+      button.classList.toggle("active", active);
+      if (active) button.setAttribute("aria-current", "page");
+      else button.removeAttribute("aria-current");
+    });
+    document.querySelectorAll(".account-view").forEach((view) => {
+      view.hidden = view.id !== `view-${visibleViewName}`;
+    });
+    const headings = {
+      overview: "Visão geral",
+      profile: "Meu perfil",
+      appointments: "Meus agendamentos",
+      history: "Histórico",
+      favorites: "Favoritos",
+      notifications: "Notificações",
+      security: "Segurança"
+    };
+    $("#view-heading").textContent = headings[viewName] || headings.overview;
+    if (viewName === "history") {
+      state.appointmentFilter = "history";
+      renderAppointments();
+    } else if (viewName === "appointments") {
+      state.appointmentFilter = "upcoming";
+      renderAppointments();
+    }
+  }
+
+  function setAppointmentFilter(filter) {
+    state.appointmentFilter = filter;
+    document.querySelectorAll("[data-appointment-filter]").forEach((button) => {
+      const active = button.dataset.appointmentFilter === filter;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    renderAppointments();
+  }
+
+  function getStatusTone(status) {
+    if (status === "Confirmado") return "confirmed";
+    if (status === "Atendido") return "completed";
+    if (status === "Cancelado") return "cancelled";
+    return "pending";
+  }
+
+  function appointmentCard(appointment) {
+    const date = appointment.data_preferencia
+      ? `${formatDate(appointment.data_preferencia)} · Horário a confirmar`
+      : "Data e horário a combinar";
+    const message = encodeURIComponent(
+      `Olá! Gostaria de falar sobre minha solicitação #${appointment.id} (${appointment.servico}).`
+    );
+    return `
+      <article class="appointment-card">
+        <div class="appointment-card-top">
+          <div>
+            <span class="card-eyebrow">SOLICITAÇÃO #${escapeHtml(appointment.id)}</span>
+            <h3>${escapeHtml(appointment.servico)}</h3>
+          </div>
+          <span class="status-pill ${getStatusTone(appointment.status)}">${escapeHtml(appointment.status || "Pendente")}</span>
+        </div>
+        <p class="appointment-date"><span aria-hidden="true">◷</span> ${escapeHtml(date)}</p>
+        <p class="appointment-disclaimer">A data é uma preferência. O salão confirmará o horário pelo canal de atendimento.</p>
+        <a class="text-action" href="https://wa.me/5511983758528?text=${message}" target="_blank" rel="noopener noreferrer">Falar sobre este agendamento <span aria-hidden="true">↗</span></a>
+      </article>
+    `;
+  }
+
+  function renderAppointments() {
+    const appointmentList = $("#appointment-list");
+    document.querySelectorAll("[data-appointment-filter]").forEach((button) => {
+      const active = button.dataset.appointmentFilter === state.appointmentFilter;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    if (!state.appointmentsReady) {
+      appointmentList.innerHTML = `<div class="empty-state">Não foi possível carregar os agendamentos. Atualize o esquema do Supabase ou tente novamente.</div>`;
+      return;
+    }
+    const appointments = state.appointmentFilter === "history"
+      ? getHistoryAppointments()
+      : getUpcomingAppointments();
+    if (!appointments.length) {
+      appointmentList.innerHTML = `<div class="empty-state">${state.appointmentFilter === "history" ? "Seu histórico aparecerá aqui após os atendimentos." : "Você não possui solicitações futuras no momento."}</div>`;
+      return;
+    }
+    appointmentList.innerHTML = appointments.map(appointmentCard).join("");
+  }
+
+  function renderOverview() {
+    const upcoming = getUpcomingAppointments();
+    $("#metric-upcoming").textContent = state.appointmentsReady ? String(upcoming.length) : "—";
+    $("#metric-completed").textContent = state.appointmentsReady
+      ? String(state.appointments.filter((item) => item.status === "Atendido").length)
+      : "—";
+    $("#metric-pending").textContent = state.appointmentsReady
+      ? String(state.appointments.filter((item) => item.status === "Pendente").length)
+      : "—";
+    $("#metric-favorites").textContent = state.favoritesReady ? String(state.favorites.length) : "—";
+
+    const nextAppointment = $("#next-appointment");
+    if (!state.appointmentsReady) {
+      nextAppointment.innerHTML = `<div class="empty-state">Não foi possível carregar seus agendamentos.</div>`;
+    } else if (!upcoming.length) {
+      nextAppointment.innerHTML = `
+        <div class="empty-state">
+          <span class="empty-icon" aria-hidden="true">✦</span>
+          <strong>Seu próximo momento de cuidado começa aqui.</strong>
+          <p>Escolha um serviço e envie uma solicitação ao salão.</p>
+          <a class="btn btn-primary btn-sm" href="index.html#agendamento">Solicitar agendamento</a>
+        </div>
+      `;
+    } else {
+      const next = upcoming[0];
+      nextAppointment.innerHTML = `
+        <article class="next-appointment">
+          <div class="next-appointment-date">
+            <span>${next.data_preferencia ? escapeHtml(new Intl.DateTimeFormat("pt-BR", { day: "2-digit" }).format(new Date(`${next.data_preferencia}T12:00:00`))) : "—"}</span>
+            <small>${next.data_preferencia ? escapeHtml(new Intl.DateTimeFormat("pt-BR", { month: "short" }).format(new Date(`${next.data_preferencia}T12:00:00`)).replace(".", "")) : "A combinar"}</small>
+          </div>
+          <div class="next-appointment-details">
+            <span class="card-eyebrow">PRÓXIMA SOLICITAÇÃO</span>
+            <h3>${escapeHtml(next.servico)}</h3>
+            <p>${escapeHtml(next.data_preferencia ? `${formatDate(next.data_preferencia)} · Horário a confirmar` : "Data e horário a combinar")}</p>
+          </div>
+          <span class="status-pill ${getStatusTone(next.status)}">${escapeHtml(next.status || "Pendente")}</span>
+        </article>
+      `;
+    }
+  }
+
+  function renderFavorites() {
+    const list = $("#favorite-list");
+    $("#metric-favorites").textContent = state.favoritesReady ? String(state.favorites.length) : "—";
+    if (!state.favoritesReady) {
+      list.innerHTML = `<div class="empty-state">Ative os recursos da conta executando a versão atualizada do SQL do Supabase.</div>`;
+      return;
+    }
+    if (!state.favorites.length) {
+      list.innerHTML = `<div class="empty-state">Adicione os serviços que você mais gosta para encontrá-los com facilidade.</div>`;
+      return;
+    }
+    list.innerHTML = state.favorites.map((favorite) => `
+      <article class="favorite-item">
+        <span class="favorite-flower" aria-hidden="true">✿</span>
+        <strong>${escapeHtml(favorite.servico)}</strong>
+        <button class="icon-button" type="button" data-remove-favorite="${escapeHtml(favorite.id)}" aria-label="Remover ${escapeHtml(favorite.servico)} dos favoritos">×</button>
+      </article>
+    `).join("");
+  }
+
+  function renderNotifications() {
+    const list = $("#notification-list");
+    const unread = state.notifications.filter((item) => !item.lida).length;
+    $("#notification-count").textContent = state.notificationsReady ? String(unread) : "—";
+    if (!state.notificationsReady) {
+      list.innerHTML = `<div class="empty-state">Ative as notificações executando a versão atualizada do SQL do Supabase.</div>`;
+      return;
+    }
+    if (!state.notifications.length) {
+      list.innerHTML = `<div class="empty-state">Você não tem notificações por enquanto.</div>`;
+      return;
+    }
+    list.innerHTML = state.notifications.map((notification) => `
+      <article class="notification-item ${notification.lida ? "read" : "unread"}">
+        <span class="notification-dot" aria-hidden="true"></span>
+        <div>
+          <strong>${escapeHtml(notification.titulo)}</strong>
+          <p>${escapeHtml(notification.mensagem)}</p>
+          <small>${escapeHtml(new Intl.DateTimeFormat("pt-BR", { dateStyle: "medium", timeStyle: "short" }).format(new Date(notification.criado_em)))}</small>
+        </div>
+        ${notification.lida ? "" : `<button class="text-action" type="button" data-read-notification="${escapeHtml(notification.id)}">Marcar como lida</button>`}
+      </article>
+    `).join("");
+  }
+
+  async function loadProfile(supabase) {
+    const { data, error } = await supabase
+      .from("perfis")
+      .select("nome, telefone, data_nascimento, avatar_path")
+      .eq("id", state.user.id)
+      .maybeSingle();
+    if (error) {
+      setMessage($("#profile-message"), "Não foi possível carregar seu perfil. Confira se o SQL atualizado foi aplicado.", true);
+      state.profile = null;
+      return;
+    }
+    state.profile = data || {
+      nome: state.user.user_metadata?.nome || "",
+      telefone: state.user.user_metadata?.telefone || "",
+      data_nascimento: "",
+      avatar_path: null
+    };
+    $("#profile-name").value = state.profile.nome || "";
+    $("#profile-phone").value = state.profile.telefone || "";
+    $("#profile-birth-date").value = state.profile.data_nascimento || "";
+    $("#profile-birth-date").max = todayKey();
+    $("#profile-email").value = state.user.email || "";
+    const initials = (state.profile.nome || state.user.email || "S")
+      .trim().split(/\s+/).slice(0, 2).map((part) => part.charAt(0).toUpperCase()).join("");
+    $("#profile-initials").textContent = initials || "S";
+    $("#profile-initials-edit").textContent = initials || "S";
+    $("#profile-display-name").textContent = state.profile.nome || "Cliente Simone";
+    $("#profile-display-name-edit").textContent = state.profile.nome || "Cliente Simone";
+    $("#dashboard-greeting").textContent = `Olá, ${(state.profile.nome || state.user.email || "cliente").split(/\s+/)[0]}!`;
+    $("#profile-display-email").textContent = state.user.email || "";
+    $("#profile-avatar").removeAttribute("src");
+    $("#profile-avatar-edit").removeAttribute("src");
+    $("#profile-avatar").hidden = true;
+    $("#profile-avatar-edit").hidden = true;
+    $("#profile-initials").hidden = false;
+    $("#profile-initials-edit").hidden = false;
+    if (state.profile.avatar_path) {
+      const { data: signedImage, error: imageError } = await supabase.storage
+        .from("client-avatars")
+        .createSignedUrl(state.profile.avatar_path, 3600);
+      if (imageError) {
+        setMessage($("#profile-message"), "Não foi possível carregar sua foto de perfil.", true);
+      } else {
+        $("#profile-avatar").src = signedImage.signedUrl;
+        $("#profile-avatar-edit").src = signedImage.signedUrl;
+        $("#profile-avatar").hidden = false;
+        $("#profile-avatar-edit").hidden = false;
+        $("#profile-initials").hidden = true;
+        $("#profile-initials-edit").hidden = true;
+      }
+    }
+  }
+
+  async function loadAppointments(supabase) {
+    const { data, error } = await supabase
+      .from("agendamentos")
+      .select("id, servico, data_preferencia, status, criado_em")
+      .eq("user_id", state.user.id)
+      .order("criado_em", { ascending: false });
+    if (error) {
+      state.appointmentsReady = false;
+      setMessage(dashboardNotice, "Não foi possível carregar seus agendamentos.", true);
+      renderAppointments();
+      renderOverview();
+      return;
+    }
+    state.appointments = data || [];
+    state.appointmentsReady = true;
+    renderAppointments();
+    renderOverview();
+  }
+
+  async function loadFavorites(supabase) {
+    const { data, error } = await supabase
+      .from("favoritos_cliente")
+      .select("id, servico")
+      .eq("user_id", state.user.id)
+      .order("criado_em", { ascending: false });
+    state.favoritesReady = !error;
+    if (error) {
+      state.favorites = [];
+      setMessage($("#favorite-message"), "Não foi possível carregar os favoritos. Execute o SQL atualizado do Supabase.", true);
+    } else {
+      state.favorites = data || [];
+    }
+    renderFavorites();
+    renderOverview();
+  }
+
+  async function loadNotifications(supabase) {
+    const { data, error } = await supabase
+      .from("notificacoes_cliente")
+      .select("id, agendamento_id, titulo, mensagem, lida, criado_em")
+      .eq("user_id", state.user.id)
+      .order("criado_em", { ascending: false })
+      .limit(30);
+    state.notificationsReady = !error;
+    if (error) {
+      state.notifications = [];
+      setMessage($("#notification-message"), "Não foi possível carregar as notificações. Execute o SQL atualizado do Supabase.", true);
+    } else {
+      state.notifications = data || [];
+    }
+    renderNotifications();
+  }
+
+  async function loadServiceSuggestions(supabase) {
+    const datalist = $("#service-suggestions");
+    fallbackServices.forEach((service) => {
+      const option = document.createElement("option");
+      option.value = service;
+      datalist.append(option);
+    });
+    const { data, error } = await supabase.from("servicos").select("nome").eq("ativo", true);
+    if (error) {
+      console.warn("Não foi possível carregar sugestões do catálogo:", error.message);
+      return;
+    }
+    (data || []).forEach((service) => {
+      if (!service.nome) return;
+      const option = document.createElement("option");
+      option.value = service.nome;
+      datalist.append(option);
+    });
+  }
+
+  async function showAccount(supabase, user) {
+    state.user = user;
+    authCard.hidden = true;
+    dashboard.hidden = false;
+    setMessage(dashboardNotice, "");
+    const name = user.user_metadata?.nome || user.email || "cliente";
+    $("#dashboard-greeting").textContent = `Olá, ${name.split(/\s+/)[0]}!`;
+    $("#profile-display-email").textContent = user.email || "";
+    await Promise.all([
+      loadProfile(supabase),
+      loadAppointments(supabase),
+      loadFavorites(supabase),
+      loadNotifications(supabase),
+      loadServiceSuggestions(supabase)
+    ]);
+  }
+
+  function selectAuthTab(tab) {
+    const signup = tab === "signup";
+    $("#login-tab").classList.toggle("active", !signup);
+    $("#signup-tab").classList.toggle("active", signup);
+    $("#login-tab").setAttribute("aria-selected", String(!signup));
+    $("#signup-tab").setAttribute("aria-selected", String(signup));
+    $("#login-form").hidden = signup;
+    $("#signup-form").hidden = !signup;
+    $("#forgot-password").hidden = signup;
+    setMessage(accountMessage, "");
+  }
+
+  $("#login-tab").addEventListener("click", () => selectAuthTab("login"));
+  $("#signup-tab").addEventListener("click", () => selectAuthTab("signup"));
+
+  $("#login-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const supabase = getAccountSupabase();
+    if (!supabase) return setMessage(accountMessage, "O sistema de contas está indisponível. Tente novamente mais tarde.", true);
+    const submit = $("#login-form button[type='submit']");
+    submit.disabled = true;
+    setMessage(accountMessage, "Entrando...");
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: $("#login-email").value.trim(),
+      password: $("#login-password").value
+    });
+    submit.disabled = false;
+    if (error) return setMessage(accountMessage, "Não foi possível entrar. Confira seu e-mail e sua senha.", true);
+    const { data: isAdmin, error: roleError } = await supabase.rpc("is_admin_autorizado");
+    if (roleError) return setMessage(accountMessage, "Não foi possível verificar as permissões desta conta.", true);
+    if (isAdmin) {
+      window.location.href = "admin.html";
+      return;
+    }
+    await showAccount(supabase, data.user);
+  });
+
+  $("#signup-phone").addEventListener("input", (event) => {
+    event.target.value = applyPhoneMask(event.target.value);
+  });
+
+  $("#signup-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const supabase = getAccountSupabase();
+    if (!supabase) return setMessage(accountMessage, "O sistema de contas está indisponível. Tente novamente mais tarde.", true);
+    const name = $("#signup-name").value.trim();
+    const phone = $("#signup-phone").value.trim();
+    const submit = $("#signup-form button[type='submit']");
+    submit.disabled = true;
+    setMessage(accountMessage, "Criando sua conta...");
+    const { data, error } = await supabase.auth.signUp({
+      email: $("#signup-email").value.trim(),
+      password: $("#signup-password").value,
+      options: {
+        data: { nome: name, telefone: phone },
+        emailRedirectTo: window.location.href.split("?")[0]
+      }
+    });
+    submit.disabled = false;
+    if (error) {
+      const message = /already registered|already exists/i.test(error.message)
+        ? "Este e-mail já possui uma conta. Entre ou recupere sua senha."
+        : "Não foi possível criar a conta. Verifique os dados e tente novamente.";
+      return setMessage(accountMessage, message, true);
+    }
+    if (data.session && data.user) {
+      await showAccount(supabase, data.user);
+    } else {
+      setMessage(accountMessage, "Conta criada! Confira seu e-mail para confirmar o cadastro.");
+    }
+  });
+
+  $("#forgot-password").addEventListener("click", async () => {
+    const supabase = getAccountSupabase();
+    const email = $("#login-email").value.trim();
+    if (!email) return setMessage(accountMessage, "Informe seu e-mail para receber o link de recuperação.", true);
+    if (!supabase) return setMessage(accountMessage, "O sistema de contas está indisponível. Tente novamente mais tarde.", true);
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.href.split("?")[0]}?redefinir=1`
+    });
+    if (error) return setMessage(accountMessage, "Não foi possível enviar o link. Confira o e-mail e tente novamente.", true);
+    setMessage(accountMessage, "Se houver uma conta com este e-mail, você receberá instruções para redefinir a senha.");
+  });
+
+  resetForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const supabase = getAccountSupabase();
+    if (!supabase) return setMessage(accountMessage, "O sistema de contas está indisponível. Tente novamente mais tarde.", true);
+    const password = $("#reset-password").value;
+    if (password !== $("#reset-password-confirm").value) {
+      return setMessage(accountMessage, "As senhas não coincidem.", true);
+    }
+    const { data: sessionData } = await supabase.auth.getSession();
+    if (!sessionData.session) return setMessage(accountMessage, "Abra o link de redefinição recebido por e-mail para continuar.", true);
+    const { error } = await supabase.auth.updateUser({ password });
+    if (error) return setMessage(accountMessage, "Não foi possível redefinir a senha. Solicite um novo link.", true);
+    window.history.replaceState({}, "", window.location.pathname);
+    resetForm.hidden = true;
+    authTabs.hidden = false;
+    $("#login-form").hidden = false;
+    $("#signup-form").hidden = true;
+    $("#forgot-password").hidden = false;
+    selectAuthTab("login");
+    setMessage(accountMessage, "Senha atualizada. Entre com sua nova senha.");
+  });
+
+  profileForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const supabase = getAccountSupabase();
+    if (!supabase || !state.user) return setMessage($("#profile-message"), "Sua sessão expirou. Entre novamente.", true);
+    const submit = profileForm.querySelector("button[type='submit']");
+    submit.disabled = true;
+    const profile = {
+      id: state.user.id,
+      nome: $("#profile-name").value.trim(),
+      telefone: $("#profile-phone").value.trim() || null,
+      data_nascimento: $("#profile-birth-date").value || null,
+      avatar_path: state.profile?.avatar_path || null
+    };
+    if (profile.data_nascimento && profile.data_nascimento > todayKey()) {
+      submit.disabled = false;
+      return setMessage($("#profile-message"), "A data de nascimento não pode ser futura.", true);
+    }
+    const { data, error } = await supabase.from("perfis").upsert(profile, { onConflict: "id" }).select().maybeSingle();
+    submit.disabled = false;
+    if (error || !data) return setMessage($("#profile-message"), "Não foi possível salvar. Verifique a atualização do banco de dados.", true);
+    state.profile = data;
+    $("#dashboard-greeting").textContent = `Olá, ${profile.nome.split(/\s+/)[0]}!`;
+    $("#profile-display-name").textContent = profile.nome;
+    $("#profile-display-name-edit").textContent = profile.nome;
+    const initials = profile.nome.trim().split(/\s+/).slice(0, 2).map((part) => part.charAt(0).toUpperCase()).join("");
+    $("#profile-initials").textContent = initials || "S";
+    $("#profile-initials-edit").textContent = initials || "S";
+    setMessage($("#profile-message"), "Perfil atualizado com sucesso.");
+  });
+
+  $("#profile-phone").addEventListener("input", (event) => {
+    event.target.value = applyPhoneMask(event.target.value);
+  });
+
+  $("#avatar-input").addEventListener("change", async (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+    if (!allowedTypes.includes(file.type) || file.size > 3 * 1024 * 1024) {
+      setMessage($("#profile-message"), "Escolha uma imagem JPG, PNG ou WebP de até 3 MB.", true);
+      event.target.value = "";
+      return;
+    }
+    const supabase = getAccountSupabase();
+    if (!supabase || !state.user) return setMessage($("#profile-message"), "Sua sessão expirou. Entre novamente.", true);
+    const extension = file.type.split("/")[1].replace("jpeg", "jpg");
+    const path = `${state.user.id}/${Date.now()}.${extension}`;
+    const { error: uploadError } = await supabase.storage
+      .from("client-avatars")
+      .upload(path, file, { contentType: file.type, cacheControl: "3600", upsert: false });
+    if (uploadError) return setMessage($("#profile-message"), "Não foi possível enviar a foto. Confira o SQL do armazenamento.", true);
+    const { data: profileData, error: profileError } = await supabase
+      .from("perfis")
+      .upsert({
+        id: state.user.id,
+        nome: $("#profile-name").value.trim() || state.profile?.nome || "Cliente",
+        telefone: $("#profile-phone").value.trim() || state.profile?.telefone || null,
+        data_nascimento: $("#profile-birth-date").value || state.profile?.data_nascimento || null,
+        avatar_path: path
+      }, { onConflict: "id" })
+      .select()
+      .maybeSingle();
+    if (profileError || !profileData) {
+      const { error: cleanupError } = await supabase.storage.from("client-avatars").remove([path]);
+      const cleanupMessage = cleanupError ? " O arquivo enviado não pôde ser removido; contate o salão." : "";
+      return setMessage($("#profile-message"), `A foto foi enviada, mas o perfil não foi atualizado.${cleanupMessage}`, true);
+    }
+    const previousPath = state.profile?.avatar_path;
+    state.profile = profileData;
+    await loadProfile(supabase);
+    if (previousPath && previousPath !== path) {
+      const { error: removeError } = await supabase.storage.from("client-avatars").remove([previousPath]);
+      if (removeError) return setMessage($("#profile-message"), "Foto atualizada, mas a imagem anterior não pôde ser removida.", true);
+    }
+    setMessage($("#profile-message"), "Foto de perfil atualizada.");
+    event.target.value = "";
+  });
+
+  emailForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const supabase = getAccountSupabase();
+    if (!supabase || !state.user) return setMessage($("#email-message"), "Sua sessão expirou. Entre novamente.", true);
+    const email = $("#profile-email").value.trim();
+    if (!email || email.toLowerCase() === (state.user.email || "").toLowerCase()) {
+      return setMessage($("#email-message"), "Informe um e-mail diferente do atual.", true);
+    }
+    const { error } = await supabase.auth.updateUser({ email });
+    if (error) return setMessage($("#email-message"), "Não foi possível solicitar a alteração. Confira o endereço e tente novamente.", true);
+    setMessage($("#email-message"), "Enviamos uma confirmação para o novo e-mail. A alteração só será concluída após a validação.");
+  });
+
+  passwordForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const supabase = getAccountSupabase();
+    if (!supabase || !state.user?.email) return setMessage($("#password-message"), "Sua sessão expirou. Entre novamente.", true);
+    const currentPassword = $("#current-password").value;
+    const newPassword = $("#new-password").value;
+    if (newPassword !== $("#confirm-new-password").value) {
+      return setMessage($("#password-message"), "As novas senhas não coincidem.", true);
+    }
+    if (newPassword.length < 8) return setMessage($("#password-message"), "Use uma senha com pelo menos 8 caracteres.", true);
+    const submit = passwordForm.querySelector("button[type='submit']");
+    submit.disabled = true;
+    const { error: verifyError } = await supabase.auth.signInWithPassword({
+      email: state.user.email,
+      password: currentPassword
+    });
+    if (verifyError) {
+      submit.disabled = false;
+      return setMessage($("#password-message"), "A senha atual não confere.", true);
+    }
+    const { error } = await supabase.auth.updateUser({ password: newPassword });
+    submit.disabled = false;
+    if (error) return setMessage($("#password-message"), "Não foi possível atualizar a senha. Entre novamente e tente outra vez.", true);
+    passwordForm.reset();
+    setMessage($("#password-message"), "Senha atualizada com sucesso.");
+  });
+
+  favoriteForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const supabase = getAccountSupabase();
+    const service = $("#favorite-service").value.trim();
+    if (!supabase || !state.user) return setMessage($("#favorite-message"), "Sua sessão expirou. Entre novamente.", true);
+    if (!service) return setMessage($("#favorite-message"), "Informe um serviço para adicionar.", true);
+    const { data, error } = await supabase
+      .from("favoritos_cliente")
+      .insert({ user_id: state.user.id, servico: service })
+      .select("id, servico")
+      .single();
+    if (error) {
+      const message = error.code === "23505"
+        ? "Esse serviço já está nos seus favoritos."
+        : "Não foi possível salvar. Verifique se o SQL atualizado foi aplicado.";
+      return setMessage($("#favorite-message"), message, true);
+    }
+    state.favorites.unshift(data);
+    $("#favorite-service").value = "";
+    state.favoritesReady = true;
+    renderFavorites();
+    renderOverview();
+    setMessage($("#favorite-message"), "Serviço adicionado aos favoritos.");
+  });
+
+  $("#favorite-list").addEventListener("click", async (event) => {
+    const button = event.target.closest("[data-remove-favorite]");
+    if (!button) return;
+    const supabase = getAccountSupabase();
+    if (!supabase || !state.user) return setMessage($("#favorite-message"), "Sua sessão expirou. Entre novamente.", true);
+    const id = Number(button.dataset.removeFavorite);
+    const { error } = await supabase
+      .from("favoritos_cliente")
+      .delete()
+      .eq("id", id)
+      .eq("user_id", state.user.id);
+    if (error) return setMessage($("#favorite-message"), "Não foi possível remover este favorito.", true);
+    state.favorites = state.favorites.filter((favorite) => favorite.id !== id);
+    renderFavorites();
+    renderOverview();
+    setMessage($("#favorite-message"), "Serviço removido dos favoritos.");
+  });
+
+  $("#notification-list").addEventListener("click", async (event) => {
+    const button = event.target.closest("[data-read-notification]");
+    if (!button) return;
+    const supabase = getAccountSupabase();
+    if (!supabase || !state.user) return setMessage($("#notification-message"), "Sua sessão expirou. Entre novamente.", true);
+    const id = Number(button.dataset.readNotification);
+    const { error } = await supabase
+      .from("notificacoes_cliente")
+      .update({ lida: true })
+      .eq("id", id)
+      .eq("user_id", state.user.id);
+    if (error) return setMessage($("#notification-message"), "Não foi possível atualizar esta notificação.", true);
+    const notification = state.notifications.find((item) => item.id === id);
+    if (notification) notification.lida = true;
+    renderNotifications();
+  });
+
+  document.querySelectorAll("[data-account-view]").forEach((button) => {
+    button.addEventListener("click", () => showAccountView(button.dataset.accountView));
+  });
+  document.querySelectorAll("[data-appointment-filter]").forEach((button) => {
+    button.addEventListener("click", () => setAppointmentFilter(button.dataset.appointmentFilter));
+  });
+
+  $("#refresh-account").addEventListener("click", async () => {
+    const supabase = getAccountSupabase();
+    if (!supabase || !state.user) return setMessage(dashboardNotice, "Sua sessão expirou. Entre novamente.", true);
+    await Promise.all([
+      loadAppointments(supabase),
+      loadFavorites(supabase),
+      loadNotifications(supabase)
+    ]);
+    setMessage(dashboardNotice, "Informações atualizadas.");
+  });
+
+  $("#logout-btn").addEventListener("click", async () => {
+    const supabase = getAccountSupabase();
+    if (supabase) {
+      const { error } = await supabase.auth.signOut();
+      if (error) return setMessage(dashboardNotice, "Não foi possível encerrar a sessão. Tente novamente.", true);
+    }
+    window.location.reload();
+  });
+
+  async function initialize() {
+    const supabase = getAccountSupabase();
+    if (!supabase) {
+      setMessage(accountMessage, "O sistema de contas está indisponível. Tente novamente mais tarde.", true);
+      return;
+    }
+    const isPasswordReset = new URLSearchParams(window.location.search).get("redefinir") === "1";
+    if (isPasswordReset) {
+      $("#login-form").hidden = true;
+      $("#signup-form").hidden = true;
+      $("#forgot-password").hidden = true;
+      authTabs.hidden = true;
+      resetForm.hidden = false;
+      const { data, error } = await supabase.auth.getSession();
+      if (error) return setMessage(accountMessage, "Não foi possível validar o link de redefinição. Solicite outro.", true);
+      if (!data.session) setMessage(accountMessage, "Abra o link de redefinição recebido por e-mail para continuar.", true);
+      return;
+    }
+    const { data, error } = await supabase.auth.getSession();
+    if (error) {
+      setMessage(accountMessage, "Não foi possível verificar sua sessão. Atualize a página.", true);
+      return;
+    }
+    if (!data.session) return;
+    const { data: isAdmin, error: roleError } = await supabase.rpc("is_admin_autorizado");
+    if (roleError) {
+      setMessage(accountMessage, "Não foi possível verificar as permissões desta conta.", true);
+      return;
+    }
+    if (isAdmin) {
+      window.location.href = "admin.html";
+      return;
+    }
+    await showAccount(supabase, data.session.user);
+  }
+
+  initialize();
+})();

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#2F3B25">
+  <meta name="theme-color" content="#61363D">
   <meta name="description" content="Acesse sua conta no Studios e Salão de Beleza Simone.">
   <title>Minha Conta | Studios e Salão de Beleza Simone</title>
   <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
@@ -12,66 +12,193 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/app.css">
   <style>
-    .account-section { min-height: calc(100vh - 128px); padding: 64px 0 96px; }
-    .account-shell { max-width: 820px; margin: 0 auto; }
-    .auth-card.account-auth {
-      max-width: 520px;
-      margin: 0 auto;
-      display: block;
-    }
-    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 24px; }
-    .auth-tab {
-      min-height: 44px; border: 1px solid var(--sand); border-radius: var(--radius-sm);
-      background: var(--bg-cream); color: var(--muted); cursor: pointer; font-weight: 600;
-    }
-    .auth-tab.active { background: var(--olive-dark); color: #fff; border-color: var(--olive-dark); }
+    [hidden] { display: none !important; }
+    body.account-page { background: #fff9fa; }
+    .account-topbar { background: rgba(255,255,255,.92); border-bottom: 1px solid #f0e2e5; }
+    .account-topbar .nav { min-height: 74px; }
+    .account-brand { display: flex; align-items: center; gap: 13px; color: #663b44; font-size: 10px; font-weight: 700; letter-spacing: .11em; line-height: 1.35; }
+    .account-brand img { width: 146px; max-height: 42px; object-fit: contain; }
+    .account-main { min-height: calc(100vh - 160px); padding: 48px 0 76px; }
+    .account-shell { max-width: 1320px; }
+    .auth-card.account-auth { max-width: 520px; margin: 28px auto; padding: 34px; border: 1px solid #f0e0e4; border-radius: 24px; background: #fff; box-shadow: 0 18px 48px rgba(88,43,54,.09); }
+    .auth-intro { margin-bottom: 24px; text-align: center; }
+    .auth-intro .section-eyebrow { color: #a85e6c; }
+    .auth-intro h1 { margin: 8px 0; color: #58313b; font-family: var(--font-serif); font-size: 38px; line-height: 1.05; }
+    .auth-intro p { margin: 0; color: #82757a; font-size: 13px; }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 22px; padding: 5px; border-radius: 13px; background: #fbf2f4; }
+    .auth-tab { min-height: 42px; border: 0; border-radius: 9px; background: transparent; color: #806b70; cursor: pointer; font-weight: 600; }
+    .auth-tab.active { background: #fff; color: #8c4c5a; box-shadow: 0 2px 8px rgba(76,38,47,.08); }
     .account-form { display: grid; gap: 14px; }
-    .account-form[hidden], .account-panel[hidden] { display: none; }
-    .account-form label { display: grid; gap: 7px; font-size: 12.5px; font-weight: 600; }
-    .account-form input {
-      width: 100%; min-height: 48px; border: 1.5px solid var(--sand); border-radius: var(--radius-sm);
-      background: #faf7f2; padding: 11px 14px; color: var(--ink);
-    }
-    .account-form input:focus { outline: none; border-color: var(--olive); box-shadow: 0 0 0 3px rgba(90,107,72,.15); }
-    .account-message { min-height: 20px; font-size: 12.5px; color: var(--olive-dark); text-align: center; }
+    .account-form label { display: grid; gap: 7px; color: #5e4d52; font-size: 12px; font-weight: 600; }
+    .account-form input, .account-form select { width: 100%; min-height: 46px; border: 1px solid #ead8dc; border-radius: 10px; background: #fffafb; padding: 10px 13px; color: #332b2e; }
+    .account-form input:focus, .account-form select:focus { outline: none; border-color: #b56e7a; box-shadow: 0 0 0 3px rgba(181,110,122,.14); }
+    .account-message { min-height: 20px; margin: 13px 0 0; color: #80515b; font-size: 12px; text-align: center; }
     .account-message.error { color: #b42318; }
-    .account-panel { background: #fff; border: 1px solid rgba(197,164,109,.35); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 32px; }
-    .account-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
-    .account-header h2 { font-family: var(--font-serif); font-size: 34px; color: var(--olive-dark); }
-    .account-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .appointment-list { display: grid; gap: 12px; }
-    .appointment-item { border: 1px solid var(--sand); border-radius: var(--radius-md); background: var(--bg-cream); padding: 18px; }
-    .appointment-item strong { display: block; color: var(--olive-dark); margin-bottom: 4px; }
-    .appointment-meta { color: var(--muted); font-size: 13px; }
-    .empty-state { text-align: center; color: var(--muted); padding: 28px 12px; }
-    @media (max-width: 820px) {
-      .account-section { padding: 36px 0 100px; }
-      .account-panel { padding: 22px 18px; }
-      .account-header { align-items: flex-start; flex-direction: column; }
+    .account-message.success { color: #47745b; }
+    .quiet-button { border: 0; background: transparent; color: #975565; cursor: pointer; font-size: 12px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .auth-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; }
+    .account-dashboard[hidden] { display: none; }
+    .account-layout { display: grid; grid-template-columns: 244px minmax(0,1fr); align-items: start; gap: 25px; }
+    .account-sidebar { position: sticky; top: 18px; overflow: hidden; border: 1px solid #eedfe2; border-radius: 22px; background: #fff; box-shadow: 0 10px 30px rgba(82,39,50,.055); }
+    .sidebar-profile { padding: 24px 18px 20px; text-align: center; }
+    .avatar-wrap { position: relative; display: grid; width: 80px; height: 80px; margin: 0 auto 12px; place-items: center; overflow: hidden; border: 3px solid #f4e3e7; border-radius: 50%; background: #f3dfe4; color: #8a4c5a; font-family: var(--font-serif); font-size: 28px; }
+    .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .sidebar-profile strong, .sidebar-profile small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sidebar-profile strong { color: #55343c; font-size: 13px; }
+    .sidebar-profile small { margin-top: 3px; color: #98898d; font-size: 10px; }
+    .account-nav { display: grid; gap: 4px; padding: 0 10px 14px; }
+    .account-nav button { display: flex; min-height: 43px; align-items: center; gap: 11px; padding: 0 12px; border: 0; border-radius: 11px; background: transparent; color: #716267; cursor: pointer; font-size: 12px; font-weight: 600; text-align: left; }
+    .account-nav button:hover { background: #fcf4f6; color: #814653; }
+    .account-nav button.active { background: #f8e9ed; color: #824956; }
+    .nav-icon { display: grid; width: 20px; place-items: center; color: #b57580; font-size: 15px; }
+    .nav-count { margin-left: auto; padding: 2px 7px; border-radius: 20px; background: #f6e5e9; color: #884c59; font-size: 10px; }
+    .account-nav .nav-logout { margin-top: 8px; border-top: 1px solid #f1e7e9; border-radius: 0 0 10px 10px; color: #985967; }
+    .account-content { min-width: 0; }
+    .dashboard-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 22px; }
+    .dashboard-toolbar p { margin: 0 0 3px; color: #a2606c; font-size: 9px; font-weight: 700; letter-spacing: .16em; }
+    .dashboard-toolbar h1 { color: #4a2d34; font-family: var(--font-serif); font-size: 31px; font-weight: 600; line-height: 1.05; }
+    .toolbar-actions { display: flex; align-items: center; gap: 8px; }
+    .account-notice { min-height: 0; margin: -12px 0 14px; color: #47745b; font-size: 12px; }
+    .account-notice.error { color: #b42318; }
+    .account-view[hidden] { display: none !important; }
+    .welcome-card { display: flex; min-height: 165px; justify-content: space-between; align-items: center; gap: 20px; overflow: hidden; margin-bottom: 17px; padding: 26px 30px; border-radius: 20px; background: linear-gradient(112deg,#713e49,#9d5a69 67%,#b47480); color: #fff; box-shadow: 0 14px 30px rgba(95,48,59,.16); }
+    .welcome-copy span { color: #f6dce1; font-size: 9px; font-weight: 700; letter-spacing: .16em; }
+    .welcome-copy h2 { margin: 6px 0; font-family: var(--font-serif); font-size: 33px; font-weight: 600; line-height: 1.06; }
+    .welcome-copy p { margin: 0; color: rgba(255,255,255,.82); font-size: 12px; }
+    .welcome-card .btn { flex: 0 0 auto; border-color: rgba(255,255,255,.6); background: #fff; color: #824956; }
+    .metrics-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; margin-bottom: 17px; }
+    .metric-card { min-height: 106px; padding: 16px; border: 1px solid #f0e3e6; border-radius: 16px; background: #fff; box-shadow: 0 5px 16px rgba(82,39,50,.035); }
+    .metric-card span { display: block; color: #897a7f; font-size: 10px; }
+    .metric-card strong { display: block; margin-top: 6px; color: #57333c; font-family: var(--font-serif); font-size: 31px; line-height: 1; }
+    .account-columns { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(260px,.85fr); gap: 14px; }
+    .account-card { min-width: 0; padding: 20px; border: 1px solid #f0e3e6; border-radius: 17px; background: #fff; box-shadow: 0 5px 16px rgba(82,39,50,.035); }
+    .card-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 15px; }
+    .card-heading h2 { margin: 2px 0 0; color: #57333c; font-family: var(--font-serif); font-size: 23px; font-weight: 600; }
+    .card-eyebrow { color: #ad6874; font-size: 8px; font-weight: 700; letter-spacing: .14em; }
+    .next-appointment { display: flex; align-items: center; gap: 15px; padding: 15px; border: 1px solid #f0e2e5; border-radius: 14px; background: #fffafb; }
+    .next-appointment-date { display: grid; width: 55px; height: 60px; flex: 0 0 auto; place-content: center; border-radius: 12px; background: #f5e1e6; color: #874b59; text-align: center; }
+    .next-appointment-date span { font-family: var(--font-serif); font-size: 23px; font-weight: 700; line-height: 1; }
+    .next-appointment-date small { margin-top: 3px; font-size: 9px; text-transform: uppercase; }
+    .next-appointment-details { min-width: 0; flex: 1; }
+    .next-appointment-details h3 { margin: 3px 0; color: #51343b; font-size: 14px; }
+    .next-appointment-details p { margin: 0; color: #85777b; font-size: 10px; }
+    .status-pill { display: inline-flex; align-items: center; padding: 5px 9px; border-radius: 20px; font-size: 9px; font-weight: 700; white-space: nowrap; }
+    .status-pill.pending { background: #fff2df; color: #98722e; }
+    .status-pill.confirmed { background: #e7f2ea; color: #487956; }
+    .status-pill.completed { background: #f0eafa; color: #7d5c9b; }
+    .status-pill.cancelled { background: #fae7e9; color: #a9525c; }
+    .appointment-disclaimer { margin: 10px 0 0; color: #96898d; font-size: 10px; }
+    .text-action { display: inline-flex; align-items: center; gap: 5px; padding: 0; border: 0; background: none; color: #935361; cursor: pointer; font-size: 11px; font-weight: 700; }
+    .text-action:hover { color: #633743; }
+    .quick-links { display: grid; gap: 9px; }
+    .quick-link { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; border: 1px solid #f2e7e9; border-radius: 12px; color: #67434b; font-size: 11px; font-weight: 600; }
+    .quick-link:hover { border-color: #dbb2bb; background: #fffafb; }
+    .view-intro { margin-bottom: 18px; color: #817379; font-size: 12px; }
+    .section-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+    .profile-identity { display: flex; align-items: center; gap: 15px; margin-bottom: 19px; }
+    .profile-identity .avatar-wrap { width: 74px; height: 74px; margin: 0; }
+    .profile-identity p { margin: 3px 0 0; color: #8b7b80; font-size: 11px; }
+    .upload-button { display: inline-flex; margin-top: 7px; color: #905260; cursor: pointer; font-size: 10px; font-weight: 700; }
+    .upload-button input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+    .form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; }
+    .form-grid .full { grid-column: 1 / -1; }
+    .account-form .hint { margin: -6px 0 0; color: #94868a; font-size: 10px; font-weight: 400; }
+    .account-form .btn { justify-self: start; }
+    .account-message.inline { min-height: 18px; margin: 0; text-align: left; }
+    .appointments-filter { display: flex; gap: 7px; margin-bottom: 14px; }
+    .filter-chip { min-height: 34px; padding: 0 13px; border: 1px solid #ecdde0; border-radius: 20px; background: #fff; color: #78696e; cursor: pointer; font-size: 10px; font-weight: 600; }
+    .filter-chip.active { border-color: #874b59; background: #874b59; color: #fff; }
+    .appointment-list, .favorite-list, .notification-list { display: grid; gap: 11px; }
+    .appointment-card { padding: 16px; border: 1px solid #f0e1e5; border-radius: 14px; background: #fff; }
+    .appointment-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .appointment-card h3 { margin: 4px 0 0; color: #57343d; font-family: var(--font-serif); font-size: 21px; font-weight: 600; }
+    .appointment-date { margin: 11px 0 0; color: #6f5c62; font-size: 11px; }
+    .appointment-date span { margin-right: 5px; color: #aa6976; }
+    .appointment-card .text-action { margin-top: 11px; }
+    .empty-state { display: grid; justify-items: center; gap: 8px; padding: 34px 14px; color: #8a7b80; font-size: 12px; text-align: center; }
+    .empty-state strong { color: #5a3740; font-size: 13px; }
+    .empty-state p { margin: 0; }
+    .empty-icon { color: #b87582; font-size: 24px; }
+    .favorite-form { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 10px; margin-bottom: 17px; }
+    .favorite-item { display: flex; align-items: center; gap: 11px; padding: 12px; border: 1px solid #f0e2e5; border-radius: 12px; background: #fffafb; }
+    .favorite-item strong { flex: 1; color: #5c3a42; font-size: 12px; }
+    .favorite-flower { color: #b36e7b; font-size: 19px; }
+    .icon-button { display: grid; width: 30px; height: 30px; place-items: center; border: 0; border-radius: 50%; background: #f8e8ec; color: #965461; cursor: pointer; font-size: 17px; }
+    .notification-item { display: grid; grid-template-columns: 10px minmax(0,1fr) auto; align-items: start; gap: 12px; padding: 14px; border: 1px solid #f0e2e5; border-radius: 12px; background: #fff; }
+    .notification-item.unread { background: #fff9fa; }
+    .notification-dot { width: 8px; height: 8px; margin-top: 5px; border-radius: 50%; background: #bc7985; }
+    .notification-item.read .notification-dot { background: #ded3d6; }
+    .notification-item strong { color: #5b3941; font-size: 12px; }
+    .notification-item p { margin: 4px 0; color: #7f7276; font-size: 11px; }
+    .notification-item small { color: #9c8e92; font-size: 9px; }
+    .security-note { padding: 13px; border-radius: 11px; background: #fbf3f5; color: #79676d; font-size: 11px; line-height: 1.6; }
+    .delete-account-card { border-color: #f0d7d9; }
+    .delete-account-card h2 { color: #9e4f59; }
+    .account-footer { margin-top: 32px; }
+    @media (max-width: 980px) {
+      .account-layout { grid-template-columns: 205px minmax(0,1fr); gap: 16px; }
+      .account-columns { grid-template-columns: 1fr; }
+      .metrics-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width: 700px) {
+      .account-topbar .nav { min-height: 62px; }
+      .account-brand img { width: 118px; }
+      .account-main { padding: 25px 0 48px; }
+      .account-shell { width: min(100% - 24px, 560px); }
+      .auth-card.account-auth { margin: 8px auto; padding: 26px 19px; }
+      .auth-intro h1 { font-size: 33px; }
+      .account-layout { grid-template-columns: 1fr; gap: 12px; }
+      .account-sidebar { position: static; border-radius: 16px; }
+      .sidebar-profile { display: none; }
+      .account-nav { display: flex; overflow-x: auto; gap: 5px; padding: 8px; scrollbar-width: none; }
+      .account-nav::-webkit-scrollbar { display: none; }
+      .account-nav button { min-width: max-content; min-height: 38px; padding: 0 10px; font-size: 10px; }
+      .account-nav .nav-logout { margin: 0; border: 0; border-radius: 10px; }
+      .nav-count { display: none; }
+      .dashboard-toolbar { align-items: flex-start; }
+      .dashboard-toolbar h1 { font-size: 26px; }
+      .toolbar-actions .btn { min-height: 36px; padding: 0 10px; font-size: 10px; }
+      .welcome-card { align-items: flex-start; flex-direction: column; padding: 21px; }
+      .welcome-copy h2 { font-size: 29px; }
+      .metrics-grid { gap: 8px; }
+      .metric-card { min-height: 90px; padding: 13px; }
+      .metric-card span { font-size: 9px; }
+      .metric-card strong { font-size: 27px; }
+      .account-card { padding: 16px; }
+      .next-appointment { flex-wrap: wrap; }
+      .next-appointment .status-pill { margin-left: 70px; }
+      .section-grid, .form-grid { grid-template-columns: 1fr; }
+      .form-grid .full { grid-column: auto; }
+      .notification-item { grid-template-columns: 10px minmax(0,1fr); }
+      .notification-item .text-action { grid-column: 2; justify-self: start; }
+      .favorite-form { grid-template-columns: 1fr; }
+      .favorite-form .btn { justify-self: start; }
     }
   </style>
 </head>
-<body>
-  <div id="scroll-progress" aria-hidden="true"></div>
-  <div class="announcement"><span class="badge-sparkle">✦</span><span>Área da Cliente · Studio Simone</span></div>
-  <header id="main-header">
+<body class="account-page">
+  <header class="account-topbar">
     <nav class="nav container" aria-label="Navegação principal">
-      <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">S</span>
-        <span>STUDIOS E SALÃO<br>DE BELEZA SIMONE</span>
+      <a class="account-brand" href="index.html">
+        <img src="assets/icons/simone-logo-dark.svg" alt="Studios Simone">
+        <span>ÁREA DA CLIENTE</span>
       </a>
-      <a class="btn btn-secondary btn-sm" href="index.html#agendamento">Solicitar atendimento</a>
+      <a class="btn btn-secondary btn-sm" href="index.html">Voltar ao site</a>
     </nav>
   </header>
 
-  <main class="account-section">
+  <main class="account-main">
     <div class="container account-shell">
-      <div class="auth-card account-auth" id="auth-card">
+      <section class="auth-card account-auth" id="auth-card">
+        <div class="auth-intro">
+          <span class="section-eyebrow">SUA EXPERIÊNCIA SIMONE</span>
+          <h1>Um momento só seu.</h1>
+          <p>Entre para acompanhar seus pedidos e cuidar dos detalhes da sua conta.</p>
+        </div>
         <div class="auth-tabs" role="tablist" aria-label="Opções de conta">
           <button class="auth-tab active" type="button" id="login-tab" role="tab" aria-selected="true">Entrar</button>
           <button class="auth-tab" type="button" id="signup-tab" role="tab" aria-selected="false">Criar conta</button>
         </div>
-
         <form class="account-form" id="login-form">
           <label>E-mail
             <input type="email" id="login-email" autocomplete="username" required placeholder="seu@email.com">
@@ -79,9 +206,8 @@
           <label>Senha
             <input type="password" id="login-password" autocomplete="current-password" required minlength="6" placeholder="Sua senha">
           </label>
-          <button class="btn btn-primary" type="submit">Entrar na Minha Conta</button>
+          <button class="btn btn-primary" type="submit">Entrar na minha conta</button>
         </form>
-
         <form class="account-form" id="signup-form" hidden>
           <label>Nome completo
             <input type="text" id="signup-name" autocomplete="name" required maxlength="80" placeholder="Seu nome">
@@ -95,31 +221,199 @@
           <label>Senha
             <input type="password" id="signup-password" autocomplete="new-password" required minlength="6" placeholder="Mínimo 6 caracteres">
           </label>
-          <button class="btn btn-primary" type="submit">Criar Minha Conta</button>
+          <button class="btn btn-primary" type="submit">Criar minha conta</button>
         </form>
-        <p class="account-message" id="account-message" role="status" aria-live="polite"></p>
-      </div>
-
-      <section class="account-panel" id="account-panel" hidden>
-        <div class="account-header">
-          <div>
-            <span class="section-eyebrow">Minha conta</span>
-            <h2 id="account-name">Olá!</h2>
-          </div>
-          <div class="account-actions">
-            <a class="btn btn-primary btn-sm" href="index.html#agendamento">Novo agendamento</a>
-            <button class="btn btn-secondary btn-sm" type="button" id="logout-btn">Sair</button>
-          </div>
+        <form class="account-form" id="reset-form" hidden>
+          <label>Nova senha
+            <input type="password" id="reset-password" autocomplete="new-password" required minlength="8" placeholder="Pelo menos 8 caracteres">
+          </label>
+          <label>Confirme a nova senha
+            <input type="password" id="reset-password-confirm" autocomplete="new-password" required minlength="8" placeholder="Digite novamente">
+          </label>
+          <button class="btn btn-primary" type="submit">Atualizar senha</button>
+        </form>
+        <div class="auth-footer">
+          <button class="quiet-button" type="button" id="forgot-password">Esqueci minha senha</button>
+          <a class="quiet-button" href="index.html#agendamento">Solicitar atendimento</a>
         </div>
-        <h3 style="font-family:var(--font-serif);font-size:24px;color:var(--olive-dark);margin-bottom:14px;">Meus agendamentos</h3>
-        <div class="appointment-list" id="appointment-list">
-          <div class="empty-state">Carregando seus agendamentos...</div>
+        <p class="account-message" id="account-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="account-dashboard" id="account-dashboard" hidden>
+        <div class="account-layout">
+          <aside class="account-sidebar" aria-label="Navegação da conta">
+            <div class="sidebar-profile">
+              <span class="avatar-wrap">
+                <span id="profile-initials">S</span>
+                <img id="profile-avatar" alt="Foto de perfil" hidden>
+              </span>
+              <strong id="profile-display-name">Cliente Simone</strong>
+              <small id="profile-display-email"></small>
+            </div>
+            <nav class="account-nav">
+              <button type="button" class="active" data-account-view="overview" aria-current="page"><span class="nav-icon">⌂</span>Início</button>
+              <button type="button" data-account-view="profile"><span class="nav-icon">♙</span>Meu perfil</button>
+              <button type="button" data-account-view="appointments"><span class="nav-icon">▤</span>Agendamentos</button>
+              <button type="button" data-account-view="history"><span class="nav-icon">◷</span>Histórico</button>
+              <button type="button" data-account-view="favorites"><span class="nav-icon">♡</span>Favoritos</button>
+              <button type="button" data-account-view="notifications"><span class="nav-icon">♧</span>Notificações<span class="nav-count" id="notification-count">0</span></button>
+              <button type="button" data-account-view="security"><span class="nav-icon">⌑</span>Segurança</button>
+              <button type="button" class="nav-logout" id="logout-btn"><span class="nav-icon">↪</span>Sair</button>
+            </nav>
+          </aside>
+
+          <div class="account-content">
+            <header class="dashboard-toolbar">
+              <div>
+                <p>STUDIOS SIMONE · ÁREA DA CLIENTE</p>
+                <h1 id="view-heading">Visão geral</h1>
+              </div>
+              <div class="toolbar-actions">
+                <button class="btn btn-secondary btn-sm" type="button" id="refresh-account">↻ Atualizar</button>
+              </div>
+            </header>
+            <p class="account-notice" id="dashboard-notice" role="status" aria-live="polite"></p>
+
+            <section class="account-view" id="view-overview">
+              <div class="welcome-card">
+                <div class="welcome-copy">
+                  <span>BELEZA, CUIDADO E VOCÊ</span>
+                  <h2 id="dashboard-greeting">Olá!</h2>
+                  <p>Acompanhe seus pedidos e deixe seu próximo momento de autocuidado mais perto.</p>
+                </div>
+                <a class="btn btn-primary btn-sm" href="index.html#agendamento">+ Novo agendamento</a>
+              </div>
+              <div class="metrics-grid" aria-label="Resumo da conta">
+                <article class="metric-card"><span>Próximos agendamentos</span><strong id="metric-upcoming">—</strong></article>
+                <article class="metric-card"><span>Atendimentos realizados</span><strong id="metric-completed">—</strong></article>
+                <article class="metric-card"><span>Solicitações pendentes</span><strong id="metric-pending">—</strong></article>
+                <article class="metric-card"><span>Serviços favoritos</span><strong id="metric-favorites">—</strong></article>
+              </div>
+              <div class="account-columns">
+                <article class="account-card">
+                  <div class="card-heading">
+                    <div><span class="card-eyebrow">SUA PRÓXIMA EXPERIÊNCIA</span><h2>Próximo agendamento</h2></div>
+                    <button class="text-action" type="button" data-account-view="appointments">Ver todos <span aria-hidden="true">→</span></button>
+                  </div>
+                  <div id="next-appointment"><div class="empty-state">Carregando...</div></div>
+                </article>
+                <article class="account-card">
+                  <div class="card-heading"><div><span class="card-eyebrow">ACESSO RÁPIDO</span><h2>O que deseja fazer?</h2></div></div>
+                  <div class="quick-links">
+                    <a class="quick-link" href="index.html#agendamento">Solicitar um horário <span>→</span></a>
+                    <button class="quick-link" type="button" data-account-view="profile">Atualizar meu perfil <span>→</span></button>
+                    <button class="quick-link" type="button" data-account-view="favorites">Ver meus favoritos <span>→</span></button>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section class="account-view" id="view-profile" hidden>
+              <p class="view-intro">Mantenha seus dados atualizados para facilitar o contato e personalizar sua experiência.</p>
+              <div class="section-grid">
+                <article class="account-card">
+                  <div class="card-heading"><div><span class="card-eyebrow">SEUS DADOS</span><h2>Meu perfil</h2></div></div>
+                  <div class="profile-identity">
+                    <span class="avatar-wrap">
+                      <span id="profile-initials-edit">S</span>
+                      <img id="profile-avatar-edit" alt="Foto de perfil" hidden>
+                    </span>
+                    <div><strong id="profile-display-name-edit">Cliente Simone</strong><p>Foto JPG, PNG ou WebP · até 3 MB</p>
+                      <label class="upload-button">Alterar foto<input type="file" id="avatar-input" accept="image/jpeg,image/png,image/webp"></label>
+                    </div>
+                  </div>
+                  <form class="account-form" id="profile-form">
+                    <div class="form-grid">
+                      <label class="full">Nome completo
+                        <input type="text" id="profile-name" required maxlength="120" autocomplete="name">
+                      </label>
+                      <label>Telefone / WhatsApp
+                        <input type="tel" id="profile-phone" maxlength="16" autocomplete="tel">
+                      </label>
+                      <label>Data de nascimento <span class="hint">Opcional</span>
+                        <input type="date" id="profile-birth-date">
+                      </label>
+                    </div>
+                    <button class="btn btn-primary btn-sm" type="submit">Salvar perfil</button>
+                    <p class="account-message inline" id="profile-message" role="status" aria-live="polite"></p>
+                  </form>
+                </article>
+                <article class="account-card">
+                  <div class="card-heading"><div><span class="card-eyebrow">E-MAIL DA CONTA</span><h2>Atualizar e-mail</h2></div></div>
+                  <form class="account-form" id="email-form">
+                    <label>Novo e-mail
+                      <input type="email" id="profile-email" autocomplete="email" required>
+                    </label>
+                    <p class="hint">O Supabase enviará uma confirmação. O e-mail só muda depois da validação.</p>
+                    <button class="btn btn-secondary btn-sm" type="submit">Solicitar alteração</button>
+                    <p class="account-message inline" id="email-message" role="status" aria-live="polite"></p>
+                  </form>
+                </article>
+              </div>
+            </section>
+
+            <section class="account-view" id="view-appointments" hidden>
+              <p class="view-intro">Acompanhe as solicitações vinculadas com segurança à sua conta.</p>
+              <div class="appointments-filter" role="group" aria-label="Filtrar agendamentos">
+                <button class="filter-chip active" type="button" data-appointment-filter="upcoming" aria-pressed="true">Próximos</button>
+                <button class="filter-chip" type="button" data-appointment-filter="history" aria-pressed="false">Anteriores</button>
+              </div>
+              <div class="appointment-list" id="appointment-list">
+                <div class="empty-state">Carregando seus agendamentos...</div>
+              </div>
+            </section>
+
+            <section class="account-view" id="view-favorites" hidden>
+              <p class="view-intro">Guarde os serviços que você mais gosta para encontrá-los com facilidade.</p>
+              <article class="account-card">
+                <form class="account-form favorite-form" id="favorite-form">
+                  <label>Adicionar serviço aos favoritos
+                    <input type="text" id="favorite-service" list="service-suggestions" maxlength="120" required placeholder="Busque ou digite um serviço">
+                    <datalist id="service-suggestions"></datalist>
+                  </label>
+                  <button class="btn btn-primary btn-sm" type="submit">Adicionar</button>
+                </form>
+                <p class="account-message inline" id="favorite-message" role="status" aria-live="polite"></p>
+                <div class="favorite-list" id="favorite-list"><div class="empty-state">Carregando favoritos...</div></div>
+              </article>
+            </section>
+
+            <section class="account-view" id="view-notifications" hidden>
+              <p class="view-intro">Atualizações sobre seus pedidos e alterações feitas pelo salão.</p>
+              <article class="account-card">
+                <p class="account-message inline" id="notification-message" role="status" aria-live="polite"></p>
+                <div class="notification-list" id="notification-list"><div class="empty-state">Carregando notificações...</div></div>
+              </article>
+            </section>
+
+            <section class="account-view" id="view-security" hidden>
+              <p class="view-intro">Proteja sua conta e controle o acesso aos seus dados.</p>
+              <div class="section-grid">
+                <article class="account-card">
+                  <div class="card-heading"><div><span class="card-eyebrow">ACESSO</span><h2>Alterar senha</h2></div></div>
+                  <form class="account-form" id="password-form">
+                    <label>Senha atual<input type="password" id="current-password" autocomplete="current-password" required></label>
+                    <label>Nova senha<input type="password" id="new-password" autocomplete="new-password" minlength="8" required></label>
+                    <label>Confirme a nova senha<input type="password" id="confirm-new-password" autocomplete="new-password" minlength="8" required></label>
+                    <button class="btn btn-primary btn-sm" type="submit">Atualizar senha</button>
+                    <p class="account-message inline" id="password-message" role="status" aria-live="polite"></p>
+                  </form>
+                  <div class="security-note">Esqueceu a senha? Saia da conta e use “Esqueci minha senha” na tela de acesso para receber um link seguro por e-mail.</div>
+                </article>
+                <article class="account-card delete-account-card">
+                  <div class="card-heading"><div><span class="card-eyebrow">PRIVACIDADE</span><h2>Excluir minha conta</h2></div></div>
+                  <p class="view-intro">Para proteger seus dados e manter os registros necessários do salão, a solicitação é validada pela equipe antes de excluir o acesso à conta.</p>
+                  <a class="btn btn-secondary btn-sm" href="https://wa.me/5511983758528?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20a%20exclus%C3%A3o%20segura%20da%20minha%20conta%20no%20Studios%20Simone." target="_blank" rel="noopener noreferrer">Solicitar exclusão pelo WhatsApp ↗</a>
+                </article>
+              </div>
+            </section>
+          </div>
         </div>
       </section>
     </div>
   </main>
 
-  <footer>
+  <footer class="account-footer">
     <div class="container">
       <div class="footer-brand">Studios e Salão de Beleza Simone</div>
       <p class="footer-copy">© 2026 Studios e Salão de Beleza Simone · São Paulo</p>
@@ -129,127 +423,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
   <script src="assets/js/app.js"></script>
-  <script>
-    const loginTab = document.querySelector("#login-tab");
-    const signupTab = document.querySelector("#signup-tab");
-    const loginForm = document.querySelector("#login-form");
-    const signupForm = document.querySelector("#signup-form");
-    const accountMessage = document.querySelector("#account-message");
-    const authCard = document.querySelector("#auth-card");
-    const accountPanel = document.querySelector("#account-panel");
-    const appointmentList = document.querySelector("#appointment-list");
-
-    function setMessage(message, error = false) {
-      accountMessage.textContent = message;
-      accountMessage.classList.toggle("error", error);
-    }
-
-    function selectTab(tab) {
-      const signup = tab === "signup";
-      loginTab.classList.toggle("active", !signup);
-      signupTab.classList.toggle("active", signup);
-      loginTab.setAttribute("aria-selected", String(!signup));
-      signupTab.setAttribute("aria-selected", String(signup));
-      loginForm.hidden = signup;
-      signupForm.hidden = !signup;
-      setMessage("");
-    }
-    loginTab.addEventListener("click", () => selectTab("login"));
-    signupTab.addEventListener("click", () => selectTab("signup"));
-
-    document.querySelector("#signup-phone").addEventListener("input", (event) => {
-      event.target.value = applyPhoneMask(event.target.value);
-    });
-
-    async function getSessionAndRender() {
-      const supabase = getSupabaseClient();
-      if (!supabase) {
-        setMessage("O sistema de contas não está conectado ao Supabase.", true);
-        return;
-      }
-      const { data } = await supabase.auth.getSession();
-      if (data?.session) await showAccount(supabase, data.session.user);
-    }
-
-    async function showAccount(supabase, user) {
-      authCard.hidden = true;
-      accountPanel.hidden = false;
-      const { data: profile } = await supabase
-        .from("perfis")
-        .select("nome, telefone")
-        .eq("id", user.id)
-        .maybeSingle();
-      document.querySelector("#account-name").textContent = `Olá, ${profile?.nome || user.email || "cliente"}!`;
-
-      const { data: appointments, error } = await supabase
-        .from("agendamentos")
-        .select("id, servico, data_preferencia, status, observacoes, criado_em")
-        .eq("user_id", user.id)
-        .order("criado_em", { ascending: false });
-
-      if (error) {
-        appointmentList.innerHTML = `<div class="empty-state">Não foi possível carregar os agendamentos.</div>`;
-        return;
-      }
-      if (!appointments?.length) {
-        appointmentList.innerHTML = `<div class="empty-state">Você ainda não possui agendamentos registrados.</div>`;
-        return;
-      }
-      appointmentList.innerHTML = appointments.map((item) => `
-        <article class="appointment-item">
-          <strong>${escapeHtmlSafe(item.servico)}</strong>
-          <div class="appointment-meta">Status: ${escapeHtmlSafe(item.status)} · Data: ${item.data_preferencia ? formatBrDate(item.data_preferencia) : "A confirmar"}</div>
-        </article>
-      `).join("");
-    }
-
-    loginForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const supabase = getSupabaseClient();
-      if (!supabase) return setMessage("Conexão com o Supabase indisponível.", true);
-      setMessage("Entrando...");
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email: document.querySelector("#login-email").value.trim(),
-        password: document.querySelector("#login-password").value
-      });
-      if (error) return setMessage("E-mail ou senha inválidos.", true);
-      if (data.user?.email?.toLowerCase() === "gilmarciobispodejesusjunior@gmail.com") {
-        window.location.href = "admin.html";
-        return;
-      }
-      await showAccount(supabase, data.user);
-    });
-
-    signupForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const supabase = getSupabaseClient();
-      if (!supabase) return setMessage("Conexão com o Supabase indisponível.", true);
-      const nome = document.querySelector("#signup-name").value.trim();
-      const telefone = document.querySelector("#signup-phone").value.trim();
-      setMessage("Criando sua conta...");
-      const { data, error } = await supabase.auth.signUp({
-        email: document.querySelector("#signup-email").value.trim(),
-        password: document.querySelector("#signup-password").value,
-        options: {
-          data: { nome, telefone },
-          emailRedirectTo: window.location.href
-        }
-      });
-      if (error) return setMessage(error.message === "User already registered" ? "Este e-mail já possui conta." : "Não foi possível criar a conta.", true);
-      if (data?.session) {
-        await showAccount(supabase, data.user);
-      } else {
-        setMessage("Conta criada! Confira seu e-mail para confirmar o cadastro.");
-      }
-    });
-
-    document.querySelector("#logout-btn").addEventListener("click", async () => {
-      const supabase = getSupabaseClient();
-      if (supabase) await supabase.auth.signOut();
-      window.location.reload();
-    });
-
-    getSessionAndRender();
-  </script>
+  <script src="assets/js/conta.js"></script>
 </body>
 </html>

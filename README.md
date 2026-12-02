@@ -15,7 +15,7 @@
 - **`sobre.html` — O Espaço & Localização**:
   - História do studio, pilares de biossegurança, indicador ao vivo de aberto/fechado (fuso de São Paulo), mapa embutido e links diretos para Google Maps e Waze.
 - **`admin.html` — Painel Administrativo CRM**:
-  - Acesso por conta autorizada no Supabase, visão em tabela (desktop) e cartões (celular), cadastro manual (`+ Novo`), edição de notas/observações, alteração de status, teste real de conexão Supabase, WhatsApp direto e exportação CSV.
+  - Acesso por conta autorizada no Supabase, dashboard executivo responsivo, métricas e gráficos calculados das solicitações, ranking de serviços, agenda por data, alertas, tabela/cartões, cadastro manual, atualização de status, WhatsApp e exportação CSV. Faturamento e produtividade por profissional permanecem indisponíveis até o sistema registrar pagamentos e vincular cada atendimento a um profissional.
 - **Modo Aplicativo (PWA)**:
   - Manifesto (`manifest.webmanifest`), Service Worker (`sw.js`) com cache offline, ícone vetorial e barra de navegação inferior fixa no mobile.
 

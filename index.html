@@ -14,12 +14,12 @@
   <link rel="stylesheet" href="assets/css/app.css">
   <style>
     :root {
-      --olive:#2f3a2a;
-      --olive-deep:#20281f;
-      --blush:#c79093;
-      --rose:#b9767c;
-      --champagne:#c7a96d;
-      --ivory:#fbf8f4;
+      --olive:#7e4650;
+      --olive-deep:#5d3038;
+      --blush:#edc5cb;
+      --rose:#b96f7a;
+      --champagne:#ddaeb5;
+      --ivory:#fff9fa;
       --paper:#fffdf9;
       --ink:#302825;
       --muted:#756d69;
@@ -42,12 +42,14 @@
     .button-light:hover{background:#fff;color:var(--olive)}
     .button-outline{background:transparent;color:var(--olive);border-color:rgba(47,58,42,.35)}
     .button-outline:hover{background:var(--olive);color:#fff}
-    .announcement{height:31px;display:grid;place-items:center;background:var(--olive-deep);color:#f7efe8;font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+    .announcement{height:31px;display:grid;place-items:center;background:linear-gradient(90deg,#7d4550,#b97a84,#7d4550);color:#fff;font-size:9px;letter-spacing:.18em;text-transform:uppercase}
     .header{position:absolute;z-index:20;top:31px;left:0;width:100%;color:#fff;border-bottom:1px solid rgba(255,255,255,.15);transition:.35s ease}
     .header.scrolled{position:fixed;top:0;background:rgba(255,253,249,.96);color:var(--ink);box-shadow:0 10px 35px rgba(48,40,37,.08);backdrop-filter:blur(14px)}
     .nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
     .brand{display:flex;align-items:center;gap:12px;font-family:var(--font-serif);font-size:17px;line-height:1.05;text-transform:uppercase}
-    .brand-mark{width:43px;height:43px;display:grid;place-items:center;border:1px solid var(--champagne);border-radius:50%;font-size:27px;font-style:italic}
+    .brand-mark{width:43px;height:43px;display:grid;place-items:center;border:1px solid var(--champagne);border-radius:50%;font-size:27px;font-style:italic;background:rgba(255,255,255,.12)}
+    .brand-logo{width:180px;height:auto;max-height:48px;object-fit:contain}
+    .header.scrolled .brand-logo{filter:none}
     .nav-links{display:flex;align-items:center;gap:22px;font-size:12px}
     .nav-links>a:not(.button):hover{color:var(--champagne)}
     .header.scrolled .nav-links>a:not(.button):hover{color:var(--rose)}
@@ -56,7 +58,7 @@
     .header.scrolled .menu-button{border-color:rgba(48,40,37,.15)}
 
     .hero{min-height:730px;position:relative;display:flex;align-items:center;overflow:hidden;color:#fff;background:#2c251f}
-    .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(29,30,23,.88) 0%,rgba(29,30,23,.5) 43%,rgba(29,30,23,.08) 76%),url("assets/img/hero-portrait.jpg") 58% 38%/cover;transform:scale(1.01)}
+    .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(93,48,56,.92) 0%,rgba(156,95,104,.64) 43%,rgba(255,212,218,.12) 76%),url("assets/img/hero-portrait.jpg") 58% 38%/cover;transform:scale(1.01)}
     .hero::after{content:"";position:absolute;inset:auto 0 0;height:160px;background:linear-gradient(transparent,rgba(35,30,25,.22))}
     .hero-inner{position:relative;z-index:2;padding-top:96px}
     .hero-copy{max-width:620px}
@@ -88,7 +90,7 @@
     .service-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid rgba(255,255,255,.28);font-size:10px}
     .service-meta a{display:flex;align-items:center;gap:5px;font-weight:600;text-transform:uppercase}
 
-    .experience{background:#eee2dc}
+    .experience{background:linear-gradient(135deg,#f8e5e8,#edc6cd)}
     .experience-grid{display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:68px}
     .experience-image{height:560px;position:relative;overflow:hidden;border-radius:240px 240px 4px 4px}
     .experience-image img{height:100%;object-position:center 35%}
@@ -110,7 +112,7 @@
     .gallery-item:hover img{transform:scale(1.025)}
     .gallery-label{position:absolute;left:16px;bottom:14px;padding:7px 10px;background:rgba(255,255,255,.88);font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 
-    .booking{position:relative;background:var(--olive-deep);color:#fff}
+    .booking{position:relative;background:linear-gradient(135deg,#7e4650,#b66f79);color:#fff}
     .booking::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 50%,rgba(199,169,109,.12),transparent 28%),radial-gradient(circle at 85% 20%,rgba(199,144,147,.12),transparent 24%)}
     .booking-layout{position:relative;display:grid;grid-template-columns:.82fr 1.18fr;gap:70px;align-items:start}
     .booking-copy{position:sticky;top:120px}
@@ -131,14 +133,14 @@
     .booking-form button{width:100%;border:0;cursor:pointer}
     .form-status{min-height:18px;margin:0;text-align:center;color:var(--olive);font-size:11px}
 
-    .location{padding-block:78px;background:var(--ivory)}
+    .location{padding-block:78px;background:linear-gradient(135deg,#fff8fa,#f3d9de)}
     .location-card{display:grid;grid-template-columns:1fr 1fr;min-height:360px;background:var(--paper);border:1px solid #eadfd7}
     .location-info{display:flex;flex-direction:column;justify-content:center;padding:52px}
     .location-info h2{margin-bottom:12px;font-size:52px;line-height:.96}
     .location-info p{color:var(--muted)}
     .location-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
     .location-map{min-height:360px;background:url("assets/img/studio-interior.jpg") center/cover}
-    footer{padding:38px 0;border-top:1px solid #e7ded6;color:var(--muted);font-size:11px}
+    footer{padding:38px 0;border-top:1px solid #ecd1d6;background:#7e4650;color:#fff;font-size:11px}
     .footer-inner{display:flex;justify-content:space-between;gap:20px}
     .mobile-drawer{display:none}
     :focus-visible{outline:3px solid #d4b6a9;outline-offset:3px}
@@ -175,8 +177,7 @@
   <header class="header" id="main-header">
     <nav class="nav container">
       <a class="brand" href="index.html" aria-label="Simone, início">
-        <span class="brand-mark">S</span>
-        <span>Studios &amp; Salão<br>de Beleza Simone</span>
+        <img class="brand-logo" id="brand-logo" src="assets/icons/simone-logo.svg" alt="Studios e Salão de Beleza Simone">
       </a>
       <div class="nav-links">
         <a href="index.html">Início</a>
@@ -193,7 +194,7 @@
   <div class="mobile-drawer" id="mobile-drawer">
     <div class="drawer-backdrop" id="drawer-backdrop"></div>
     <nav class="drawer-panel" aria-label="Menu mobile">
-      <div class="drawer-head"><strong>Studio Simone</strong><button type="button" id="drawer-close" aria-label="Fechar menu">×</button></div>
+      <div class="drawer-head"><img src="assets/icons/simone-logo-dark.svg" alt="Studios e Salão de Beleza Simone" style="width:210px;height:auto"><button type="button" id="drawer-close" aria-label="Fechar menu">×</button></div>
       <a href="index.html">Início</a><a href="#servicos">Serviços</a><a href="#espaco">O Espaço</a><a href="#galeria">Galeria</a><a href="conta.html">Minha Conta</a><a href="#contato">Contato</a>
       <a class="button" href="#agendamento">Agendar horário</a>
     </nav>
@@ -347,7 +348,14 @@
   <script src="assets/js/app.js"></script>
   <script>
     const header=document.querySelector("#main-header");
-    addEventListener("scroll",()=>header.classList.toggle("scrolled",scrollY>80),{passive:true});
+    const brandLogo=document.querySelector("#brand-logo");
+    function updateHeader(){
+      const scrolled=scrollY>80;
+      header.classList.toggle("scrolled",scrolled);
+      brandLogo.src=scrolled?"assets/icons/simone-logo-dark.svg":"assets/icons/simone-logo.svg";
+    }
+    updateHeader();
+    addEventListener("scroll",updateHeader,{passive:true});
     const drawer=document.querySelector("#mobile-drawer"),menu=document.querySelector("#menu-button");
     function setDrawer(open){drawer.classList.toggle("open",open);menu.setAttribute("aria-expanded",String(open));document.body.style.overflow=open?"hidden":""}
     menu.addEventListener("click",()=>setDrawer(!drawer.classList.contains("open")));

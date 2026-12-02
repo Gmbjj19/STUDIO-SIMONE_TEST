@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 168" role="img" aria-labelledby="title">
+  <title id="title">Studios e Salão de Beleza Simone</title>
+  <defs>
+    <linearGradient id="roseGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dba4ac"/>
+      <stop offset="0.48" stop-color="#b96f7a"/>
+      <stop offset="1" stop-color="#7e4650"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#roseGold)">
+    <circle cx="84" cy="84" r="68" stroke-width="3"/>
+    <circle cx="84" cy="84" r="59" stroke-width="1" stroke-dasharray="4 7" opacity=".7"/>
+  </g>
+  <text x="84" y="111" text-anchor="middle" fill="url(#roseGold)"
+    font-family="Georgia, 'Times New Roman', serif" font-size="94" font-style="italic">S</text>
+  <g fill="#6f3e47">
+    <text x="178" y="66" font-family="Georgia, 'Times New Roman', serif" font-size="34" letter-spacing="5">STUDIOS &amp; SALÃO</text>
+    <text x="178" y="104" font-family="Georgia, 'Times New Roman', serif" font-size="34" letter-spacing="5">DE BELEZA</text>
+  </g>
+  <text x="178" y="139" fill="#a65f69" font-family="Georgia, 'Times New Roman', serif"
+    font-size="38" font-style="italic" letter-spacing="2">SIMONE</text>
+</svg>

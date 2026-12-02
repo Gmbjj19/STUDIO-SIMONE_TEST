@@ -15,7 +15,7 @@
 - **`sobre.html` — O Espaço & Localização**:
   - História do studio, pilares de biossegurança, indicador ao vivo de aberto/fechado (fuso de São Paulo), mapa embutido e links diretos para Google Maps e Waze.
 - **`admin.html` — Painel Administrativo CRM**:
-  - Acesso por conta autorizada no Supabase, dashboard executivo responsivo, métricas e gráficos calculados das solicitações, ranking de serviços, agenda por data, alertas, tabela/cartões, cadastro manual, atualização de status, WhatsApp e exportação CSV. Faturamento e produtividade por profissional permanecem indisponíveis até o sistema registrar pagamentos e vincular cada atendimento a um profissional.
+  - Acesso por conta autorizada, dashboard executivo responsivo, métricas e gráficos calculados das solicitações, ranking de serviços, agenda por data, alertas, tabela/cartões, cadastro manual, atualização de status, WhatsApp e exportação CSV. Faturamento e produtividade por profissional permanecem indisponíveis até o sistema registrar pagamentos e vincular cada atendimento a um profissional. As configurações de conexão não são exibidas no painel.
 - **Modo Aplicativo (PWA)**:
   - Manifesto (`manifest.webmanifest`), Service Worker (`sw.js`) com cache offline, ícone vetorial e barra de navegação inferior fixa no mobile.
 
@@ -27,7 +27,7 @@
 MEU_PRIMEIRO_SITE/
 ├── index.html            # Site público com animações e formulário de agendamento
 ├── admin.html            # Painel administrativo da Simone com senha e tabela de clientes
-├── supabase-config.js    # Conexão e credenciais do banco Supabase
+├── supabase-config.js    # Configuração pública de conexão do Supabase
 ├── supabase-schema.sql   # Código SQL pronto para criar a tabela e regras no Supabase
 ├── README.md             # Documentação completa do projeto
 └── .gitignore            # Arquivos ignorados pelo controle de versão
@@ -35,29 +35,19 @@ MEU_PRIMEIRO_SITE/
 
 ---
 
-## ⚡ Como Conectar o Supabase em 3 Passos:
+## ⚡ Supabase e segurança
 
-1. **Criar o Projeto no Supabase**:
-   - Acesse [supabase.com](https://supabase.com) e crie uma conta gratuita (pode entrar com seu próprio GitHub).
-   - Clique em **New Project**, dê o nome de `studios-simone` e defina uma senha para o banco.
-
-2. **Criar a Tabela no Banco**:
-   - No menu lateral do Supabase, vá em **SQL Editor**.
-   - Clique em **New Query**, cole todo o conteúdo do arquivo [`supabase-schema.sql`](./supabase-schema.sql) e clique em **Run**.
-   - A tabela `agendamentos` com todas as permissões de segurança estará criada!
-
-3. **Conectar ao Site**:
-   - No menu lateral do Supabase, vá em **Project Settings** > **API**.
-   - Copie o **Project URL** e o **anon public key**.
-   - Abra o arquivo `admin.html` (ou acesse pelo navegador), clique no botão **⚙️ Conexão Supabase** e cole a URL e a Chave.
-   - Pronto! O site público e o painel administrativo já estarão salvando e sincronizando tudo no banco de dados na nuvem!
+- O painel administrativo não possui campos para visualizar ou editar configurações de conexão.
+- O site utiliza uma chave `publishable/anon`, projetada para uso em aplicações de navegador. Ela não deve ser tratada como senha administrativa; o acesso aos dados deve ser protegido por políticas RLS no Supabase.
+- Nunca coloque uma chave `secret` ou `service_role` no frontend, em arquivos públicos ou no Git. Essas chaves privilegiadas exigem um backend seguro.
+- Para preparar o banco, execute [`supabase-schema.sql`](./supabase-schema.sql) no SQL Editor do Supabase.
 
 ---
 
 ## 🔐 Acesso ao Painel Administrativo
 
 - **Arquivo**: `admin.html`
-- **Acesso seguro**: cria-se uma conta autorizada em **Authentication > Users** no Supabase
+- **Acesso**: conta autorizada em **Authentication > Users** no Supabase
 - **Login**: e-mail e senha da conta criada no Supabase
 - **Acesso online**: `https://gmbjj19.github.io/STUDIO-SIMONE_TEST/admin.html`
 

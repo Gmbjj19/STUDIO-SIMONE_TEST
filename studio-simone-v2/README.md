@@ -15,7 +15,7 @@
   - Botão de 1 clique para abrir conversa com o cliente no WhatsApp.
   - Alteração de status dos agendamentos (*Pendente*, *Confirmado*, *Atendido*, *Cancelado*).
   - Exportação da lista de clientes para planilha CSV (Excel).
-  - Configuração visual das chaves do Supabase diretamente pelo painel.
+  - As configurações de conexão não são exibidas no painel administrativo.
 - **📱 Integração Direta com WhatsApp**: Formulário com mensagem personalizada e prévia dinâmica em tempo real.
 - **🔢 Máscara Automática de Telefone**: Formatação automática no padrão `(11) 98375-8528`.
 - **📅 Bloqueio Inteligente de Datas**: Não permite a seleção de datas passadas no agendamento.
@@ -39,7 +39,7 @@
 MEU_PRIMEIRO_SITE/
 ├── index.html            # Site público com animações e formulário de agendamento
 ├── admin.html            # Painel administrativo da Simone com senha e tabela de clientes
-├── supabase-config.js    # Conexão e credenciais do banco Supabase
+├── supabase-config.js    # Configuração pública de conexão do Supabase
 ├── supabase-schema.sql   # Código SQL pronto para criar a tabela e regras no Supabase
 ├── README.md             # Documentação completa do projeto
 └── .gitignore            # Arquivos ignorados pelo controle de versão
@@ -47,22 +47,12 @@ MEU_PRIMEIRO_SITE/
 
 ---
 
-## ⚡ Como Conectar o Supabase em 3 Passos:
+## ⚡ Supabase e segurança
 
-1. **Criar o Projeto no Supabase**:
-   - Acesse [supabase.com](https://supabase.com) e crie uma conta gratuita (pode entrar com seu próprio GitHub).
-   - Clique em **New Project**, dê o nome de `studios-simone` e defina uma senha para o banco.
-
-2. **Criar a Tabela no Banco**:
-   - No menu lateral do Supabase, vá em **SQL Editor**.
-   - Clique em **New Query**, cole todo o conteúdo do arquivo [`supabase-schema.sql`](./supabase-schema.sql) e clique em **Run**.
-   - A tabela `agendamentos` com todas as permissões de segurança estará criada!
-
-3. **Conectar ao Site**:
-   - No menu lateral do Supabase, vá em **Project Settings** > **API**.
-   - Copie o **Project URL** e o **anon public key**.
-   - Abra o arquivo `admin.html` (ou acesse pelo navegador), clique no botão **⚙️ Conexão Supabase** e cole a URL e a Chave.
-   - Pronto! O site público e o painel administrativo já estarão salvando e sincronizando tudo no banco de dados na nuvem!
+- O painel não exibe nem permite editar as configurações de conexão.
+- A chave `publishable/anon` é pública e projetada para uso no navegador. Proteja os dados com políticas RLS no Supabase.
+- Nunca coloque uma chave `secret` ou `service_role` no frontend ou em arquivos públicos; essas chaves exigem um backend seguro.
+- Para preparar o banco, execute [`supabase-schema.sql`](./supabase-schema.sql) no SQL Editor do Supabase.
 
 ---
 

@@ -121,21 +121,6 @@
       background: #FFF;
     }
 
-    /* Banner */
-    .config-banner {
-      background: #FFF8E7;
-      border: 1px solid #FFE08A;
-      border-radius: 14px;
-      padding: 14px 18px;
-      margin-bottom: 22px;
-      font-size: 13px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
     /* Stats */
     .stats-grid {
       display: grid;
@@ -519,14 +504,11 @@
       body.dashboard-active .admin-header{height:62px;padding:7px 12px}
       body.dashboard-active #dashboard-screen{padding-top:62px}
       body.dashboard-active .topbar-welcome strong{font-size:17px}
-      body.dashboard-active .header-actions #btn-open-config{display:none}
       .dashboard-content{padding:17px 12px 32px}
       .dashboard-intro{align-items:flex-start;flex-direction:column;gap:13px}
       .dashboard-intro h1{font-size:31px}
       .period-control{grid-template-columns:auto 1fr;align-items:center;width:100%}
       .period-control select{justify-self:end}
-      .config-banner{align-items:flex-start}
-      .config-banner .btn{display:none}
       .stats-grid,.quick-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
       .stat-card{min-height:123px;padding:13px}
       .stat-card strong.value{font-size:23px}
@@ -566,7 +548,6 @@
     <div class="header-actions">
       <a href="index.html" class="btn btn-secondary btn-sm">← Site</a>
       <button type="button" class="btn btn-primary btn-sm" id="btn-new-apt" style="display: none;">+ Novo</button>
-      <button type="button" class="btn btn-secondary btn-sm" id="btn-open-config">⚙️ Supabase</button>
       <button type="button" class="btn btn-secondary btn-sm" id="btn-logout" style="display: none;">Sair</button>
     </div>
   </header>
@@ -600,7 +581,6 @@
         <a href="#team-panel"><span class="nav-glyph">♙</span>Profissionais</a>
         <span class="sidebar-nav-disabled"><span class="nav-glyph">＄</span>Financeiro <small>EM BREVE</small></span>
         <button type="button" id="sidebar-export"><span class="nav-glyph">▥</span>Relatórios</button>
-        <button type="button" id="sidebar-settings"><span class="nav-glyph">⚙</span>Configurações</button>
         <a href="index.html" target="_blank" rel="noopener noreferrer"><span class="nav-glyph">↗</span>Site público</a>
       </nav>
       <div class="sidebar-promo">
@@ -631,15 +611,6 @@
           </select>
         </label>
       </section>
-
-      <div class="config-banner" id="status-banner">
-        <span class="connection-dot" aria-hidden="true"></span>
-        <div>
-          <strong id="status-title">Conexão com Banco de Dados</strong>
-          <p id="status-desc">Verificando conexão com o Supabase...</p>
-        </div>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-banner-config">Configurar conexão</button>
-      </div>
 
       <section class="stats-grid" aria-label="Indicadores executivos">
         <article class="stat-card stat-card-revenue">
@@ -767,34 +738,6 @@
     </div>
   </main>
 
-  <!-- Config Supabase Modal -->
-  <div class="app-modal-overlay" id="config-modal" role="dialog" aria-modal="true" aria-label="Configuração Supabase">
-    <div class="app-modal-sheet">
-      <div class="sheet-handle"></div>
-      <h3 style="font-family: var(--font-serif); font-size: 26px; color: var(--olive-dark); margin-bottom: 8px;">Conexão Supabase</h3>
-      <p style="color: var(--muted); font-size: 13px; margin-bottom: 18px;">
-        Credenciais usadas para sincronizar os agendamentos em nuvem.
-      </p>
-
-      <div style="display: grid; gap: 14px; margin-bottom: 20px;">
-        <div>
-          <label style="font-size: 12px; font-weight: 600; display:block; margin-bottom: 5px;">Supabase Project URL</label>
-          <input type="url" id="cfg-url" class="admin-input" placeholder="https://xyz.supabase.co">
-        </div>
-        <div>
-          <label style="font-size: 12px; font-weight: 600; display:block; margin-bottom: 5px;">Supabase Publishable / Anon Key</label>
-          <input type="text" id="cfg-key" class="admin-input" placeholder="sb_publishable_...">
-        </div>
-      </div>
-
-      <div style="display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap;">
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-config">Restaurar Padrão</button>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-close-modal">Cancelar</button>
-        <button type="button" class="btn btn-primary btn-sm" id="btn-save-config">Salvar & Reconectar</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Detail / Edit Observations Modal -->
   <div class="app-modal-overlay" id="detail-modal" role="dialog" aria-modal="true" aria-label="Detalhes do agendamento">
     <div class="app-modal-sheet">
@@ -877,12 +820,6 @@
     const appointmentsMobile = document.querySelector("#appointments-mobile");
     const searchInput = document.querySelector("#search-input");
 
-    const configModal = document.querySelector("#config-modal");
-    const cfgUrl = document.querySelector("#cfg-url");
-    const cfgKey = document.querySelector("#cfg-key");
-    const statusBanner = document.querySelector("#status-banner");
-    const statusTitle = document.querySelector("#status-title");
-    const statusDesc = document.querySelector("#status-desc");
     const dashboardPeriod = document.querySelector("#dashboard-period");
 
     const detailModal = document.querySelector("#detail-modal");
@@ -944,15 +881,11 @@
       document.querySelector("#agenda-date").value = localDateKey(new Date());
       btnLogout.style.display = "inline-flex";
       btnNewApt.style.display = "inline-flex";
-      checkSupabaseConnection();
       loadAppointments();
     }
 
     document.querySelector("#sidebar-export").addEventListener("click", () => {
       document.querySelector("#btn-export-csv").click();
-    });
-    document.querySelector("#sidebar-settings").addEventListener("click", () => {
-      document.querySelector("#btn-open-config").click();
     });
     document.querySelectorAll(".sidebar-nav a").forEach((link) => {
       link.addEventListener("click", () => {
@@ -968,74 +901,6 @@
     document.querySelector("#agenda-date").addEventListener("change", updateStats);
     document.querySelector("#agenda-previous").addEventListener("click", () => shiftAgendaDate(-1));
     document.querySelector("#agenda-next").addEventListener("click", () => shiftAgendaDate(1));
-
-    // Config Modal
-    [document.querySelector("#btn-open-config"), document.querySelector("#btn-banner-config")].forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const cfg = getSupabaseConfig();
-        cfgUrl.value = cfg.url;
-        cfgKey.value = cfg.anonKey;
-        configModal.classList.add("open");
-      });
-    });
-
-    document.querySelector("#btn-close-modal").addEventListener("click", () => configModal.classList.remove("open"));
-    document.querySelector("#btn-reset-config").addEventListener("click", () => {
-      localStorage.removeItem("STUDIO_SUPABASE_URL");
-      localStorage.removeItem("STUDIO_SUPABASE_ANON_KEY");
-      configModal.classList.remove("open");
-      showAppToast("Configurações padrão restauradas!", "success");
-      setTimeout(() => window.location.reload(), 500);
-    });
-
-    document.querySelector("#btn-save-config").addEventListener("click", () => {
-      const url = cfgUrl.value.trim();
-      const key = cfgKey.value.trim();
-      if (url) localStorage.setItem("STUDIO_SUPABASE_URL", url);
-      if (key) localStorage.setItem("STUDIO_SUPABASE_ANON_KEY", key);
-      configModal.classList.remove("open");
-      showAppToast("Configurações salvas! Reconectando...", "success");
-      setTimeout(() => window.location.reload(), 500);
-    });
-
-    // Live Supabase Connection Test
-    async function checkSupabaseConnection() {
-      const client = getSupabaseClient();
-      if (!client) {
-        statusBanner.style.background = "#FFF8E7";
-        statusBanner.style.borderColor = "#FFE08A";
-        statusTitle.textContent = "Modo Local Ativo";
-        statusTitle.style.color = "#6c5a20";
-        statusDesc.textContent = "Conecte suas chaves do Supabase para sincronizar na nuvem.";
-        return;
-      }
-
-      try {
-        const { error } = await client.from("agendamentos").select("id").limit(1);
-        if (error) {
-          statusBanner.style.background = "#FFF3CD";
-          statusBanner.style.borderColor = "#FFE08A";
-          statusTitle.textContent = "Supabase conectado · Aguardando tabela SQL";
-          statusTitle.style.color = "#856404";
-          statusDesc.textContent = `Execute o script supabase-schema.sql no SQL Editor do Supabase (${error.message}). Exibindo backup local.`;
-          statusDesc.style.color = "#856404";
-        } else {
-          statusBanner.style.background = "#d4edda";
-          statusBanner.style.borderColor = "#c3e6cb";
-          statusTitle.textContent = "Conectado ao Supabase (PostgreSQL Ativo)";
-          statusTitle.style.color = "#155724";
-          statusDesc.textContent = "Todos os agendamentos do site e do painel estão sincronizados na nuvem.";
-          statusDesc.style.color = "#155724";
-        }
-      } catch (e) {
-        statusBanner.style.background = "#f8d7da";
-        statusBanner.style.borderColor = "#f5c2c7";
-        statusTitle.textContent = "Sem conexão com Supabase (Usando backup local)";
-        statusTitle.style.color = "#721c24";
-        statusDesc.textContent = "Verifique sua internet ou a URL do projeto.";
-        statusDesc.style.color = "#721c24";
-      }
-    }
 
     async function loadAppointments() {
       appointmentsTbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 36px; color: var(--muted);">Carregando agendamentos...</td></tr>`;

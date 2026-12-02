@@ -132,6 +132,11 @@
     .form-consent input{accent-color:var(--rose)}
     .booking-form button{width:100%;border:0;cursor:pointer}
     .form-status{min-height:18px;margin:0;text-align:center;color:var(--olive);font-size:11px}
+    .receipt-actions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .receipt-actions[hidden]{display:none}
+    .receipt-actions .button{width:100%;min-height:46px;font-size:10px}
+    .receipt-actions .button[hidden]{display:none}
+    .receipt-notice{grid-column:1/-1;margin:0;color:var(--muted);font-size:10px;text-align:center}
 
     .location{padding-block:78px;background:linear-gradient(135deg,#fff8fa,#f3d9de)}
     .location-card{display:grid;grid-template-columns:1fr 1fr;min-height:360px;background:var(--paper);border:1px solid #eadfd7}
@@ -314,6 +319,11 @@
           <label class="form-consent" for="data-consent"><input id="data-consent" name="consent" type="checkbox" required><span>Autorizo o uso dos dados informados para atendimento e confirmação deste agendamento.</span></label>
           <button class="button" type="submit" id="submit-btn">Solicitar agendamento</button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <div class="receipt-actions" id="receipt-actions" hidden>
+            <a class="button button-outline" id="receipt-download" href="#" download>Baixar comprovante PDF</a>
+            <a class="button" id="receipt-whatsapp" href="#" target="_blank" rel="noopener noreferrer">Enviar pelo WhatsApp</a>
+            <p class="receipt-notice">Este documento comprova apenas a solicitação. O horário depende de confirmação do salão.</p>
+          </div>
         </form>
       </div>
     </section>
@@ -367,24 +377,175 @@
     const now=new Date();now.setMinutes(now.getMinutes()-now.getTimezoneOffset());preferredDate.min=now.toISOString().slice(0,10);
     document.querySelectorAll("[data-service]").forEach(link=>link.addEventListener("click",()=>{const select=document.querySelector("#service");const value=link.dataset.service;if([...select.options].some(option=>option.value===value))select.value=value}));
 
+    function pdfTextHex(value){
+      const special={8364:128,8218:130,402:131,8222:132,8230:133,8224:134,8225:135,710:136,8240:137,352:138,8249:139,338:140,381:142,8216:145,8217:146,8220:147,8221:148,8226:149,8211:150,8212:151,732:152,8482:153,353:154,8250:155,339:156,382:158,376:159};
+      let hex="";
+      for(const char of String(value)){
+        const code=char.codePointAt(0);
+        const byte=code<=255?code:(special[code]??63);
+        hex+=byte.toString(16).padStart(2,"0");
+      }
+      return `<${hex.toUpperCase()}>`;
+    }
+
+    function buildPrebookingPdf(receipt){
+      const width=595,height=842,commands=[];
+      const color=(hex)=>hex.match(/[0-9a-f]{2}/gi).map(value=>(parseInt(value,16)/255).toFixed(3)).join(" ");
+      const rect=(x,y,w,h,fill)=>commands.push(`${color(fill)} rg ${x} ${y} ${w} ${h} re f`);
+      const line=(x1,y1,x2,y2,stroke)=>commands.push(`${color(stroke)} RG 0.7 w ${x1} ${y1} m ${x2} ${y2} l S`);
+      const text=(value,x,y,size,font="F1",fill="#302825")=>commands.push(`BT /${font} ${size} Tf ${color(fill)} rg ${x} ${y} Td ${pdfTextHex(value)} Tj ET`);
+      const wrap=(value,max=66)=>{
+        const words=String(value||"").split(/\s+/);const lines=[];let current="";
+        for(let word of words){
+          while(word.length>max){
+            if(current){lines.push(current);current=""}
+            lines.push(word.slice(0,max));word=word.slice(max);
+          }
+          const next=current?`${current} ${word}`:word;
+          if(next.length>max&&current){lines.push(current);current=word}else current=next;
+        }
+        if(current)lines.push(current);
+        return lines;
+      };
+      rect(0,0,width,height,"#FFF9FA");
+      rect(0,650,width,192,"#7E4650");
+      commands.push("1 0.78 0.81 RG 1.2 w 48 746 48 48 re S");
+      text("S",60,753,35,"F3","#F1CED4");
+      text("STUDIOS & SALÃO",115,778,15,"F2","#FFFFFF");
+      text("DE BELEZA SIMONE",115,757,13,"F2","#FFFFFF");
+      text("SIMONE BEAUTY EXPERIENCE",115,737,8,"F1","#F1CED4");
+      text("COMPROVANTE",48,697,10,"F2","#F1CED4");
+      text("PRÉ-AGENDAMENTO",48,668,25,"F3","#FFFFFF");
+      rect(408,683,139,27,"#F1CED4");
+      text("AGUARDANDO CONFIRMAÇÃO",416,693,7,"F2","#7E4650");
+      text("PROTOCOLO",48,616,8,"F2","#A65F69");
+      text(`#${receipt.protocol}`,48,592,20,"F2","#302825");
+      text("Data da solicitação",371,616,8,"F2","#A65F69");
+      text(receipt.createdAt,371,592,11,"F1","#302825");
+      line(48,569,547,569,"#EAD8DC");
+      text("DADOS DO ATENDIMENTO",48,542,9,"F2","#7E4650");
+
+      const row=(label,value,y)=>{
+        text(label.toUpperCase(),48,y,8,"F2","#8C777B");
+        const displayValue=value||"A combinar";
+        const fontSize=Math.min(13,455/(displayValue.length*.54));
+        text(displayValue,48,y-22,fontSize,"F2","#302825");
+      };
+      row("Cliente",receipt.name,508);
+      row("Telefone / WhatsApp",receipt.phone,452);
+      row("Serviço solicitado",receipt.service,396);
+      row("Data de preferência",receipt.date,340);
+      line(48,315,547,315,"#EAD8DC");
+
+      text("OBSERVAÇÕES",48,292,8,"F2","#8C777B");
+      const notes=receipt.details?wrap(receipt.details,110):["Nenhuma observação informada."];
+      const noteLineHeight=10;
+      notes.forEach((value,index)=>text(value,48,274-index*noteLineHeight,8,"F1","#302825"));
+
+      const noticeTop=Math.min(219,274-(notes.length-1)*noteLineHeight-18);
+      const noticeY=noticeTop-65;
+      rect(48,noticeY,499,65,"#F5E8EB");
+      text("IMPORTANTE",64,noticeY+44,8,"F2","#7E4650");
+      text("Este documento confirma o recebimento da sua solicitação, não o horário.",64,noticeY+26,9,"F2","#302825");
+      text("O salão confirmará disponibilidade e horário pelo WhatsApp.",64,noticeY+10,9,"F1","#302825");
+      const footerTitleY=Math.min(116,noticeY-38);
+      text("STUDIOS E SALÃO DE BELEZA SIMONE",48,footerTitleY,8,"F2","#7E4650");
+      text("Rua Antonio de Alencar, 213 · São Paulo, SP",48,footerTitleY-18,9,"F1","#756D69");
+      text("WhatsApp: (11) 98375-8528",48,footerTitleY-35,9,"F1","#756D69");
+      line(48,footerTitleY-54,547,footerTitleY-54,"#EAD8DC");
+      text("Guarde este comprovante para consultar os dados da sua solicitação.",48,footerTitleY-73,8,"F1","#8C777B");
+
+      const stream=commands.join("\n");
+      const objects=[
+        "<< /Type /Catalog /Pages 2 0 R >>",
+        "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> >> /Contents 7 0 R >>",
+        "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+        "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>",
+        "<< /Type /Font /Subtype /Type1 /BaseFont /Times-Italic /Encoding /WinAnsiEncoding >>",
+        `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`
+      ];
+      let pdf="%PDF-1.4\n",offsets=[0];
+      objects.forEach((object,index)=>{offsets.push(pdf.length);pdf+=`${index+1} 0 obj\n${object}\nendobj\n`});
+      const xrefOffset=pdf.length;
+      pdf+=`xref\n0 ${objects.length+1}\n0000000000 65535 f \n`;
+      offsets.slice(1).forEach(offset=>pdf+=`${String(offset).padStart(10,"0")} 00000 n \n`);
+      pdf+=`trailer\n<< /Size ${objects.length+1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
+      return new Blob([pdf],{type:"application/pdf"});
+    }
+
+    let receiptObjectUrl=null;
     document.querySelector("#booking-form").addEventListener("submit",async event=>{
       event.preventDefault();
       const form=event.currentTarget;
       if(!form.reportValidity())return;
       if(phone.value.replace(/\D/g,"").length<10){showAppToast("Informe um telefone válido.","error");phone.focus();return}
+      const receiptActions=document.querySelector("#receipt-actions");
+      const formStatus=document.querySelector("#form-status");
+      receiptActions.hidden=true;
+      formStatus.textContent="";
+      formStatus.style.color="";
+      if(receiptObjectUrl){URL.revokeObjectURL(receiptObjectUrl);receiptObjectUrl=null}
+      document.querySelector("#receipt-download").removeAttribute("href");
+      document.querySelector("#receipt-whatsapp").removeAttribute("href");
       const submit=document.querySelector("#submit-btn");submit.disabled=true;submit.textContent="Registrando...";
-      const data=new FormData(form),protocol=String(Date.now()).slice(-6);
+      const data=new FormData(form),createdAt=new Date();
+      const protocol=`SIM-${createdAt.toISOString().slice(2,10).replace(/-/g,"")}-${String(Math.floor(Math.random()*9000)+1000)}`;
       const name=data.get("name").trim(),phoneValue=data.get("phone").trim(),service=data.get("service"),dateValue=data.get("date"),details=data.get("details").trim();
-      let userId=null;const supabase=getSupabaseClient();
-      if(supabase){const {data:userData}=await supabase.auth.getUser();userId=userData?.user?.id||null}
-      const record={user_id:userId,nome:name,telefone:phoneValue,servico:service,data_preferencia:dateValue||null,observacoes:details||null,status:"Pendente",consentimento_lgpd:true,consentimento_em:new Date().toISOString()};
-      if(supabase){try{await supabase.from("agendamentos").insert([record])}catch(error){console.warn(error)}}else{try{const list=JSON.parse(localStorage.getItem("studio_local_appointments")||"[]");list.unshift({id:Date.now(),...record,criado_em:new Date().toISOString()});localStorage.setItem("studio_local_appointments",JSON.stringify(list))}catch(error){console.warn(error)}}
+      const supabase=getSupabaseClient();
+      try{
+        let userId=null;
+        if(supabase){
+          const {data:userData,error:userError}=await supabase.auth.getUser();
+          if(userError)throw userError;
+          userId=userData?.user?.id||null;
+        }
+        const record={user_id:userId,nome:name,telefone:phoneValue,servico:service,data_preferencia:dateValue||null,observacoes:details||null,status:"Pendente",consentimento_lgpd:true,consentimento_em:new Date().toISOString()};
+        if(supabase){
+          const {error}=await supabase.from("agendamentos").insert([record]);
+          if(error)throw error;
+        }else{
+          const list=JSON.parse(localStorage.getItem("studio_local_appointments")||"[]");
+          list.unshift({id:Date.now(),...record,criado_em:createdAt.toISOString()});
+          localStorage.setItem("studio_local_appointments",JSON.stringify(list));
+        }
+      }catch(error){
+        console.error("Falha ao registrar pre-agendamento:",error);
+        formStatus.textContent="Não foi possível registrar sua solicitação. Tente novamente ou fale com o salão pelo WhatsApp.";
+        formStatus.style.color="#9B303B";
+        submit.disabled=false;submit.textContent="Solicitar agendamento";
+        return;
+      }
       const dateText=dateValue?formatBrDate(dateValue):"A combinar";
       const message=`Olá Simone! Gostaria de solicitar um agendamento.\n\nProtocolo: #${protocol}\nNome: ${name}\nTelefone: ${phoneValue}\nServiço: ${service}\nData: ${dateText}${details?`\nObservações: ${details}`:""}`;
       const url=`https://wa.me/5511983758528?text=${encodeURIComponent(message)}`;
-      document.querySelector("#form-status").textContent="Solicitação registrada. Envie a mensagem no WhatsApp para concluir.";
-      showAppToast("Solicitação preparada com sucesso.","success");
-      submit.disabled=false;submit.textContent="Solicitar agendamento";
+      const downloadLink=document.querySelector("#receipt-download");
+      const whatsappLink=document.querySelector("#receipt-whatsapp");
+      const registrationStatus=supabase?"registrado no sistema do salão":"guardado neste dispositivo";
+      downloadLink.hidden=false;
+      whatsappLink.href=url;
+      receiptActions.hidden=false;
+      try{
+        const createdAtText=new Intl.DateTimeFormat("pt-BR",{dateStyle:"short",timeStyle:"short",timeZone:"America/Sao_Paulo"}).format(createdAt);
+        const pdf=buildPrebookingPdf({protocol,createdAt:createdAtText,name,phone:phoneValue,service,date:dateText,details});
+        receiptObjectUrl=URL.createObjectURL(pdf);
+        downloadLink.href=receiptObjectUrl;
+        downloadLink.download=`pre-agendamento-simone-${protocol.toLowerCase()}.pdf`;
+        downloadLink.click();
+        formStatus.textContent=`Pré-agendamento ${registrationStatus}. Seu comprovante PDF está pronto para baixar; confirme o pedido pelo WhatsApp.`;
+        formStatus.style.color="";
+        showAppToast("Comprovante PDF gerado com sucesso.","success");
+      }catch(error){
+        console.error("Solicitação registrada, mas não foi possível gerar o comprovante PDF:",error);
+        formStatus.textContent=receiptObjectUrl
+          ?`Pré-agendamento ${registrationStatus}. O download automático falhou; use o botão do comprovante ou confirme pelo WhatsApp.`
+          :`Pré-agendamento ${registrationStatus}. Não foi possível gerar o PDF; você ainda pode concluir pelo WhatsApp.`;
+        formStatus.style.color="#9B303B";
+        if(!receiptObjectUrl)downloadLink.hidden=true;
+        showAppToast("Não foi possível gerar o comprovante PDF.","error");
+      }finally{
+        submit.disabled=false;submit.textContent="Solicitar agendamento";
+      }
       window.open(url,"_blank","noopener,noreferrer");
     });
   </script>

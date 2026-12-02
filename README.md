@@ -7,7 +7,7 @@
 ## 🌟 Páginas e Funcionalidades
 
 - **`index.html` — Início & Agendamento Rápido**:
-  - Hero imersivo, atalhos rápidos do app, menu em destaque, diferenciais, depoimentos, FAQ e formulário de agendamento com **Bottom Sheet de Confirmação** (sem bloqueio de pop-up no celular).
+  - Experiência visual premium, catálogo de serviços, galeria, menu responsivo e formulário de pré-agendamento. Após registrar a solicitação, o cliente pode baixar um comprovante PDF com protocolo e continuar pelo WhatsApp.
 - **`servicos.html` — Serviços & Monte seu Combo**:
   - Catálogo pesquisável com filtros por categoria, duração estimada e bandeja flutuante para combinar vários serviços em 1 clique.
 - **`galeria.html` — Galeria & Antes/Depois**:

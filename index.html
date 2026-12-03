@@ -195,10 +195,10 @@
         <a href="#contato">Contato</a>
         <a class="button" href="#agendamento">Agendar horário</a>
       </div>
-      <button class="menu-button" id="menu-button" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <button class="menu-button" id="mobile-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-drawer">☰</button>
     </nav>
   </header>
-  <div class="mobile-drawer" id="mobile-drawer">
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
     <div class="drawer-backdrop" id="drawer-backdrop"></div>
     <nav class="drawer-panel" aria-label="Menu mobile">
       <div class="drawer-head"><img src="assets/images/logo-simone-vinho.png" srcset="assets/images/logo-simone-vinho-450.png 450w, assets/images/logo-simone-vinho.png 900w" sizes="210px" width="900" height="193" alt="Logo Studios Simone" style="width:210px;height:auto"><button type="button" id="drawer-close" aria-label="Fechar menu">×</button></div>
@@ -363,7 +363,7 @@
     const header=document.querySelector("#main-header");
     const brandLogo=document.querySelector("#brand-logo");
     function updateHeader(){
-      const scrolled=scrollY>80;
+      const scrolled=scrollY>36;
       header.classList.toggle("scrolled",scrolled);
       const logoName=scrolled?"logo-simone-vinho":"logo-simone-branco";
       brandLogo.src=`assets/images/${logoName}.png`;
@@ -371,16 +371,28 @@
     }
     updateHeader();
     addEventListener("scroll",updateHeader,{passive:true});
-    const drawer=document.querySelector("#mobile-drawer"),menu=document.querySelector("#menu-button");
-    function setDrawer(open){drawer.classList.toggle("open",open);menu.setAttribute("aria-expanded",String(open));document.body.style.overflow=open?"hidden":""}
-    menu.addEventListener("click",()=>setDrawer(!drawer.classList.contains("open")));
-    document.querySelector("#drawer-close").addEventListener("click",()=>setDrawer(false));
-    document.querySelector("#drawer-backdrop").addEventListener("click",()=>setDrawer(false));
-    drawer.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setDrawer(false)));
     const phone=document.querySelector("#customer-phone"),preferredDate=document.querySelector("#preferred-date");
     phone.addEventListener("input",e=>e.target.value=applyPhoneMask(e.target.value));
     const now=new Date();now.setMinutes(now.getMinutes()-now.getTimezoneOffset());preferredDate.min=now.toISOString().slice(0,10);
     document.querySelectorAll("[data-service]").forEach(link=>link.addEventListener("click",()=>{const select=document.querySelector("#service");const value=link.dataset.service;if([...select.options].some(option=>option.value===value))select.value=value}));
+    const bookingParams=new URLSearchParams(window.location.search);
+    const serviceAliases={
+      "Cabelos":"Estética capilar",
+      "Coloração":"Estética capilar",
+      "Cortes":"Estética capilar",
+      "Unhas":"Unhas (manicure/pedicure)",
+      "Tratamentos Capilares":"Estética capilar"
+    };
+    const requestedService=bookingParams.get("servico");
+    const serviceSelect=document.querySelector("#service");
+    const serviceValue=serviceAliases[requestedService]||requestedService;
+    if(serviceValue&&[...serviceSelect.options].some(option=>option.value===serviceValue))serviceSelect.value=serviceValue;
+    const comboDetails=sessionStorage.getItem("studio_combo_details")||"";
+    const requestedNotes=bookingParams.get("obs")||"";
+    if(comboDetails&&!requestedService&&[...serviceSelect.options].some(option=>option.value==="Combo Personalizado"))serviceSelect.value="Combo Personalizado";
+    const bookingNotes=[comboDetails,requestedNotes].filter(Boolean).join("\n\n").slice(0,350);
+    if(bookingNotes)document.querySelector("#details").value=bookingNotes;
+    if(comboDetails)sessionStorage.removeItem("studio_combo_details");
 
     function pdfTextHex(value){
       const special={8364:128,8218:130,402:131,8222:132,8230:133,8224:134,8225:135,710:136,8240:137,352:138,8249:139,338:140,381:142,8216:145,8217:146,8220:147,8221:148,8226:149,8211:150,8212:151,732:152,8482:153,353:154,8250:155,339:156,382:158,376:159};

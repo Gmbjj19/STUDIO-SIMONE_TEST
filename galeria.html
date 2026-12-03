@@ -356,7 +356,7 @@
           <span class="status-text">Verificando...</span>
         </div>
         <a class="btn btn-primary btn-sm" href="index.html#agendamento">Agendar</a>
-        <button class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menu" aria-expanded="false">
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-drawer">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -365,7 +365,7 @@
 
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
     <div class="mobile-drawer-backdrop" id="drawer-backdrop"></div>
-    <div class="mobile-drawer-panel" role="dialog" aria-label="Menu de navegação">
+    <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Menu de navegação">
       <div class="drawer-header">
         <strong style="font-family: var(--font-serif); font-size: 20px; color: var(--olive-dark);">Studio Simone</strong>
         <button class="drawer-close" id="drawer-close" aria-label="Fechar menu">✕</button>
@@ -388,7 +388,7 @@
           <span>Galeria & Resultados</span>
         </div>
         <h1>Inspiração & <em>Acabamento Impecável</em></h1>
-        <p>Conheça o padrão de cuidado do Studio Simone em cada especialidade. Toque em qualquer cartão para ampliar e solicitar o mesmo protocolo.</p>
+        <p>Explore referências visuais de cuidados e do espaço. Os cartões e a comparação abaixo são composições ilustrativas, não fotografias de atendimentos ou resultados reais.</p>
       </div>
     </section>
 
@@ -403,15 +403,14 @@
 
       <div class="gallery-grid" id="gallery-grid"></div>
 
-      <!-- Interactive Before & After -->
       <div class="compare-section reveal">
         <div>
-          <span class="section-eyebrow">Simulador Interativo</span>
+          <span class="section-eyebrow">Visualização ilustrativa</span>
           <h2 style="font-family: var(--font-serif); font-size: clamp(28px, 3.5vw, 40px); line-height: 1.15; margin-bottom: 12px; color: var(--olive-dark);">
-            Transformação Capilar Simone
+            Uma ideia de cuidado capilar
           </h2>
           <p style="color: var(--muted); font-size: 14.5px; margin-bottom: 20px;">
-            Arraste o controle deslizante ao lado para comparar a diferença de um tratamento de nutrição e reconstrução profunda realizado no studio.
+            Use o controle para explorar uma composição conceitual. O resultado de qualquer serviço depende de avaliação profissional e das características de cada cabelo.
           </p>
           <a href="index.html?servico=Est%C3%A9tica%20capilar&obs=Quero%20fazer%20tratamento%20de%20reconstru%C3%A7%C3%A3o%20e%20brilho#agendamento" class="btn btn-primary btn-sm">
             Agendar Tratamento Capilar →
@@ -420,13 +419,13 @@
 
         <div class="compare-box" id="compare-box">
           <div class="compare-layer layer-before">
-            <span class="compare-tag">Antes do Ritual</span>
+            <span class="compare-tag">Referência inicial</span>
             <strong style="font-family: var(--font-serif); font-size: 26px; margin-bottom: 6px;">Fios Opacos & Porosos</strong>
             <span style="font-size: 13px; max-width: 260px;">Pontas ressecadas pelo calor térmico, frizz acentuado e falta de elasticidade.</span>
           </div>
 
           <div class="compare-layer layer-after" id="layer-after">
-            <span class="compare-tag">Pós Studio Simone</span>
+            <span class="compare-tag">Possibilidade ilustrativa</span>
             <strong style="font-family: var(--font-serif); font-size: 26px; color: var(--gold-light); margin-bottom: 6px;">Brilho Espelhado & Seda</strong>
             <span style="font-size: 13px; max-width: 260px; color: rgba(255,255,255,0.88);">Cutículas seladas, movimento leve, maciez duradoura e toque aveludado.</span>
           </div>
@@ -441,7 +440,7 @@
   </main>
 
   <!-- Lightbox Modal -->
-  <div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizador da galeria">
+  <div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" aria-describedby="lb-desc" aria-hidden="true">
     <div class="lightbox-card">
       <div class="gallery-art" id="lb-art" style="aspect-ratio: 16/10;">
         <div class="art-icon" id="lb-icon">✨</div>
@@ -575,6 +574,7 @@
 
     const grid = document.querySelector("#gallery-grid");
     const lightbox = document.querySelector("#lightbox");
+    let previousGalleryFocus = null;
 
     function renderGallery() {
       filteredItems = GALLERY_ITEMS.filter((i) => activeGalleryCat === "todos" || i.cat === activeGalleryCat);
@@ -596,14 +596,19 @@
 
     function openLightbox(idx) {
       currentIndex = idx;
+      previousGalleryFocus = document.activeElement;
       updateLightbox();
       lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
+      document.querySelector("#lb-close").focus();
     }
 
     function closeLightbox() {
       lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
+      previousGalleryFocus?.focus();
     }
 
     function updateLightbox() {
@@ -638,6 +643,18 @@
       if (e.key === "Escape") closeLightbox();
       if (e.key === "ArrowLeft") document.querySelector("#lb-prev").click();
       if (e.key === "ArrowRight") document.querySelector("#lb-next").click();
+      if (e.key === "Tab") {
+        const focusable = [...lightbox.querySelectorAll('a[href], button:not([disabled])')];
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     });
 
     document.querySelectorAll("#gallery-filters .chip-btn").forEach((btn) => {

@@ -206,7 +206,7 @@
           <span class="status-text">Verificando...</span>
         </div>
         <a class="btn btn-primary btn-sm" href="index.html#agendamento">Agendar</a>
-        <button class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menu" aria-expanded="false">
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-drawer">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -215,7 +215,7 @@
 
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
     <div class="mobile-drawer-backdrop" id="drawer-backdrop"></div>
-    <div class="mobile-drawer-panel" role="dialog" aria-label="Menu de navegação">
+    <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Menu de navegação">
       <div class="drawer-header">
         <strong style="font-family: var(--font-serif); font-size: 20px; color: var(--olive-dark);">Studio Simone</strong>
         <button class="drawer-close" id="drawer-close" aria-label="Fechar menu">✕</button>
@@ -370,15 +370,16 @@
 
   <script src="assets/js/app.js"></script>
   <script>
-    // Highlight current day in São Paulo timezone
-    try {
-      const spNow = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
-      const todayDay = String(spNow.getDay());
-      document.querySelectorAll("#hours-list li").forEach((li) => {
-        const days = (li.dataset.days || "").split(",");
-        if (days.includes(todayDay)) li.classList.add("today");
-      });
-    } catch (e) {}
+    const weekdayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const weekdayToday = new Intl.DateTimeFormat("en-US", {
+      weekday: "short",
+      timeZone: "America/Sao_Paulo"
+    }).format(new Date());
+    const todayDay = String(weekdayNames.indexOf(weekdayToday));
+    document.querySelectorAll("#hours-list li").forEach((li) => {
+      const days = (li.dataset.days || "").split(",");
+      if (days.includes(todayDay)) li.classList.add("today");
+    });
 
     document.querySelector("#copy-address-btn").addEventListener("click", async () => {
       const address = "Rua Antonio de Alencar, 213, São Paulo - SP";

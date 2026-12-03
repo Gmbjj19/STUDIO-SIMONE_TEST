@@ -829,8 +829,25 @@
     (async () => {
       const client = getSupabaseClient();
       if (!client) return;
-      const { data } = await client.auth.getSession();
-      if (data?.session) showDashboard();
+      try {
+        const { data, error } = await client.auth.getSession();
+        if (error) throw error;
+        if (!data?.session) return;
+        await requireAdminAccess(client);
+        showDashboard();
+      } catch (error) {
+        console.error("Falha ao restaurar acesso administrativo:", error);
+        authError.textContent = error.message === "ADMIN_ACCESS_DENIED"
+          ? "Esta conta não tem autorização para acessar o painel."
+          : "Não foi possível validar as permissões desta conta. Tente entrar novamente.";
+        authError.style.display = "block";
+        try {
+          const { error: signOutError } = await client.auth.signOut();
+          if (signOutError) console.error("Falha ao encerrar sessão sem autorização:", signOutError);
+        } catch (signOutError) {
+          console.error("Falha ao encerrar sessão sem autorização:", signOutError);
+        }
+      }
     })();
 
     btnLogin.addEventListener("click", handleLogin);
@@ -851,23 +868,56 @@
         return;
       }
       btnLogin.disabled = true;
-      const { error } = await client.auth.signInWithPassword({
-        email: adminEmail.value.trim(),
-        password: adminPass.value
-      });
-      btnLogin.disabled = false;
-      if (error) {
-        authError.textContent = "Não foi possível validar esta conta.";
+      try {
+        const { error } = await client.auth.signInWithPassword({
+          email: adminEmail.value.trim(),
+          password: adminPass.value
+        });
+        if (error) {
+          authError.textContent = "Não foi possível validar esta conta.";
+          authError.style.display = "block";
+          return;
+        }
+        await requireAdminAccess(client);
+        authError.style.display = "none";
+        showDashboard();
+      } catch (accessError) {
+        try {
+          const { error: signOutError } = await client.auth.signOut();
+          if (signOutError) console.error("Falha ao encerrar sessão sem autorização:", signOutError);
+        } catch (signOutError) {
+          console.error("Falha ao encerrar sessão sem autorização:", signOutError);
+        }
+        console.error("Falha ao validar acesso administrativo:", accessError);
+        authError.textContent = accessError.message === "ADMIN_ACCESS_DENIED"
+          ? "Esta conta não tem autorização para acessar o painel."
+          : "Não foi possível verificar as permissões desta conta.";
         authError.style.display = "block";
-        return;
+      } finally {
+        btnLogin.disabled = false;
       }
-      authError.style.display = "none";
-      showDashboard();
+    }
+
+    async function requireAdminAccess(client) {
+      const { data: isAdmin, error } = await client.rpc("is_admin_autorizado");
+      if (error) throw error;
+      if (!isAdmin) throw new Error("ADMIN_ACCESS_DENIED");
     }
 
     btnLogout.addEventListener("click", async () => {
       const client = getSupabaseClient();
-      if (client) await client.auth.signOut();
+      if (!client) {
+        showAppToast("Não foi possível conectar para encerrar a sessão.", "error");
+        return;
+      }
+      try {
+        const { error } = await client.auth.signOut();
+        if (error) throw error;
+      } catch (error) {
+        console.error("Falha ao encerrar sessão administrativa:", error);
+        showAppToast("Não foi possível encerrar a sessão. Tente novamente.", "error");
+        return;
+      }
       window.location.reload();
     });
 
@@ -907,57 +957,53 @@
       appointmentsMobile.innerHTML = `<div style="text-align:center; padding: 28px; color: var(--muted);">Carregando...</div>`;
 
       const client = getSupabaseClient();
-      let data = [];
-
-      if (client) {
-        try {
-          const { data: dbData, error } = await client
-            .from("agendamentos")
-            .select("*")
-            .order("criado_em", { ascending: false });
-
-          if (error) throw error;
-          data = dbData || [];
-        } catch (err) {
-          console.warn("Erro ao buscar no Supabase, usando backup local:", err);
-          data = getLocalAppointments();
-        }
-      } else {
-        data = getLocalAppointments();
+      if (!client) {
+        appointmentsTbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 36px; color: var(--muted);">Conexão com o sistema indisponível. Recarregue a página.</td></tr>`;
+        appointmentsMobile.innerHTML = `<div style="text-align:center; padding: 28px; color: var(--muted);">Conexão com o sistema indisponível.</div>`;
+        showAppToast("Não foi possível conectar ao sistema de agendamentos.", "error");
+        return false;
       }
 
-      appointmentsList = data;
-      renderAll();
-      updateStats();
-    }
-
-    function getLocalAppointments() {
       try {
-        return JSON.parse(localStorage.getItem("studio_local_appointments") || "[]");
-      } catch (e) {
-        return [];
+        const { data, error } = await client
+          .from("agendamentos")
+          .select("*")
+          .order("criado_em", { ascending: false });
+        if (error) throw error;
+        appointmentsList = data || [];
+        renderAll();
+        updateStats();
+        return true;
+      } catch (error) {
+        console.error("Falha ao carregar agendamentos:", error);
+        appointmentsTbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 36px; color: var(--muted);">Não foi possível carregar os agendamentos. Tente atualizar a lista.</td></tr>`;
+        appointmentsMobile.innerHTML = `<div style="text-align:center; padding: 28px; color: var(--muted);">Não foi possível carregar os agendamentos.</div>`;
+        showAppToast("Falha ao carregar os agendamentos. Os dados locais não foram usados como substitutos.", "error");
+        return false;
       }
     }
 
     async function updateAppointmentStatus(id, newStatus) {
       const client = getSupabaseClient();
-      if (client) {
-        const { error } = await client.from("agendamentos").update({ status: newStatus }).eq("id", id);
-        if (error) {
-          showAppToast("Aviso Supabase: " + error.message, "error");
-        }
+      if (!client) {
+        showAppToast("Não foi possível conectar ao sistema para atualizar o status.", "error");
+        renderAll();
+        return;
+      }
+      try {
+        const { data, error } = await client.from("agendamentos")
+          .update({ status: newStatus }).eq("id", id).select("id").maybeSingle();
+        if (error) throw error;
+        if (!data) throw new Error("Nenhum agendamento foi atualizado.");
+      } catch (error) {
+        console.error("Falha ao atualizar status do agendamento:", error);
+        showAppToast("Não foi possível atualizar o status. Tente novamente.", "error");
+        renderAll();
+        return;
       }
 
       const item = appointmentsList.find((a) => a.id == id);
       if (item) item.status = newStatus;
-
-      const local = getLocalAppointments();
-      const localItem = local.find((a) => a.id == id);
-      if (localItem) {
-        localItem.status = newStatus;
-        localStorage.setItem("studio_local_appointments", JSON.stringify(local));
-      }
-
       showAppToast(`Status atualizado para "${newStatus}"`, "success", 2200);
       renderAll();
       updateStats();
@@ -983,19 +1029,22 @@
       if (!activeDetailId) return;
       const obsVal = document.querySelector("#detail-obs").value.trim();
       const client = getSupabaseClient();
-      if (client) {
-        const { error } = await client.from("agendamentos").update({ observacoes: obsVal || null }).eq("id", activeDetailId);
-        if (error) showAppToast("Erro ao salvar nota: " + error.message, "error");
+      if (!client) {
+        showAppToast("Não foi possível conectar ao sistema para salvar a observação.", "error");
+        return;
       }
-
+      try {
+        const { data, error } = await client.from("agendamentos").update({ observacoes: obsVal || null })
+          .eq("id", activeDetailId).select("id").maybeSingle();
+        if (error) throw error;
+        if (!data) throw new Error("Nenhum agendamento foi atualizado.");
+      } catch (error) {
+        console.error("Falha ao salvar observação do agendamento:", error);
+        showAppToast("Não foi possível salvar a observação. Tente novamente.", "error");
+        return;
+      }
       const item = appointmentsList.find((a) => a.id == activeDetailId);
       if (item) item.observacoes = obsVal;
-      const local = getLocalAppointments();
-      const localItem = local.find((a) => a.id == activeDetailId);
-      if (localItem) {
-        localItem.observacoes = obsVal;
-        localStorage.setItem("studio_local_appointments", JSON.stringify(local));
-      }
 
       detailModal.classList.remove("open");
       showAppToast("Observação atualizada!", "success");
@@ -1019,16 +1068,26 @@
       deleteModal.classList.remove("open");
 
       const client = getSupabaseClient();
-      if (client) {
-        const { error } = await client.from("agendamentos").delete().eq("id", id);
-        if (error) showAppToast("Aviso Supabase: " + error.message, "error");
+      if (!client) {
+        showAppToast("Não foi possível conectar ao sistema para excluir o agendamento.", "error");
+        return;
+      }
+      try {
+        const { data, error } = await client.from("agendamentos")
+          .delete().eq("id", id).select("id").maybeSingle();
+        if (error) throw error;
+        if (!data) throw new Error("Nenhum agendamento foi excluído.");
+      } catch (error) {
+        console.error("Falha ao excluir agendamento:", error);
+        showAppToast("Não foi possível excluir o agendamento. Tente novamente.", "error");
+        pendingDeleteId = null;
+        return;
       }
 
       appointmentsList = appointmentsList.filter((a) => a.id != id);
-      const local = getLocalAppointments().filter((a) => a.id != id);
-      localStorage.setItem("studio_local_appointments", JSON.stringify(local));
+      pendingDeleteId = null;
 
-      showAppToast("Agendamento excluído.", "info");
+      showAppToast("Agendamento excluído.", "success");
       renderAll();
       updateStats();
     });
@@ -1048,39 +1107,35 @@
       const data_preferencia = document.querySelector("#new-date").value || null;
       const observacoes = document.querySelector("#new-obs").value.trim() || null;
 
-      let record = {
-        id: Date.now(),
-        nome,
-        telefone,
-        servico,
-        data_preferencia,
-        observacoes,
-        status: "Confirmado",
-        criado_em: new Date().toISOString()
-      };
-
       const client = getSupabaseClient();
-      if (client) {
-        const { data, error } = await client.from("agendamentos").insert([{
+      if (!client) {
+        showAppToast("Não foi possível conectar ao sistema para criar o agendamento.", "error");
+        return;
+      }
+      const submitButton = e.currentTarget.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+      try {
+        const { data, error } = await client.from("agendamentos").insert({
           nome, telefone, servico, data_preferencia, observacoes, status: "Confirmado",
           consentimento_lgpd: true,
           consentimento_em: new Date().toISOString()
-        }]).select();
-        if (error) {
-          showAppToast("Salvo localmente (Supabase: " + error.message + ")", "error");
-        } else if (data && data[0]) {
-          record = data[0];
-        }
+        }).select("*").single();
+        if (error) throw error;
+        if (!data) throw new Error("O sistema não retornou o agendamento criado.");
+        appointmentsList.unshift(data);
+      } catch (error) {
+        console.error("Falha ao criar agendamento manual:", error);
+        showAppToast("Não foi possível criar o agendamento. Os dados não foram salvos localmente.", "error");
+        submitButton.disabled = false;
+        return;
       }
-
-      const local = getLocalAppointments();
-      local.unshift(record);
-      localStorage.setItem("studio_local_appointments", JSON.stringify(local));
+      submitButton.disabled = false;
 
       e.target.reset();
       newModal.classList.remove("open");
       showAppToast("Agendamento adicionado com sucesso!", "success");
-      loadAppointments();
+      renderAll();
+      updateStats();
     });
 
     function getFilteredList() {
@@ -1410,16 +1465,30 @@
     });
 
     searchInput.addEventListener("input", renderAll);
-    document.querySelector("#btn-refresh").addEventListener("click", () => {
-      loadAppointments();
-      showAppToast("Lista atualizada!", "info", 1800);
+    document.querySelector("#btn-refresh").addEventListener("click", async () => {
+      const loaded = await loadAppointments();
+      if (loaded) showAppToast("Lista atualizada.", "success", 1800);
     });
 
     document.querySelector("#btn-export-csv").addEventListener("click", () => {
       if (appointmentsList.length === 0) return showAppToast("Nenhum dado para exportar.", "error");
+      const csvField = (value) => {
+        const text = value == null ? "" : String(value);
+        const spreadsheetSafe = /^[\u0000-\u0020]*[=+\-@]/.test(text) ? `'${text}` : text;
+        return `"${spreadsheetSafe.replace(/"/g, '""')}"`;
+      };
       let csv = "ID;Criado Em;Cliente;Telefone;Servico;Data Preferencia;Observacoes;Status\n";
       appointmentsList.forEach((a) => {
-        csv += `"${a.id}";"${a.criado_em}";"${a.nome}";"${a.telefone}";"${a.servico}";"${a.data_preferencia || ""}";"${(a.observacoes || "").replace(/"/g, '""')}";"${a.status}"\n`;
+        csv += [
+          a.id,
+          a.criado_em,
+          a.nome,
+          a.telefone,
+          a.servico,
+          a.data_preferencia,
+          a.observacoes,
+          a.status
+        ].map(csvField).join(";") + "\n";
       });
       const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);

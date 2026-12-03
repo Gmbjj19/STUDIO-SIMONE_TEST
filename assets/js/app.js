@@ -45,8 +45,17 @@ function initMobileDrawer() {
 
   const setDrawer = (open) => {
     drawer.classList.toggle("open", open);
+    drawer.setAttribute("aria-hidden", String(!open));
     mobileToggle.setAttribute("aria-expanded", String(open));
     document.body.style.overflow = open ? "hidden" : "";
+    if (open) {
+      const focusTarget = drawerClose || drawer.querySelector('a[href], button:not([disabled])');
+      window.requestAnimationFrame(() => {
+        if (drawer.classList.contains("open")) focusTarget?.focus();
+      });
+    } else {
+      mobileToggle.focus();
+    }
   };
 
   mobileToggle.addEventListener("click", () => {
@@ -62,8 +71,24 @@ function initMobileDrawer() {
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && drawer.classList.contains("open")) {
+    if (!drawer.classList.contains("open")) return;
+    if (e.key === "Escape") {
       setDrawer(false);
+      return;
+    }
+    if (e.key === "Tab") {
+      const focusable = [...drawer.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+        .filter((element) => element.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
 }
@@ -102,11 +127,48 @@ function initStudioStatus() {
   const pills = document.querySelectorAll("[data-studio-status]");
   if (!pills.length) return;
 
-  pills.forEach((pill) => {
-    const textEl = pill.querySelector(".status-text");
-    pill.classList.add("closed");
-    if (textEl) textEl.textContent = "Horário sob consulta";
-  });
+  const schedule = {
+    2: { opens: 9 * 60, closes: 19 * 60, closeText: "19:00" },
+    3: { opens: 9 * 60, closes: 19 * 60, closeText: "19:00" },
+    4: { opens: 9 * 60, closes: 19 * 60, closeText: "19:00" },
+    5: { opens: 9 * 60, closes: 19 * 60, closeText: "19:00" },
+    6: { opens: 9 * 60, closes: 18 * 60, closeText: "18:00" }
+  };
+  const weekdayNumbers = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+
+  const updateStatus = () => {
+    const now = new Date();
+    const parts = new Intl.DateTimeFormat("en-US", {
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+      timeZone: "America/Sao_Paulo"
+    }).formatToParts(now);
+    const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+    const day = weekdayNumbers[values.weekday];
+    const currentMinutes = Number(values.hour) * 60 + Number(values.minute);
+    const hours = schedule[day];
+    const isOpen = Boolean(hours && currentMinutes >= hours.opens && currentMinutes < hours.closes);
+    const label = isOpen
+      ? `Aberto agora · até ${hours.closeText}`
+      : hours && currentMinutes < hours.opens
+        ? `Fechado · abre às ${String(Math.floor(hours.opens / 60)).padStart(2, "0")}:00`
+        : hours
+          ? "Fechado · consulte os próximos horários"
+          : "Horário sob consulta";
+
+    pills.forEach((pill) => {
+      const textEl = pill.querySelector(".status-text");
+      pill.classList.toggle("closed", !isOpen);
+      pill.classList.toggle("open", isOpen);
+      if (textEl) textEl.textContent = label;
+      pill.setAttribute("aria-label", label);
+    });
+  };
+
+  updateStatus();
+  window.setInterval(updateStatus, 60_000);
 }
 
 // 5. Highlight Active Navigation (Desktop + Bottom App Tab Bar)
@@ -184,7 +246,9 @@ function escapeHtmlSafe(text) {
 // 8. PWA Service Worker & Install Prompt
 function registerServiceWorker() {
   if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")) {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+    navigator.serviceWorker.register("./sw.js").catch((error) => {
+      console.warn("Não foi possível registrar o service worker:", error);
+    });
   }
 
   let deferredPrompt = null;

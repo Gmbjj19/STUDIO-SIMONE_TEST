@@ -436,7 +436,7 @@
     .status-badge[data-status="Pendente"]{background:#fff3df;color:#aa772b}
     .status-badge[data-status="Confirmado"]{background:#e9f4ec;color:#4f8562}
     .status-badge[data-status="Atendido"]{background:#f0eafa;color:#835c9e}
-    .status-badge[data-status="Cancelado"]{background:#fae8e9;color:#b75b63}
+    .status-badge[data-status="Cancelado"],.status-badge[data-status="Não compareceu"]{background:#fae8e9;color:#b75b63}
     .empty-state{display:grid;place-items:center;min-height:112px;padding:15px;color:#97888c;font-size:9px;text-align:center}
     .client-row{display:flex;align-items:center;gap:9px;padding:5px 0 9px;border-bottom:1px solid #f4eaec}
     .client-avatar{width:30px;height:30px;display:grid;place-items:center;flex:0 0 auto;border-radius:50%;background:#f4dfe3;color:#985765;font-family:var(--font-serif);font-size:14px}
@@ -532,6 +532,98 @@
       .mobile-cards-list{display:grid;padding:12px}
       .apt-mobile-card{padding:13px;border-color:#f0e2e4;background:#fff}
     }
+    [hidden]{display:none!important}
+    .appointments-heading-actions{display:flex;align-items:center;gap:10px}
+    .view-toggle,.calendar-mode-switch{display:inline-flex;gap:3px;padding:3px;border:1px solid #efdee1;border-radius:12px;background:#fff}
+    .view-toggle-button,.calendar-mode-button{min-height:32px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:#816e73;font:600 10px var(--font-sans);cursor:pointer}
+    .view-toggle-button.active,.calendar-mode-button.active{background:#854955;color:#fff;box-shadow:0 3px 9px rgba(100,48,59,.16)}
+    .calendar-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:-1px 0 13px}
+    .calendar-summary-card{display:flex;align-items:center;gap:10px;min-width:0;min-height:65px;padding:10px 13px;border:1px solid #f0e2e4;border-radius:14px;background:#fff;box-shadow:0 4px 14px rgba(84,42,52,.035)}
+    .calendar-summary-icon{width:32px;height:32px;display:grid;place-items:center;flex:0 0 auto;border-radius:50%;background:#f8e8ea;color:#a85c69;font-size:15px}
+    .calendar-summary-icon.confirmed{background:#e8f3eb;color:#538667}.calendar-summary-icon.pending{background:#fff3df;color:#bc8534}.calendar-summary-icon.cancelled{background:#fbe9e9;color:#bd5e65}
+    .calendar-summary-card small,.calendar-summary-card strong{display:block}
+    .calendar-summary-card small{color:#8a7b7f;font-size:8px;line-height:1.35}
+    .calendar-summary-card strong{margin-top:3px;color:#3e3034;font-size:17px}
+    .filter-select-label{display:grid;gap:3px;color:#8a7b7f;font-size:8px;font-weight:600}
+    .filter-select-label select{min-height:32px;max-width:170px;padding:0 9px;border:1px solid #efdee1;border-radius:9px;background:#fff;color:#5b444b;font:500 9px var(--font-sans)}
+    .calendar-view{padding:16px}
+    .calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px}
+    .calendar-date-navigation{display:flex;align-items:center;gap:9px;min-width:0}
+    .calendar-date-navigation h3{min-width:180px;margin:0;color:#422b31;font-family:var(--font-serif);font-size:22px;font-weight:600;text-align:center}
+    .calendar-nav-button,.calendar-today-button{width:32px;height:32px;border:1px solid #efdee1;border-radius:10px;background:#fff;color:#824854;font-size:18px;cursor:pointer}
+    .calendar-today-button{width:auto;padding:0 11px;font-size:9px;font-weight:700}
+    .calendar-guidance{margin:0 0 13px;color:#918186;font-size:9px}
+    .calendar-viewport{overflow-x:auto;border:1px solid #f0e2e4;border-radius:12px;background:#fff}
+    .calendar-weekday-row,.calendar-month-grid{display:grid;grid-template-columns:repeat(7,minmax(92px,1fr));min-width:690px}
+    .calendar-weekday-row{border-bottom:1px solid #f0e2e4;background:#fcf7f8}
+    .calendar-weekday{padding:9px 5px;color:#76666b;font-size:9px;font-weight:700;text-align:center}
+    .calendar-month-grid{grid-auto-rows:minmax(104px,auto)}
+    .calendar-day-cell{min-width:0;padding:7px;border-right:1px solid #f2e8ea;border-bottom:1px solid #f2e8ea;background:#fff}
+    .calendar-day-cell.outside-month{background:#fcfafb}
+    .calendar-day-cell.is-today{background:#fff8f8}
+    .calendar-day-heading{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:5px}
+    .calendar-day-number{width:25px;height:25px;border:0;border-radius:50%;background:transparent;color:#5b444b;font:600 10px var(--font-sans);cursor:pointer}
+    .calendar-day-cell.is-today .calendar-day-number{background:#874955;color:#fff}
+    .calendar-day-count{color:#a18d93;font-size:8px}
+    .calendar-add-button{width:22px;height:22px;border:1px solid #f0e2e4;border-radius:7px;background:#fff;color:#995965;font-size:14px;cursor:pointer}
+    .calendar-event{display:grid;gap:2px;width:100%;padding:5px 6px;border:0;border-left:3px solid #b9858e;border-radius:5px;background:#f9edef;color:#5d3d45;text-align:left;cursor:pointer}
+    .calendar-event[data-status="Confirmado"]{border-left-color:#5d9870;background:#edf6ef}
+    .calendar-event[data-status="Pendente"]{border-left-color:#d3a34d;background:#fff6e8}
+    .calendar-event[data-status="Atendido"]{border-left-color:#9673ad;background:#f4eff8}
+    .calendar-event[data-status="Cancelado"],.calendar-event[data-status="Não compareceu"]{border-left-color:#c96e70;background:#fff0f0}
+    .calendar-event-time{font-size:7px;font-weight:700}
+    .calendar-event-name{overflow:hidden;font-size:8px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+    .calendar-event-service{overflow:hidden;color:#806d72;font-size:7px;text-overflow:ellipsis;white-space:nowrap}
+    .calendar-more-events{color:#906f77;font-size:7px;text-align:center}
+    .calendar-week-grid{display:grid;grid-template-columns:repeat(7,minmax(116px,1fr));min-width:850px}
+    .calendar-week-column{min-height:310px;border-right:1px solid #f2e8ea}
+    .calendar-week-column:last-child{border-right:0}
+    .calendar-week-heading{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:9px 7px;border-bottom:1px solid #f2e8ea;background:#fcf7f8}
+    .calendar-week-heading button{border:0;background:transparent;color:#5d444b;font:600 9px var(--font-sans);cursor:pointer}
+    .calendar-week-heading small{color:#9a878d;font-size:8px}
+    .calendar-week-events{display:grid;align-content:start;gap:7px;padding:7px}
+    .calendar-week-events .calendar-event{padding:7px}
+    .calendar-week-events .calendar-event-name{font-size:9px}
+    .calendar-day-agenda{display:grid;min-width:350px}
+    .calendar-agenda-row{display:grid;grid-template-columns:90px minmax(0,1fr);min-height:66px;border-bottom:1px solid #f2e8ea}
+    .calendar-agenda-row:last-child{border-bottom:0}
+    .calendar-agenda-time{padding:13px 10px;border-right:1px solid #f2e8ea;color:#8a747a;font-size:9px;font-weight:700;text-align:right}
+    .calendar-agenda-items{display:grid;align-content:center;gap:6px;padding:8px 12px}
+    .calendar-day-event{display:grid;grid-template-columns:minmax(130px,.7fr) minmax(130px,1fr) auto;align-items:center;gap:10px;padding:9px 11px;border:1px solid #f0e2e4;border-left:4px solid #b9858e;border-radius:10px;background:#fff}
+    .calendar-day-event[data-status="Confirmado"]{border-left-color:#5d9870}.calendar-day-event[data-status="Pendente"]{border-left-color:#d3a34d}.calendar-day-event[data-status="Atendido"]{border-left-color:#9673ad}.calendar-day-event[data-status="Cancelado"],.calendar-day-event[data-status="Não compareceu"]{border-left-color:#c96e70}
+    .calendar-day-event strong,.calendar-day-event small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .calendar-day-event strong{color:#50383f;font-size:9px}.calendar-day-event small{margin-top:2px;color:#8f7e83;font-size:8px}
+    .calendar-day-event-actions{display:flex;align-items:center;gap:6px}
+    .calendar-day-event-actions .status-select{max-width:145px}
+    .calendar-empty{display:grid;place-items:center;min-height:120px;padding:20px;color:#97888c;font-size:10px;text-align:center}
+    .appointment-edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+    .appointment-edit-grid>div{min-width:0}
+    .appointment-edit-grid>div:last-child{grid-column:1/-1}
+    .admin-field-label{display:block;margin-bottom:5px;font-size:11px;font-weight:600}
+    .new-appointment-field{display:grid;gap:5px;color:var(--ink);font-size:11px;font-weight:600}
+    .team-productivity{display:grid;align-content:start;gap:8px}
+    .team-productivity-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #f4eaec}
+    .team-productivity-row:last-child{border-bottom:0}
+    .team-productivity-copy{min-width:0;flex:1}
+    .team-productivity-copy strong,.team-productivity-copy small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .team-productivity-copy strong{color:#514148;font-size:9px}
+    .team-productivity-copy small{margin-top:2px;color:#94858a;font-size:8px}
+    .team-productivity-count{color:#6c555c;font-size:8px;font-weight:700;white-space:nowrap}
+    @media(max-width:850px){
+      .appointments-heading-actions{width:100%;justify-content:space-between}
+      .appointments-heading-actions .view-toggle{margin-right:auto}
+      .calendar-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .table-toolbar .filters-group{align-items:flex-end}
+      .calendar-view{padding:11px}
+      .calendar-toolbar{align-items:flex-start;flex-direction:column}
+      .calendar-date-navigation{width:100%;justify-content:space-between}
+      .calendar-date-navigation h3{min-width:0;flex:1;font-size:18px}
+      .calendar-mode-switch{align-self:flex-end}
+      .calendar-day-event{grid-template-columns:1fr;gap:7px}
+      .calendar-day-event-actions{justify-content:space-between}
+      .appointment-edit-grid{grid-template-columns:1fr}
+      .appointment-edit-grid>div:last-child{grid-column:auto}
+    }
   </style>
 </head>
 
@@ -575,7 +667,7 @@
       <nav class="sidebar-nav">
         <a class="active" href="#overview" aria-current="page"><span class="nav-glyph">◈</span>Visão geral</a>
         <a href="#appointments"><span class="nav-glyph">▤</span>Agendamentos</a>
-        <a href="#agenda-hoje"><span class="nav-glyph">▦</span>Calendário</a>
+        <a href="#appointments" data-open-calendar><span class="nav-glyph">▦</span>Calendário</a>
         <a href="#clients-panel"><span class="nav-glyph">♧</span>Clientes</a>
         <a href="#popular-services"><span class="nav-glyph">✿</span>Serviços</a>
         <a href="#team-panel"><span class="nav-glyph">♙</span>Profissionais</a>
@@ -683,11 +775,7 @@
             <div><p class="card-kicker">EQUIPE</p><h2>Desempenho profissional</h2><p class="card-subtitle">Produtividade por atendimento concluído</p></div>
             <span class="card-heading-icon">♙</span>
           </div>
-          <div class="empty-state team-empty">
-            <span class="team-empty-icon">✦</span>
-            <strong>Vincule profissionais aos agendamentos</strong>
-            <span>Os registros atuais ainda não identificam quem realizou cada serviço. Os indicadores serão exibidos quando esse vínculo estiver disponível.</span>
-          </div>
+          <div class="team-productivity" id="team-productivity"></div>
         </article>
         <article class="dashboard-card operations-card">
           <div class="card-heading">
@@ -708,24 +796,40 @@
       <section class="appointments-section" id="appointments">
         <div class="appointments-section-heading">
           <div><p class="eyebrow">GESTÃO DA AGENDA</p><h2>Agendamentos recebidos</h2><p>Consulte, confirme e acompanhe as solicitações das clientes.</p></div>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-refresh">↻ Atualizar</button>
+          <div class="appointments-heading-actions">
+            <div class="view-toggle" role="group" aria-label="Visualização dos agendamentos">
+              <button type="button" class="view-toggle-button active" id="show-list-view" aria-pressed="true" aria-controls="list-view">Lista</button>
+              <button type="button" class="view-toggle-button" id="show-calendar-view" aria-pressed="false" aria-controls="calendar-view">Calendário</button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-refresh">↻ Atualizar</button>
+          </div>
+        </div>
+        <div class="calendar-summary-grid" aria-label="Resumo dos agendamentos na data selecionada">
+          <article class="calendar-summary-card"><span class="calendar-summary-icon">▦</span><span><small>Agendamentos no dia</small><strong id="calendar-stat-total">0</strong></span></article>
+          <article class="calendar-summary-card"><span class="calendar-summary-icon confirmed">✓</span><span><small>Confirmados</small><strong id="calendar-stat-confirmed">0</strong></span></article>
+          <article class="calendar-summary-card"><span class="calendar-summary-icon pending">◷</span><span><small>Aguardando confirmação</small><strong id="calendar-stat-pending">0</strong></span></article>
+          <article class="calendar-summary-card"><span class="calendar-summary-icon cancelled">×</span><span><small>Cancelados</small><strong id="calendar-stat-cancelled">0</strong></span></article>
         </div>
         <div class="table-card">
           <div class="table-toolbar">
             <input type="search" id="search-input" class="search-input" placeholder="Buscar cliente, telefone, serviço ou observação..." aria-label="Buscar agendamentos">
             <div class="filters-group">
+              <label class="filter-select-label"><span>Serviço</span><select id="service-filter" aria-label="Filtrar por serviço"><option value="">Todos os serviços</option></select></label>
+              <label class="filter-select-label"><span>Profissional</span><select id="professional-filter" aria-label="Filtrar por profissional"><option value="">Todos os profissionais</option></select></label>
               <button type="button" class="filter-btn active" data-filter="todos">Todos</button>
               <button type="button" class="filter-btn" data-filter="Pendente">Pendentes</button>
               <button type="button" class="filter-btn" data-filter="Confirmado">Confirmados</button>
               <button type="button" class="filter-btn" data-filter="Atendido">Atendidos</button>
               <button type="button" class="filter-btn" data-filter="Cancelado">Cancelados</button>
+              <button type="button" class="filter-btn" data-filter="Não compareceu">Não compareceu</button>
               <button type="button" class="btn btn-secondary btn-sm" id="btn-export-csv">Exportar CSV</button>
             </div>
           </div>
+          <div id="list-view">
           <div class="table-responsive">
             <table>
               <thead>
-                <tr><th>Registrado</th><th>Cliente</th><th>Telefone / WhatsApp</th><th>Serviço &amp; Observações</th><th>Data preferida</th><th>Status</th><th>Ações</th></tr>
+                <tr><th>Registrado</th><th>Cliente</th><th>Telefone / WhatsApp</th><th>Serviço &amp; Profissional</th><th>Data e horário</th><th>Status</th><th>Ações</th></tr>
               </thead>
               <tbody id="appointments-tbody">
                 <tr><td colspan="7" class="table-loading">Carregando agendamentos...</td></tr>
@@ -733,21 +837,55 @@
             </table>
           </div>
           <div class="mobile-cards-list" id="appointments-mobile"></div>
+          </div>
+          <section id="calendar-view" class="calendar-view" aria-label="Calendário de agendamentos" hidden>
+            <div class="calendar-toolbar">
+              <div class="calendar-date-navigation">
+                <button type="button" class="calendar-nav-button" id="calendar-previous" aria-label="Período anterior">‹</button>
+                <h3 id="calendar-range-label" aria-live="polite"></h3>
+                <button type="button" class="calendar-nav-button" id="calendar-next" aria-label="Próximo período">›</button>
+                <button type="button" class="calendar-today-button" id="calendar-today">Hoje</button>
+              </div>
+              <div class="calendar-mode-switch" role="group" aria-label="Período do calendário">
+                <button type="button" class="calendar-mode-button active" data-calendar-mode="month" aria-pressed="true">Mês</button>
+                <button type="button" class="calendar-mode-button" data-calendar-mode="week" aria-pressed="false">Semana</button>
+                <button type="button" class="calendar-mode-button" data-calendar-mode="day" aria-pressed="false">Dia</button>
+              </div>
+            </div>
+            <p class="calendar-guidance">Os horários disponíveis dependem da confirmação do salão. Solicitações sem horário definido aparecem como “A combinar”.</p>
+            <div class="calendar-viewport" id="calendar-content" aria-live="polite"></div>
+          </section>
         </div>
       </section>
     </div>
   </main>
 
-  <!-- Detail / Edit Observations Modal -->
-  <div class="app-modal-overlay" id="detail-modal" role="dialog" aria-modal="true" aria-label="Detalhes do agendamento">
+  <!-- Appointment Details and Rescheduling Modal -->
+  <div class="app-modal-overlay" id="detail-modal" role="dialog" aria-modal="true" aria-label="Detalhes e reagendamento">
     <div class="app-modal-sheet">
       <div class="sheet-handle"></div>
       <h3 id="detail-name" style="font-family: var(--font-serif); font-size: 26px; color: var(--olive-dark); margin-bottom: 4px;">Detalhes</h3>
       <p id="detail-meta" style="font-size: 12.5px; color: var(--muted); margin-bottom: 16px;"></p>
 
-      <div style="display: grid; gap: 12px; margin-bottom: 20px;">
+      <div class="appointment-edit-grid">
         <div>
-          <label style="font-size: 12px; font-weight: 600; display:block; margin-bottom: 5px;">Observações da cliente / internas</label>
+          <label for="detail-service" class="admin-field-label">Serviço</label>
+          <input id="detail-service" class="admin-input">
+        </div>
+        <div>
+          <label for="detail-professional" class="admin-field-label">Profissional</label>
+          <input id="detail-professional" class="admin-input" list="professional-options" placeholder="A definir">
+        </div>
+        <div>
+          <label for="detail-date" class="admin-field-label">Data</label>
+          <input id="detail-date" type="date" class="admin-input">
+        </div>
+        <div>
+          <label for="detail-time" class="admin-field-label">Horário</label>
+          <input id="detail-time" type="time" class="admin-input">
+        </div>
+        <div>
+          <label for="detail-obs" class="admin-field-label">Observações da cliente / internas</label>
           <textarea id="detail-obs" class="admin-input" style="min-height: 100px; resize: vertical;"></textarea>
         </div>
       </div>
@@ -756,7 +894,7 @@
         <a id="detail-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">💬 Chamar no WhatsApp</a>
         <div style="display: flex; gap: 8px;">
           <button type="button" class="btn btn-secondary btn-sm" id="detail-close-btn">Fechar</button>
-          <button type="button" class="btn btn-primary btn-sm" id="detail-save-btn">Salvar Nota</button>
+          <button type="button" class="btn btn-primary btn-sm" id="detail-save-btn">Salvar alterações</button>
         </div>
       </div>
     </div>
@@ -778,7 +916,9 @@
           <option value="Beleza e estética">Beleza e estética</option>
           <option value="Combo Personalizado">Combo Personalizado</option>
         </select>
-        <input id="new-date" type="date" class="admin-input">
+        <label class="new-appointment-field" for="new-date">Data do atendimento<input id="new-date" type="date" class="admin-input"></label>
+        <label class="new-appointment-field" for="new-time">Horário combinado (opcional)<input id="new-time" type="time" class="admin-input"></label>
+        <label class="new-appointment-field" for="new-professional">Profissional (opcional)<input id="new-professional" class="admin-input" list="professional-options" placeholder="Digite ou selecione um nome"></label>
         <textarea id="new-obs" class="admin-input" placeholder="Observações (horário combinado, detalhes...)" style="min-height: 75px;"></textarea>
         <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px;">
           <button type="button" class="btn btn-secondary btn-sm" id="new-cancel-btn">Cancelar</button>
@@ -787,6 +927,8 @@
       </form>
     </div>
   </div>
+
+  <datalist id="professional-options"></datalist>
 
   <!-- Confirm Delete Modal -->
   <div class="app-modal-overlay" id="delete-modal" role="dialog" aria-modal="true" aria-label="Confirmar exclusão">
@@ -805,6 +947,7 @@
   <script>
     let currentFilter = "todos";
     let appointmentsList = [];
+    let calendarMode = "month";
     let activeDetailId = null;
     let pendingDeleteId = null;
 
@@ -819,6 +962,9 @@
     const appointmentsTbody = document.querySelector("#appointments-tbody");
     const appointmentsMobile = document.querySelector("#appointments-mobile");
     const searchInput = document.querySelector("#search-input");
+    const serviceFilter = document.querySelector("#service-filter");
+    const professionalFilter = document.querySelector("#professional-filter");
+    const calendarContent = document.querySelector("#calendar-content");
 
     const dashboardPeriod = document.querySelector("#dashboard-period");
 
@@ -951,6 +1097,38 @@
     document.querySelector("#agenda-date").addEventListener("change", updateStats);
     document.querySelector("#agenda-previous").addEventListener("click", () => shiftAgendaDate(-1));
     document.querySelector("#agenda-next").addEventListener("click", () => shiftAgendaDate(1));
+    document.querySelector("#calendar-previous").addEventListener("click", () => shiftCalendarPeriod(-1));
+    document.querySelector("#calendar-next").addEventListener("click", () => shiftCalendarPeriod(1));
+    document.querySelector("#calendar-today").addEventListener("click", () => {
+      document.querySelector("#agenda-date").value = localDateKey(new Date());
+      updateStats();
+    });
+    document.querySelectorAll("[data-calendar-mode]").forEach((button) => {
+      button.addEventListener("click", () => {
+        calendarMode = button.dataset.calendarMode;
+        renderCalendar();
+      });
+    });
+    document.querySelector("#show-list-view").addEventListener("click", () => setAppointmentView("list"));
+    document.querySelector("#show-calendar-view").addEventListener("click", () => setAppointmentView("calendar"));
+    document.querySelectorAll("[data-open-calendar]").forEach((link) => {
+      link.addEventListener("click", () => setAppointmentView("calendar"));
+    });
+    calendarContent.addEventListener("click", (event) => {
+      const target = event.target.closest("[data-calendar-open], [data-calendar-day], [data-calendar-new]");
+      if (!target) return;
+      if (target.hasAttribute("data-calendar-open")) {
+        openDetailModal(target.dataset.calendarOpen);
+        return;
+      }
+      if (target.hasAttribute("data-calendar-new")) {
+        openNewAppointment(target.dataset.calendarNew);
+        return;
+      }
+      document.querySelector("#agenda-date").value = target.dataset.calendarDay;
+      calendarMode = "day";
+      updateStats();
+    });
 
     async function loadAppointments() {
       appointmentsTbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 36px; color: var(--muted);">Carregando agendamentos...</td></tr>`;
@@ -971,6 +1149,7 @@
           .order("criado_em", { ascending: false });
         if (error) throw error;
         appointmentsList = data || [];
+        updateCalendarFilterOptions();
         renderAll();
         updateStats();
         return true;
@@ -1015,7 +1194,11 @@
       if (!item) return;
       activeDetailId = id;
       document.querySelector("#detail-name").textContent = item.nome;
-      document.querySelector("#detail-meta").textContent = `${item.servico} · Data: ${item.data_preferencia ? formatBrDate(item.data_preferencia) : "A combinar"} · ${item.telefone}`;
+      document.querySelector("#detail-meta").textContent = `${item.telefone} · Status: ${item.status || "Pendente"}`;
+      document.querySelector("#detail-service").value = item.servico || "";
+      document.querySelector("#detail-professional").value = item.profissional || "";
+      document.querySelector("#detail-date").value = item.data_preferencia || "";
+      document.querySelector("#detail-time").value = getAppointmentTime(item) || "";
       document.querySelector("#detail-obs").value = item.observacoes || "";
 
       const waNum = normalizeWhatsappNumber(item.telefone);
@@ -1027,28 +1210,49 @@
     document.querySelector("#detail-close-btn").addEventListener("click", () => detailModal.classList.remove("open"));
     document.querySelector("#detail-save-btn").addEventListener("click", async () => {
       if (!activeDetailId) return;
+      const servico = document.querySelector("#detail-service").value.trim();
+      const profissional = document.querySelector("#detail-professional").value.trim() || null;
+      const data_preferencia = document.querySelector("#detail-date").value || null;
+      const hora_preferencia = document.querySelector("#detail-time").value || null;
       const obsVal = document.querySelector("#detail-obs").value.trim();
+      if (!servico) {
+        showAppToast("Informe o serviço do agendamento.", "error");
+        return;
+      }
       const client = getSupabaseClient();
       if (!client) {
-        showAppToast("Não foi possível conectar ao sistema para salvar a observação.", "error");
+        showAppToast("Não foi possível conectar ao sistema para salvar as alterações.", "error");
         return;
       }
       try {
-        const { data, error } = await client.from("agendamentos").update({ observacoes: obsVal || null })
+        const { data, error } = await client.from("agendamentos").update({
+          servico,
+          profissional,
+          data_preferencia,
+          hora_preferencia,
+          observacoes: obsVal || null
+        })
           .eq("id", activeDetailId).select("id").maybeSingle();
         if (error) throw error;
         if (!data) throw new Error("Nenhum agendamento foi atualizado.");
       } catch (error) {
-        console.error("Falha ao salvar observação do agendamento:", error);
-        showAppToast("Não foi possível salvar a observação. Tente novamente.", "error");
+        console.error("Falha ao salvar alterações do agendamento:", error);
+        showAppToast("Não foi possível salvar. Verifique a atualização das colunas da agenda no supabase-schema.sql.", "error");
         return;
       }
       const item = appointmentsList.find((a) => a.id == activeDetailId);
-      if (item) item.observacoes = obsVal;
+      if (item) Object.assign(item, {
+        servico,
+        profissional,
+        data_preferencia,
+        hora_preferencia,
+        observacoes: obsVal
+      });
 
       detailModal.classList.remove("open");
-      showAppToast("Observação atualizada!", "success");
+      showAppToast("Agendamento atualizado!", "success");
       renderAll();
+      updateStats();
     });
 
     // Delete Modal
@@ -1096,7 +1300,13 @@
     document.querySelector("#new-phone").addEventListener("input", (e) => {
       e.target.value = applyPhoneMask(e.target.value);
     });
-    btnNewApt.addEventListener("click", () => newModal.classList.add("open"));
+    function openNewAppointment(dateValue) {
+      const selectedDate = dateValue || (!document.querySelector("#calendar-view").hidden ? document.querySelector("#agenda-date").value : "");
+      document.querySelector("#new-date").value = selectedDate;
+      newModal.classList.add("open");
+    }
+
+    btnNewApt.addEventListener("click", () => openNewAppointment(""));
     document.querySelector("#new-cancel-btn").addEventListener("click", () => newModal.classList.remove("open"));
 
     document.querySelector("#new-apt-form").addEventListener("submit", async (e) => {
@@ -1105,6 +1315,8 @@
       const telefone = document.querySelector("#new-phone").value.trim();
       const servico = document.querySelector("#new-service").value;
       const data_preferencia = document.querySelector("#new-date").value || null;
+      const hora_preferencia = document.querySelector("#new-time").value || null;
+      const profissional = document.querySelector("#new-professional").value.trim() || null;
       const observacoes = document.querySelector("#new-obs").value.trim() || null;
 
       const client = getSupabaseClient();
@@ -1116,7 +1328,7 @@
       submitButton.disabled = true;
       try {
         const { data, error } = await client.from("agendamentos").insert({
-          nome, telefone, servico, data_preferencia, observacoes, status: "Confirmado",
+          nome, telefone, servico, data_preferencia, hora_preferencia, profissional, observacoes, status: "Confirmado",
           consentimento_lgpd: true,
           consentimento_em: new Date().toISOString()
         }).select("*").single();
@@ -1125,7 +1337,7 @@
         appointmentsList.unshift(data);
       } catch (error) {
         console.error("Falha ao criar agendamento manual:", error);
-        showAppToast("Não foi possível criar o agendamento. Os dados não foram salvos localmente.", "error");
+        showAppToast("Não foi possível criar o agendamento. Verifique se a versão atualizada do supabase-schema.sql foi aplicada.", "error");
         submitButton.disabled = false;
         return;
       }
@@ -1139,20 +1351,43 @@
     });
 
     function getFilteredList() {
-      const searchTerm = searchInput.value.toLowerCase();
+      const searchTerm = searchInput.value.trim().toLowerCase();
+      const selectedService = serviceFilter.value;
+      const selectedProfessional = professionalFilter.value;
       return appointmentsList.filter((item) => {
         const matchesFilter = currentFilter === "todos" || item.status === currentFilter;
+        const matchesService = !selectedService || item.servico === selectedService;
+        const itemProfessional = String(item.profissional || "").trim();
+        const matchesProfessional = !selectedProfessional ||
+          (selectedProfessional === "__unassigned__" ? !itemProfessional : itemProfessional === selectedProfessional);
         const matchesSearch = !searchTerm ||
-          (item.nome && item.nome.toLowerCase().includes(searchTerm)) ||
-          (item.telefone && item.telefone.toLowerCase().includes(searchTerm)) ||
-          (item.servico && item.servico.toLowerCase().includes(searchTerm)) ||
-          (item.observacoes && item.observacoes.toLowerCase().includes(searchTerm));
-        return matchesFilter && matchesSearch;
+          [item.nome, item.telefone, item.servico, item.profissional, item.observacoes]
+            .some((value) => String(value || "").toLowerCase().includes(searchTerm));
+        return matchesFilter && matchesService && matchesProfessional && matchesSearch;
       });
     }
 
+    function updateCalendarFilterOptions() {
+      const professionalNames = [...new Set(appointmentsList.map((item) => String(item.profissional || "").trim()).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b, "pt-BR"));
+      const filters = [
+        { select: serviceFilter, label: "Todos os serviços", values: [...new Set(appointmentsList.map((item) => String(item.servico || "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR")) },
+        { select: professionalFilter, label: "Todos os profissionais", values: professionalNames }
+      ];
+      filters.forEach(({ select, label, values }) => {
+        const selected = select.value;
+        select.replaceChildren(new Option(label, ""));
+        values.forEach((value) => select.add(new Option(value, value)));
+        if (select === professionalFilter) select.add(new Option("Sem profissional definido", "__unassigned__"));
+        select.value = [...select.options].some((option) => option.value === selected) ? selected : "";
+      });
+      document.querySelector("#professional-options").replaceChildren(...professionalNames.map((name) => new Option(name, name)));
+    }
+
     function renderAll() {
+      updateCalendarFilterOptions();
       const filtered = getFilteredList();
+      renderCalendar();
 
       if (filtered.length === 0) {
         const emptyHtml = `<tr><td colspan="7" style="text-align:center;padding:36px;color:var(--muted);">Nenhum agendamento encontrado.</td></tr>`;
@@ -1180,15 +1415,17 @@
             </td>
             <td>
               <div>${escapeHtmlSafe(item.servico)}</div>
+              ${item.profissional ? `<span class="obs-snippet">Profissional: ${escapeHtmlSafe(item.profissional)}</span>` : ""}
               ${item.observacoes ? `<span class="obs-snippet" title="${escapeHtmlSafe(item.observacoes)}">📝 ${escapeHtmlSafe(item.observacoes)}</span>` : ""}
             </td>
-            <td><strong>${item.data_preferencia ? formatBrDate(item.data_preferencia) : "A combinar"}</strong></td>
+            <td><strong>${item.data_preferencia ? formatBrDate(item.data_preferencia) : "A combinar"}</strong><small class="obs-snippet">${escapeHtmlSafe(getAppointmentTime(item) ? `${getAppointmentTime(item)} · ` : "")}${item.data_preferencia && !getAppointmentTime(item) ? "Horário a confirmar" : ""}</small></td>
             <td>
               <select class="status-select" onchange="updateAppointmentStatus('${item.id}', this.value)">
                 <option value="Pendente" ${item.status === "Pendente" ? "selected" : ""}>⏳ Pendente</option>
                 <option value="Confirmado" ${item.status === "Confirmado" ? "selected" : ""}>✅ Confirmado</option>
                 <option value="Atendido" ${item.status === "Atendido" ? "selected" : ""}>✨ Atendido</option>
                 <option value="Cancelado" ${item.status === "Cancelado" ? "selected" : ""}>❌ Cancelado</option>
+                <option value="Não compareceu" ${item.status === "Não compareceu" ? "selected" : ""}>◌ Não compareceu</option>
               </select>
             </td>
             <td>
@@ -1216,11 +1453,13 @@
                 <option value="Confirmado" ${item.status === "Confirmado" ? "selected" : ""}>✅ Confirmado</option>
                 <option value="Atendido" ${item.status === "Atendido" ? "selected" : ""}>✨ Atendido</option>
                 <option value="Cancelado" ${item.status === "Cancelado" ? "selected" : ""}>❌ Cancelado</option>
+                <option value="Não compareceu" ${item.status === "Não compareceu" ? "selected" : ""}>◌ Não compareceu</option>
               </select>
             </div>
             <div style="font-size:13px;">
               <strong>Serviço:</strong> ${escapeHtmlSafe(item.servico)}<br>
-              <strong>Data:</strong> ${item.data_preferencia ? formatBrDate(item.data_preferencia) : "A combinar"}
+              <strong>Data:</strong> ${item.data_preferencia ? formatBrDate(item.data_preferencia) : "A combinar"}${getAppointmentTime(item) ? ` · ${escapeHtmlSafe(getAppointmentTime(item))}` : ""}
+              ${item.profissional ? `<br><strong>Profissional:</strong> ${escapeHtmlSafe(item.profissional)}` : ""}
               ${item.observacoes ? `<div style="margin-top:4px;color:var(--muted);">📝 ${escapeHtmlSafe(item.observacoes)}</div>` : ""}
             </div>
             <div style="display:flex;gap:8px;justify-content:flex-end;padding-top:6px;border-top:1px dashed var(--sand);">
@@ -1240,6 +1479,177 @@
 
     function localDateKey(date) {
       return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+    }
+
+    function parseLocalDate(value) {
+      return value ? new Date(`${value}T12:00:00`) : new Date();
+    }
+
+    function getAppointmentTime(item) {
+      const time = String(item.hora_preferencia || "").slice(0, 5);
+      return /^([01]\d|2[0-3]):[0-5]\d$/.test(time) ? time : "";
+    }
+
+    function setAppointmentView(view) {
+      const isCalendar = view === "calendar";
+      document.querySelector("#list-view").hidden = isCalendar;
+      document.querySelector("#calendar-view").hidden = !isCalendar;
+      document.querySelector("#show-list-view").classList.toggle("active", !isCalendar);
+      document.querySelector("#show-list-view").setAttribute("aria-pressed", String(!isCalendar));
+      document.querySelector("#show-calendar-view").classList.toggle("active", isCalendar);
+      document.querySelector("#show-calendar-view").setAttribute("aria-pressed", String(isCalendar));
+      if (isCalendar) renderCalendar();
+    }
+
+    function shiftCalendarPeriod(direction) {
+      const date = parseLocalDate(document.querySelector("#agenda-date").value);
+      if (calendarMode === "month") {
+        const dayOfMonth = date.getDate();
+        date.setDate(1);
+        date.setMonth(date.getMonth() + direction);
+        date.setDate(Math.min(dayOfMonth, new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate()));
+      } else if (calendarMode === "week") date.setDate(date.getDate() + direction * 7);
+      else date.setDate(date.getDate() + direction);
+      document.querySelector("#agenda-date").value = localDateKey(date);
+      updateStats();
+    }
+
+    function getCalendarItems(dateKey) {
+      return getFilteredList()
+        .filter((item) => item.data_preferencia === dateKey)
+        .sort((a, b) => (getAppointmentTime(a) || "99:99").localeCompare(getAppointmentTime(b) || "99:99"));
+    }
+
+    function getCalendarEventMarkup(item) {
+      const time = getAppointmentTime(item);
+      const serviceLabel = [item.servico, item.profissional].filter(Boolean).join(" · ");
+      return `<button type="button" class="calendar-event" data-status="${escapeHtmlSafe(item.status || "Pendente")}" data-calendar-open="${escapeHtmlSafe(item.id)}" aria-label="Abrir agendamento de ${escapeHtmlSafe(item.nome || "cliente")}">
+        <span class="calendar-event-time">${escapeHtmlSafe(time || "A combinar")}</span>
+        <span class="calendar-event-name">${escapeHtmlSafe(item.nome || "Cliente")}</span>
+        <span class="calendar-event-service">${escapeHtmlSafe(serviceLabel || "Serviço não informado")}</span>
+      </button>`;
+    }
+
+    function getCalendarWeekStart(date) {
+      const start = new Date(date);
+      start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
+      return start;
+    }
+
+    function renderMonthCalendar(anchorDate) {
+      const monthStart = new Date(anchorDate.getFullYear(), anchorDate.getMonth(), 1, 12);
+      const dayOffset = (monthStart.getDay() + 6) % 7;
+      const dayCount = new Date(anchorDate.getFullYear(), anchorDate.getMonth() + 1, 0).getDate();
+      const cellCount = Math.ceil((dayOffset + dayCount) / 7) * 7;
+      const todayKey = localDateKey(new Date());
+      const cells = Array.from({ length: cellCount }, (_, index) => {
+        const date = new Date(monthStart);
+        date.setDate(1 - dayOffset + index);
+        const key = localDateKey(date);
+        const items = getCalendarItems(key);
+        const classes = ["calendar-day-cell"];
+        if (date.getMonth() !== anchorDate.getMonth()) classes.push("outside-month");
+        if (key === todayKey) classes.push("is-today");
+        const visibleItems = items.slice(0, 2).map(getCalendarEventMarkup).join("");
+        const moreItems = items.length > 2 ? `<span class="calendar-more-events">+${items.length - 2} mais</span>` : "";
+        return `<div class="${classes.join(" ")}">
+          <div class="calendar-day-heading">
+            <button type="button" class="calendar-day-number" data-calendar-day="${key}" aria-label="Ver ${new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long" }).format(date)}">${date.getDate()}</button>
+            <span class="calendar-day-count">${items.length ? `${items.length} ${items.length === 1 ? "agendamento" : "agendamentos"}` : ""}</span>
+            <button type="button" class="calendar-add-button" data-calendar-new="${key}" aria-label="Novo agendamento em ${new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long" }).format(date)}">+</button>
+          </div>
+          <div class="calendar-event-list">${visibleItems}${moreItems}</div>
+        </div>`;
+      }).join("");
+      const weekdays = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"]
+        .map((day) => `<div class="calendar-weekday">${day}</div>`).join("");
+      return `<div class="calendar-weekday-row">${weekdays}</div><div class="calendar-month-grid">${cells}</div>`;
+    }
+
+    function renderWeekCalendar(anchorDate) {
+      const start = getCalendarWeekStart(anchorDate);
+      const todayKey = localDateKey(new Date());
+      return `<div class="calendar-week-grid">${Array.from({ length: 7 }, (_, index) => {
+        const date = new Date(start);
+        date.setDate(start.getDate() + index);
+        const key = localDateKey(date);
+        const items = getCalendarItems(key);
+        const label = new Intl.DateTimeFormat("pt-BR", { weekday: "short" }).format(date).replace(".", "");
+        return `<section class="calendar-week-column">
+          <header class="calendar-week-heading">
+            <button type="button" data-calendar-day="${key}" aria-label="Ver agenda de ${new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long" }).format(date)}">${label} ${date.getDate()}</button>
+            <small>${items.length} ${items.length === 1 ? "agendamento" : "agendamentos"}</small>
+            <button type="button" class="calendar-add-button" data-calendar-new="${key}" aria-label="Novo agendamento neste dia">+</button>
+          </header>
+          <div class="calendar-week-events">${items.length ? items.map(getCalendarEventMarkup).join("") : `<span class="calendar-more-events">${key === todayKey ? "Sem agendamentos" : "Sem registros"}</span>`}</div>
+        </section>`;
+      }).join("")}</div>`;
+    }
+
+    function renderDayCalendar(anchorDate) {
+      const key = localDateKey(anchorDate);
+      const items = getCalendarItems(key);
+      if (!items.length) return `<div class="calendar-empty">Nenhum agendamento nesta data.<br>Use “+ Novo” para registrar um atendimento.</div>`;
+      const groups = new Map();
+      items.forEach((item) => {
+        const time = getAppointmentTime(item) || "Horário a combinar";
+        if (!groups.has(time)) groups.set(time, []);
+        groups.get(time).push(item);
+      });
+      return `<div class="calendar-day-agenda">${[...groups.entries()].map(([time, group]) => `
+        <div class="calendar-agenda-row">
+          <div class="calendar-agenda-time">${escapeHtmlSafe(time)}</div>
+          <div class="calendar-agenda-items">${group.map((item) => {
+            const professional = item.profissional || "Profissional a definir";
+            return `<article class="calendar-day-event" data-status="${escapeHtmlSafe(item.status || "Pendente")}">
+              <button type="button" data-calendar-open="${escapeHtmlSafe(item.id)}" style="border:0;background:transparent;text-align:left;cursor:pointer;">
+                <strong>${escapeHtmlSafe(item.nome || "Cliente")}</strong><small>${escapeHtmlSafe(item.telefone || "")}</small>
+              </button>
+              <div><strong>${escapeHtmlSafe(item.servico || "Serviço não informado")}</strong><small>${escapeHtmlSafe(professional)}</small></div>
+              <div class="calendar-day-event-actions">
+                <select class="status-select" aria-label="Status de ${escapeHtmlSafe(item.nome || "cliente")}" onchange="updateAppointmentStatus('${escapeHtmlSafe(item.id)}', this.value)">
+                  ${["Pendente", "Confirmado", "Atendido", "Cancelado", "Não compareceu"].map((status) => `<option value="${status}" ${item.status === status ? "selected" : ""}>${status}</option>`).join("")}
+                </select>
+                <button type="button" class="icon-btn" data-calendar-open="${escapeHtmlSafe(item.id)}" aria-label="Editar agendamento">✎</button>
+              </div>
+            </article>`;
+          }).join("")}</div>
+        </div>`).join("")}</div>`;
+    }
+
+    function renderCalendar() {
+      if (!calendarContent) return;
+      const anchorDate = parseLocalDate(document.querySelector("#agenda-date").value);
+      document.querySelectorAll("[data-calendar-mode]").forEach((button) => {
+        const active = button.dataset.calendarMode === calendarMode;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+
+      if (calendarMode === "month") {
+        document.querySelector("#calendar-range-label").textContent = new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric" }).format(anchorDate);
+        calendarContent.innerHTML = renderMonthCalendar(anchorDate);
+      } else if (calendarMode === "week") {
+        const start = getCalendarWeekStart(anchorDate);
+        const end = new Date(start);
+        end.setDate(start.getDate() + 6);
+        const startLabel = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short" }).format(start).replace(".", "");
+        const endLabel = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short", year: "numeric" }).format(end).replace(".", "");
+        document.querySelector("#calendar-range-label").textContent = `${startLabel} – ${endLabel}`;
+        calendarContent.innerHTML = renderWeekCalendar(anchorDate);
+      } else {
+        document.querySelector("#calendar-range-label").textContent = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(anchorDate);
+        calendarContent.innerHTML = renderDayCalendar(anchorDate);
+      }
+    }
+
+    function updateCalendarSummary() {
+      const selectedDate = document.querySelector("#agenda-date").value;
+      const selectedItems = appointmentsList.filter((item) => item.data_preferencia === selectedDate);
+      document.querySelector("#calendar-stat-total").textContent = String(selectedItems.length);
+      document.querySelector("#calendar-stat-confirmed").textContent = String(selectedItems.filter((item) => item.status === "Confirmado").length);
+      document.querySelector("#calendar-stat-pending").textContent = String(selectedItems.filter((item) => item.status === "Pendente").length);
+      document.querySelector("#calendar-stat-cancelled").textContent = String(selectedItems.filter((item) => item.status === "Cancelado").length);
     }
 
     function shiftAgendaDate(offset) {
@@ -1333,14 +1743,39 @@
         : `<div class="empty-state">Ainda não há solicitações neste período.</div>`;
     }
 
+    function renderTeamProductivity(items) {
+      const byProfessional = new Map();
+      items.forEach((item) => {
+        const name = String(item.profissional || "").trim();
+        if (!name) return;
+        const stats = byProfessional.get(name) || { total: 0, attended: 0 };
+        stats.total += 1;
+        if (item.status === "Atendido") stats.attended += 1;
+        byProfessional.set(name, stats);
+      });
+      const ranking = [...byProfessional.entries()]
+        .sort((a, b) => b[1].total - a[1].total || a[0].localeCompare(b[0], "pt-BR"))
+        .slice(0, 5);
+      document.querySelector("#team-productivity").innerHTML = ranking.length
+        ? ranking.map(([name, stats]) => `<div class="team-productivity-row">
+            <span class="client-avatar">${escapeHtmlSafe(name.trim().charAt(0).toUpperCase() || "P")}</span>
+            <span class="team-productivity-copy"><strong>${escapeHtmlSafe(name)}</strong><small>${stats.total} ${stats.total === 1 ? "agendamento" : "agendamentos"}</small></span>
+            <span class="team-productivity-count">${stats.attended} ${stats.attended === 1 ? "atendido" : "atendidos"}</span>
+          </div>`).join("")
+        : `<div class="empty-state">Atribua um profissional ao cadastrar ou editar um agendamento para acompanhar a produtividade.</div>`;
+    }
+
     function renderTodayAgenda(items) {
       const recent = [...items].sort((a, b) => (getAppointmentDate(b)?.getTime() || 0) - (getAppointmentDate(a)?.getTime() || 0)).slice(0, 5);
       document.querySelector("#today-schedule").innerHTML = recent.length
-        ? recent.map((item) => `<div class="today-item">
+        ? recent.map((item) => {
+          const scheduleDetails = [item.servico || "Serviço não informado", getAppointmentTime(item) || "Horário a confirmar", item.profissional].filter(Boolean).join(" · ");
+          return `<div class="today-item">
             <strong>${escapeHtmlSafe(item.nome || "Cliente")}</strong>
             <span class="status-badge" data-status="${escapeHtmlSafe(item.status || "")}">${escapeHtmlSafe(item.status || "Pendente")}</span>
-            <small>${escapeHtmlSafe(item.servico || "Serviço não informado")} · Horário a combinar</small>
-          </div>`).join("")
+            <small>${escapeHtmlSafe(scheduleDetails)}</small>
+          </div>`;
+        }).join("")
         : `<div class="empty-state">Nenhuma solicitação com preferência para hoje.</div>`;
     }
 
@@ -1449,10 +1884,13 @@
 
       renderAppointmentsChart();
       renderServicesRanking(currentItems);
+      renderTeamProductivity(currentItems);
       renderTodayAgenda(todayItems);
       renderRecentClients(periodStart);
       renderOperationalSummary(todayItems);
       renderNotifications(todayItems, selectedDateLabel);
+      updateCalendarSummary();
+      renderCalendar();
     }
 
     document.querySelectorAll(".filter-btn").forEach((btn) => {
@@ -1465,6 +1903,8 @@
     });
 
     searchInput.addEventListener("input", renderAll);
+    serviceFilter.addEventListener("change", renderAll);
+    professionalFilter.addEventListener("change", renderAll);
     document.querySelector("#btn-refresh").addEventListener("click", async () => {
       const loaded = await loadAppointments();
       if (loaded) showAppToast("Lista atualizada.", "success", 1800);
@@ -1477,7 +1917,7 @@
         const spreadsheetSafe = /^[\u0000-\u0020]*[=+\-@]/.test(text) ? `'${text}` : text;
         return `"${spreadsheetSafe.replace(/"/g, '""')}"`;
       };
-      let csv = "ID;Criado Em;Cliente;Telefone;Servico;Data Preferencia;Observacoes;Status\n";
+      let csv = "ID;Criado Em;Cliente;Telefone;Servico;Profissional;Data Preferencia;Horario Preferido;Observacoes;Status\n";
       appointmentsList.forEach((a) => {
         csv += [
           a.id,
@@ -1485,7 +1925,9 @@
           a.nome,
           a.telefone,
           a.servico,
+          a.profissional,
           a.data_preferencia,
+          a.hora_preferencia,
           a.observacoes,
           a.status
         ].map(csvField).join(";") + "\n";

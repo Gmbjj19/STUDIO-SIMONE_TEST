@@ -15,7 +15,7 @@
 - **`sobre.html` — O Espaço & Localização**:
   - História do studio, pilares de biossegurança, indicador ao vivo de aberto/fechado (fuso de São Paulo), mapa embutido e links diretos para Google Maps e Waze.
 - **`admin.html` — Painel Administrativo CRM**:
-  - Acesso por conta autorizada, dashboard executivo responsivo, métricas e gráficos calculados das solicitações, ranking de serviços, agenda por data, alertas, tabela/cartões, cadastro manual, atualização de status, WhatsApp e exportação CSV. Faturamento e produtividade por profissional permanecem indisponíveis até o sistema registrar pagamentos e vincular cada atendimento a um profissional. As configurações de conexão não são exibidas no painel.
+  - Acesso por conta autorizada, dashboard executivo responsivo, métricas e gráficos calculados das solicitações, ranking de serviços, agenda mensal/semanal/diária sincronizada com a lista, filtros por serviço, profissional e status, reagendamento, cadastro manual, atualização de status, WhatsApp e exportação CSV. Horários disponíveis e faturamento não são estimados: dependem de a equipe confirmar o horário e registrar pagamentos.
 - **`conta.html` — Minha Conta**:
   - Login por e-mail ou Google, cadastro, resumo pessoal, perfil editável, foto privada, atualização de e-mail com confirmação, recuperação e alteração de senha, histórico, favoritos e notificações de status com políticas RLS por cliente.
 - **Modo Aplicativo (PWA)**:
@@ -47,10 +47,10 @@ MEU_PRIMEIRO_SITE/
 - O painel administrativo não possui campos para visualizar ou editar configurações de conexão.
 - O site utiliza uma chave `publishable/anon`, projetada para uso em aplicações de navegador. Ela não deve ser tratada como senha administrativa; o acesso aos dados deve ser protegido por políticas RLS no Supabase.
 - Nunca coloque uma chave `secret` ou `service_role` no frontend, em arquivos públicos ou no Git. Essas chaves privilegiadas exigem um backend seguro.
-- Execute a versão atual de [`supabase-schema.sql`](./supabase-schema.sql) no SQL Editor do Supabase para habilitar perfil estendido, fotos privadas, favoritos, notificações e sincronizar o nome do perfil Google. O script também configura as políticas RLS correspondentes.
+- Execute a versão atual de [`supabase-schema.sql`](./supabase-schema.sql) no SQL Editor do Supabase para habilitar perfil estendido, fotos privadas, favoritos, notificações e sincronizar o nome do perfil Google. O script também configura as políticas RLS correspondentes. A agenda executiva requer as colunas `hora_preferencia` e `profissional` adicionadas por esse script; reexecute-o em instalações existentes antes de cadastrar ou reagendar com esses campos.
 - Configure no Supabase Auth o endereço do site e a URL de redirecionamento para `https://gmbjj19.github.io/STUDIO-SIMONE_TEST/conta.html` para que confirmação de e-mail e recuperação de senha retornem à conta.
 - Para login Google, ative o provedor em **Authentication > Sign In / Providers > Google** no Supabase e configure o OAuth Client no Google Cloud. Use a URL de callback exibida pelo Supabase como URI de redirecionamento autorizada no Google e mantenha a URL da conta na lista de redirecionamentos permitidos do Supabase. Guarde o Client Secret apenas nas configurações do provedor; nunca no código do site.
-- Agendamentos atuais guardam apenas a data preferida, sem horário, profissional ou valor confirmados. O painel deixa essas informações explícitas em vez de exibir dados estimados. Pedidos de alteração e exclusão de conta são encaminhados ao salão para validação.
+- Agendamentos públicos guardam a data solicitada; a equipe pode registrar horário e profissional no painel. A agenda exibe solicitações sem horário como “A combinar” e não inventa disponibilidade: os horários precisam ser confirmados pelo salão. Valores e pagamentos ainda não são registrados. Pedidos de alteração e exclusão de conta são encaminhados ao salão para validação.
 - Os avisos são internos à conta e acompanham novos pedidos vinculados e mudanças de status. Não há envio automático por e-mail ou WhatsApp.
 
 ---

@@ -133,14 +133,27 @@
   function getStatusTone(status) {
     if (status === "Confirmado") return "confirmed";
     if (status === "Atendido") return "completed";
-    if (status === "Cancelado") return "cancelled";
+    if (status === "Cancelado" || status === "Não compareceu") return "cancelled";
     return "pending";
   }
 
+  function formatAppointmentSchedule(appointment) {
+    if (!appointment.data_preferencia) return "Data e horário a combinar";
+    const time = String(appointment.hora_preferencia || "").slice(0, 5);
+    const timeLabel = !time
+      ? "Horário a confirmar"
+      : appointment.status === "Confirmado"
+        ? `Horário confirmado: ${time}`
+        : `Horário solicitado: ${time}`;
+    return `${formatDate(appointment.data_preferencia)} · ${timeLabel}`;
+  }
+
   function appointmentCard(appointment) {
-    const date = appointment.data_preferencia
-      ? `${formatDate(appointment.data_preferencia)} · Horário a confirmar`
-      : "Data e horário a combinar";
+    const time = String(appointment.hora_preferencia || "").slice(0, 5);
+    const date = formatAppointmentSchedule(appointment);
+    const disclaimer = appointment.status === "Confirmado" && time
+      ? "Seu horário foi confirmado pelo salão."
+      : "A data e o horário são preferências. O salão confirmará pelo canal de atendimento.";
     const message = encodeURIComponent(
       `Olá! Gostaria de falar sobre minha solicitação #${appointment.id} (${appointment.servico}).`
     );
@@ -154,7 +167,8 @@
           <span class="status-pill ${getStatusTone(appointment.status)}">${escapeHtml(appointment.status || "Pendente")}</span>
         </div>
         <p class="appointment-date"><span aria-hidden="true">◷</span> ${escapeHtml(date)}</p>
-        <p class="appointment-disclaimer">A data é uma preferência. O salão confirmará o horário pelo canal de atendimento.</p>
+        ${appointment.profissional ? `<p class="appointment-date">Profissional: ${escapeHtml(appointment.profissional)}</p>` : ""}
+        <p class="appointment-disclaimer">${escapeHtml(disclaimer)}</p>
         <a class="text-action" href="https://wa.me/5511983758528?text=${message}" target="_blank" rel="noopener noreferrer">Falar sobre este agendamento <span aria-hidden="true">↗</span></a>
       </article>
     `;
@@ -215,7 +229,7 @@
           <div class="next-appointment-details">
             <span class="card-eyebrow">PRÓXIMA SOLICITAÇÃO</span>
             <h3>${escapeHtml(next.servico)}</h3>
-            <p>${escapeHtml(next.data_preferencia ? `${formatDate(next.data_preferencia)} · Horário a confirmar` : "Data e horário a combinar")}</p>
+            <p>${escapeHtml(formatAppointmentSchedule(next))}</p>
           </div>
           <span class="status-pill ${getStatusTone(next.status)}">${escapeHtml(next.status || "Pendente")}</span>
         </article>
@@ -322,22 +336,44 @@
   }
 
   async function loadAppointments(supabase) {
-    const { data, error } = await supabase
+    let { data, error } = await supabase
       .from("agendamentos")
-      .select("id, servico, data_preferencia, status, criado_em")
+      .select("id, servico, data_preferencia, hora_preferencia, profissional, status, criado_em")
       .eq("user_id", state.user.id)
       .order("criado_em", { ascending: false });
+    let usingLegacySchema = false;
+    const missingCalendarColumns = error &&
+      ["42703", "PGRST204"].includes(error.code) &&
+      /hora_preferencia|profissional/i.test(error.message || "");
+    if (missingCalendarColumns) {
+      const legacyResult = await supabase
+        .from("agendamentos")
+        .select("id, servico, data_preferencia, status, criado_em")
+        .eq("user_id", state.user.id)
+        .order("criado_em", { ascending: false });
+      data = legacyResult.data;
+      error = legacyResult.error;
+      usingLegacySchema = !error;
+    }
     if (error) {
       state.appointmentsReady = false;
       setMessage(dashboardNotice, "Não foi possível carregar seus agendamentos.", true);
       renderAppointments();
       renderOverview();
-      return;
+      return null;
     }
-    state.appointments = data || [];
+    state.appointments = (data || []).map((appointment) => ({
+      ...appointment,
+      hora_preferencia: appointment.hora_preferencia || null,
+      profissional: appointment.profissional || null
+    }));
     state.appointmentsReady = true;
+    if (usingLegacySchema) {
+      setMessage(dashboardNotice, "Exibindo os dados básicos. Execute a versão atualizada do SQL do Supabase para mostrar horários e profissionais.");
+    }
     renderAppointments();
     renderOverview();
+    return usingLegacySchema;
   }
 
   async function loadFavorites(supabase) {
@@ -722,12 +758,16 @@
   $("#refresh-account").addEventListener("click", async () => {
     const supabase = getAccountSupabase();
     if (!supabase || !state.user) return setMessage(dashboardNotice, "Sua sessão expirou. Entre novamente.", true);
-    await Promise.all([
+    const [usingLegacyAppointmentsSchema] = await Promise.all([
       loadAppointments(supabase),
       loadFavorites(supabase),
       loadNotifications(supabase)
     ]);
-    setMessage(dashboardNotice, "Informações atualizadas.");
+    if (usingLegacyAppointmentsSchema === true) {
+      setMessage(dashboardNotice, "Dados básicos atualizados. Execute o SQL atualizado para mostrar horários e profissionais.");
+    } else if (usingLegacyAppointmentsSchema === false) {
+      setMessage(dashboardNotice, "Informações atualizadas.");
+    }
   });
 
   $("#logout-btn").addEventListener("click", async () => {

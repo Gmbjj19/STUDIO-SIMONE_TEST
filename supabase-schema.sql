@@ -11,6 +11,8 @@ create table if not exists public.agendamentos (
   telefone varchar(30) not null,
   servico varchar(100) not null,
   data_preferencia date,
+  hora_preferencia time,
+  profissional varchar(120),
   observacoes text,
   status varchar(30) default 'Pendente' not null,
   consentimento_lgpd boolean default false not null,
@@ -22,6 +24,8 @@ create table if not exists public.agendamentos (
 -- 2. Garantir as colunas em instalações anteriores
 alter table public.agendamentos
   add column if not exists user_id uuid references auth.users(id) on delete set null,
+  add column if not exists hora_preferencia time,
+  add column if not exists profissional varchar(120),
   add column if not exists consentimento_lgpd boolean default false not null,
   add column if not exists consentimento_em timestamp with time zone,
   add column if not exists atualizado_em timestamp with time zone
@@ -212,6 +216,8 @@ create index if not exists idx_agendamentos_criado_em
   on public.agendamentos(criado_em desc);
 create index if not exists idx_agendamentos_status
   on public.agendamentos(status);
+create index if not exists idx_agendamentos_data_hora
+  on public.agendamentos(data_preferencia, hora_preferencia);
 create index if not exists idx_agendamentos_user_id
   on public.agendamentos(user_id);
 

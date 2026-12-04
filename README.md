@@ -15,7 +15,7 @@
 - **`sobre.html` — O Espaço & Localização**:
   - História do studio, pilares de biossegurança, indicador ao vivo de aberto/fechado (fuso de São Paulo), mapa embutido e links diretos para Google Maps e Waze.
 - **`admin.html` — Painel Administrativo CRM**:
-  - Acesso por conta autorizada, dashboard executivo responsivo, métricas e gráficos calculados das solicitações, ranking de serviços, agenda mensal/semanal/diária sincronizada com a lista, filtros por serviço, profissional e status, reagendamento, cadastro manual, atualização de status, WhatsApp e exportação CSV. Horários disponíveis e faturamento não são estimados: dependem de a equipe confirmar o horário e registrar pagamentos.
+  - Acesso por conta autorizada, indicadores principais, análises recolhíveis, agenda mensal/semanal/diária sincronizada com a lista, filtros por serviço, profissional e status, reagendamento, cadastro manual, atualização de status, WhatsApp e exportação CSV ou PDF. O PDF usa os filtros atuais e, na visualização de calendário, limita-se ao período exibido; o navegador permite salvá-lo como arquivo PDF. Horários disponíveis e faturamento não são estimados: dependem de a equipe confirmar o horário e registrar pagamentos.
 - **`conta.html` — Minha Conta**:
   - Login por e-mail ou Google, cadastro, resumo pessoal, perfil editável, foto privada, atualização de e-mail com confirmação, recuperação e alteração de senha, histórico, favoritos e notificações de status com políticas RLS por cliente.
 - **Modo Aplicativo (PWA)**:

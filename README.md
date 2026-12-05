@@ -6,18 +6,18 @@
 
 ## 🌟 Páginas e Funcionalidades
 
-- **`index.html` — Início & Agendamento Rápido**:
-  - Experiência visual premium, catálogo de serviços, galeria, menu responsivo e formulário de pré-agendamento. Após registrar a solicitação, o cliente pode baixar um comprovante PDF com protocolo e continuar pelo WhatsApp.
+- **`index.html` — Início & Concierge de Agendamento (3 etapas)**:
+  - Experiência visual premium, catálogo de serviços, galeria, menu responsivo e fluxo guiado de pré-agendamento em 3 passos (Experiência → Data & Horário → Dados) com resumo ao vivo, seleção de faixa horária integrada aos horários de funcionamento do salão e consulta sem PII de faixas ocupadas/bloqueadas (`consultar_horarios_ocupados`), autopreenchimento para clientes conectadas, comprovante PDF executivo com protocolo, exportação para Google Agenda / `.ICS` e envio formatado pelo WhatsApp.
 - **`servicos.html` — Serviços & Monte seu Combo**:
-  - Catálogo pesquisável com filtros por categoria, duração estimada e bandeja flutuante para combinar vários serviços em 1 clique.
+  - Catálogo pesquisável com filtros por categoria, duração estimada e bandeja flutuante para combinar vários serviços em 1 clique e transferir duração + itens automaticamente para o concierge de agendamento.
 - **`galeria.html` — Galeria & Antes/Depois**:
   - Portfólio com filtros, Lightbox interativo (setas e teclado) e comparador deslizante *Antes & Depois*.
 - **`sobre.html` — O Espaço & Localização**:
   - História do studio, pilares de biossegurança, indicador ao vivo de aberto/fechado (fuso de São Paulo), mapa embutido e links diretos para Google Maps e Waze.
-- **`admin.html` — Painel Administrativo CRM**:
-  - Acesso por conta autorizada, indicadores principais, análises recolhíveis, agenda mensal/semanal/diária sincronizada com a lista, filtros por serviço, profissional e status, reagendamento, cadastro manual, atualização de status, WhatsApp e exportação CSV ou PDF. O PDF usa os filtros atuais e, na visualização de calendário, limita-se ao período exibido; o navegador permite salvá-lo como arquivo PDF. Horários disponíveis e faturamento não são estimados: dependem de a equipe confirmar o horário e registrar pagamentos.
+- **`admin.html` — Central Executiva de Agendamentos & CRM**:
+  - Acesso por conta autorizada, indicadores principais (com faturamento real quando valores são registrados nos atendimentos), triagem rápida por status e período (`Hoje`, `Amanhã`, `Próx. 7 dias`, `Sem horário`), detecção automática de conflitos de horário, agenda mensal/semanal/diária com grade horária clicável para encaixe imediato e taxa de ocupação do dia, bloqueio de horários/folgas (`bloqueios_agenda`), confirmação em 1 clique, histórico CRM da cliente no modal, mensagens prontas de WhatsApp Concierge (confirmar, lembrete 24h, reagendar, pós-atendimento), exportação `.ICS`, CSV e relatório executivo em PDF.
 - **`conta.html` — Minha Conta**:
-  - Login por e-mail ou Google, cadastro, resumo pessoal, perfil editável, foto privada, atualização de e-mail com confirmação, recuperação e alteração de senha, histórico, favoritos e notificações de status com políticas RLS por cliente.
+  - Login por e-mail ou Google, cadastro, resumo pessoal, perfil editável, foto privada, linha do tempo visual de status nos agendamentos, download de comprovante PDF, exportação Google Agenda / `.ICS`, reagendamento em 1 clique no histórico, autocancelamento seguro (`cancelar_proprio_agendamento`), favoritos e notificações automáticas de status e horário com políticas RLS por cliente.
 - **Modo Aplicativo (PWA)**:
   - Manifesto (`manifest.webmanifest`), Service Worker (`sw.js`) com cache offline, ícones responsivos com o novo monograma e barra de navegação inferior fixa no mobile.
   - Identidade visual atualizada com versões vinho, dourada e branca do novo logo, otimizadas para cabeçalhos, rodapés e fundos contrastantes.

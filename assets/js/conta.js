@@ -148,28 +148,73 @@
     return `${formatDate(appointment.data_preferencia)} · ${timeLabel}`;
   }
 
+  function appointmentStepperHtml(status) {
+    if (status === "Cancelado" || status === "Não compareceu") return "";
+    const stepIndex = status === "Atendido" ? 3 : status === "Confirmado" ? 2 : 1;
+    const steps = [
+      { n: 1, label: "Solicitado" },
+      { n: 2, label: "Confirmado" },
+      { n: 3, label: "Atendido" }
+    ];
+    return `
+      <div class="appointment-stepper" aria-label="Progresso do agendamento">
+        ${steps
+          .map((s) => {
+            const cls = s.n < stepIndex ? "done" : s.n === stepIndex ? (stepIndex === 3 ? "done" : "current") : "";
+            const glyph = s.n < stepIndex || (stepIndex === 3 && s.n === 3) ? "✓" : String(s.n);
+            return `<div class="stepper-node ${cls}"><span class="step-dot">${glyph}</span><span>${s.label}</span></div>`;
+          })
+          .join("")}
+      </div>
+    `;
+  }
+
   function appointmentCard(appointment) {
+    const S = window.SimoneScheduling;
     const time = String(appointment.hora_preferencia || "").slice(0, 5);
     const date = formatAppointmentSchedule(appointment);
+    const protocolLabel = appointment.protocolo ? `#${appointment.protocolo}` : `#${appointment.id}`;
+    const durationText = S && appointment.duracao_minutos ? S.formatDuration(appointment.duracao_minutos) : "";
+    const isActive = !["Atendido", "Cancelado", "Não compareceu"].includes(appointment.status || "Pendente");
+    const isPastOrDone = !isActive || (appointment.data_preferencia && appointment.data_preferencia < todayKey());
     const disclaimer = appointment.status === "Confirmado" && time
-      ? "Seu horário foi confirmado pelo salão."
-      : "A data e o horário são preferências. O salão confirmará pelo canal de atendimento.";
-    const message = encodeURIComponent(
-      `Olá! Gostaria de falar sobre minha solicitação #${appointment.id} (${appointment.servico}).`
+      ? "Seu horário está confirmado pelo salão. Recomendamos chegar 10 minutos antes."
+      : appointment.status === "Cancelado"
+        ? "Esta solicitação foi cancelada. Você pode reagendar quando desejar."
+        : "A data e o horário são preferências. Nossa equipe confirmará os detalhes pelo WhatsApp.";
+    const waMessage = encodeURIComponent(
+      `Olá! Gostaria de falar sobre meu agendamento ${protocolLabel} (${appointment.servico}${appointment.data_preferencia ? ` · ${formatDate(appointment.data_preferencia)}` : ""}).`
     );
+    const calExport = S && appointment.data_preferencia ? S.buildCalendarExport(appointment) : null;
+    const rebookUrl = `index.html?servico=${encodeURIComponent(appointment.servico || "")}${appointment.profissional ? `&profissional=${encodeURIComponent(appointment.profissional)}` : ""}#agendamento`;
+
     return `
       <article class="appointment-card">
         <div class="appointment-card-top">
           <div>
-            <span class="card-eyebrow">SOLICITAÇÃO #${escapeHtml(appointment.id)}</span>
+            <span class="card-eyebrow">PROTOCOLO ${escapeHtml(protocolLabel)}</span>
             <h3>${escapeHtml(appointment.servico)}</h3>
           </div>
           <span class="status-pill ${getStatusTone(appointment.status)}">${escapeHtml(appointment.status || "Pendente")}</span>
         </div>
-        <p class="appointment-date"><span aria-hidden="true">◷</span> ${escapeHtml(date)}</p>
-        ${appointment.profissional ? `<p class="appointment-date">Profissional: ${escapeHtml(appointment.profissional)}</p>` : ""}
+        ${appointmentStepperHtml(appointment.status || "Pendente")}
+        <div class="appointment-meta-row">
+          <span>◷ ${escapeHtml(date)}</span>
+          ${durationText ? `<span>⏱ ~${escapeHtml(durationText)}</span>` : ""}
+          ${appointment.profissional ? `<span>✦ ${escapeHtml(appointment.profissional)}</span>` : ""}
+        </div>
+        ${appointment.observacoes ? `<p class="appointment-disclaimer" style="color:#655358;">Nota: ${escapeHtml(appointment.observacoes)}</p>` : ""}
         <p class="appointment-disclaimer">${escapeHtml(disclaimer)}</p>
-        <a class="text-action" href="https://wa.me/5511983758528?text=${message}" target="_blank" rel="noopener noreferrer">Falar sobre este agendamento <span aria-hidden="true">↗</span></a>
+        <div class="appointment-actions-bar">
+          ${isActive && calExport ? `<a class="apt-action-chip" href="${calExport.googleUrl}" target="_blank" rel="noopener noreferrer">📅 Google Agenda</a>` : ""}
+          ${isActive && calExport ? `<button type="button" class="apt-action-chip" data-apt-ics="${escapeHtml(appointment.id)}">↓ .ICS</button>` : ""}
+          <button type="button" class="apt-action-chip" data-apt-pdf="${escapeHtml(appointment.id)}">↓ Comprovante PDF</button>
+          ${isPastOrDone
+            ? `<a class="apt-action-chip primary" href="${rebookUrl}">↻ Agendar novamente</a>`
+            : `<a class="apt-action-chip" href="https://wa.me/5511983758528?text=${waMessage}" target="_blank" rel="noopener noreferrer">💬 Reagendar / Falar ↗</a>`
+          }
+          ${isActive ? `<button type="button" class="apt-action-chip danger" data-apt-cancel="${escapeHtml(appointment.id)}">× Cancelar</button>` : ""}
+        </div>
       </article>
     `;
   }
@@ -338,17 +383,26 @@
   async function loadAppointments(supabase) {
     let { data, error } = await supabase
       .from("agendamentos")
-      .select("id, servico, data_preferencia, hora_preferencia, profissional, status, criado_em")
+      .select("id, protocolo, servico, data_preferencia, hora_preferencia, duracao_minutos, profissional, observacoes, status, criado_em")
       .eq("user_id", state.user.id)
       .order("criado_em", { ascending: false });
     let usingLegacySchema = false;
-    const missingCalendarColumns = error &&
-      ["42703", "PGRST204"].includes(error.code) &&
-      /hora_preferencia|profissional/i.test(error.message || "");
-    if (missingCalendarColumns) {
+    const isMissingCol = (err) =>
+      err && (["42703", "PGRST204"].includes(err.code) || /column .* does not exist|Could not find/i.test(err.message || ""));
+
+    if (isMissingCol(error)) {
+      const calRes = await supabase
+        .from("agendamentos")
+        .select("id, servico, data_preferencia, hora_preferencia, profissional, observacoes, status, criado_em")
+        .eq("user_id", state.user.id)
+        .order("criado_em", { ascending: false });
+      data = calRes.data;
+      error = calRes.error;
+    }
+    if (isMissingCol(error)) {
       const legacyResult = await supabase
         .from("agendamentos")
-        .select("id, servico, data_preferencia, status, criado_em")
+        .select("id, servico, data_preferencia, observacoes, status, criado_em")
         .eq("user_id", state.user.id)
         .order("criado_em", { ascending: false });
       data = legacyResult.data;
@@ -364,8 +418,11 @@
     }
     state.appointments = (data || []).map((appointment) => ({
       ...appointment,
+      protocolo: appointment.protocolo || null,
+      duracao_minutos: appointment.duracao_minutos || null,
       hora_preferencia: appointment.hora_preferencia || null,
-      profissional: appointment.profissional || null
+      profissional: appointment.profissional || null,
+      observacoes: appointment.observacoes || null
     }));
     state.appointmentsReady = true;
     if (usingLegacySchema) {
@@ -747,6 +804,117 @@
     if (notification) notification.lida = true;
     renderNotifications();
   });
+
+  let pendingCancelId = null;
+  const cancelModal = $("#cancel-apt-modal");
+
+  $("#appointment-list").addEventListener("click", (event) => {
+    const icsBtn = event.target.closest("[data-apt-ics]");
+    const pdfBtn = event.target.closest("[data-apt-pdf]");
+    const cancelBtn = event.target.closest("[data-apt-cancel]");
+    const S = window.SimoneScheduling;
+
+    if (icsBtn && S) {
+      const apt = state.appointments.find((a) => String(a.id) === String(icsBtn.dataset.aptIcs));
+      if (apt && S.downloadIcsFile(apt)) {
+        setMessage(dashboardNotice, "Arquivo .ICS baixado para sua agenda.");
+      }
+      return;
+    }
+
+    if (pdfBtn && S) {
+      const apt = state.appointments.find((a) => String(a.id) === String(pdfBtn.dataset.aptPdf));
+      if (!apt) return;
+      try {
+        const protocol = apt.protocolo || `SIM-${apt.id}`;
+        const createdText = apt.criado_em
+          ? new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" }).format(new Date(apt.criado_em))
+          : "Registrado";
+        const pdfBlob = S.buildPrebookingPdf({
+          protocol,
+          createdAt: createdText,
+          name: state.profile?.nome || state.user?.email || "Cliente",
+          phone: state.profile?.telefone || "—",
+          service: apt.servico,
+          professional: apt.profissional || "Primeira especialista disponível",
+          date: apt.data_preferencia ? S.formatDateBr(apt.data_preferencia) : "A combinar",
+          time: S.normalizeTime(apt.hora_preferencia) || "Horário a combinar",
+          duration: apt.duracao_minutos ? `~${S.formatDuration(apt.duracao_minutos)}` : "Conforme avaliação",
+          details: apt.observacoes || "",
+          status: apt.status || "Pendente"
+        });
+        const url = URL.createObjectURL(pdfBlob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `comprovante-simone-${String(protocol).toLowerCase()}.pdf`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        setMessage(dashboardNotice, "Comprovante PDF baixado com sucesso.");
+      } catch (err) {
+        console.error("Erro ao gerar PDF:", err);
+        setMessage(dashboardNotice, "Não foi possível gerar o comprovante PDF.", true);
+      }
+      return;
+    }
+
+    if (cancelBtn && cancelModal) {
+      const apt = state.appointments.find((a) => String(a.id) === String(cancelBtn.dataset.aptCancel));
+      if (!apt) return;
+      pendingCancelId = apt.id;
+      $("#cancel-apt-summary").textContent = `${apt.servico} · ${formatAppointmentSchedule(apt)}`;
+      $("#cancel-apt-reason").value = "";
+      cancelModal.classList.add("open");
+    }
+  });
+
+  if ($("#cancel-apt-close") && cancelModal) {
+    $("#cancel-apt-close").addEventListener("click", () => {
+      pendingCancelId = null;
+      cancelModal.classList.remove("open");
+    });
+  }
+
+  if ($("#cancel-apt-form") && cancelModal) {
+    $("#cancel-apt-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!pendingCancelId) return;
+      const supabase = getAccountSupabase();
+      if (!supabase || !state.user) return setMessage(dashboardNotice, "Sua sessão expirou. Entre novamente.", true);
+      const reason = $("#cancel-apt-reason").value.trim() || null;
+      const confirmBtn = $("#cancel-apt-confirm");
+      confirmBtn.disabled = true;
+      try {
+        const { data, error } = await supabase.rpc("cancelar_proprio_agendamento", {
+          p_agendamento_id: Number(pendingCancelId),
+          p_motivo: reason
+        });
+        if (error) throw error;
+        if (!data) throw new Error("NOT_UPDATED");
+        const apt = state.appointments.find((a) => String(a.id) === String(pendingCancelId));
+        if (apt) apt.status = "Cancelado";
+        cancelModal.classList.remove("open");
+        pendingCancelId = null;
+        renderAppointments();
+        renderOverview();
+        await loadNotifications(supabase);
+        setMessage(dashboardNotice, "Agendamento cancelado com sucesso.");
+      } catch (err) {
+        console.error("Falha ao cancelar agendamento:", err);
+        const apt = state.appointments.find((a) => String(a.id) === String(pendingCancelId));
+        cancelModal.classList.remove("open");
+        pendingCancelId = null;
+        setMessage(dashboardNotice, "Para concluir o cancelamento rapidamente, avise nossa equipe pelo WhatsApp.", true);
+        if (apt) {
+          const msg = encodeURIComponent(`Olá! Gostaria de cancelar meu agendamento #${apt.protocolo || apt.id} (${apt.servico}).${reason ? ` Motivo: ${reason}` : ""}`);
+          window.open(`https://wa.me/5511983758528?text=${msg}`, "_blank", "noopener,noreferrer");
+        }
+      } finally {
+        confirmBtn.disabled = false;
+      }
+    });
+  }
 
   document.querySelectorAll("[data-account-view]").forEach((button) => {
     button.addEventListener("click", () => showAccountView(button.dataset.accountView));

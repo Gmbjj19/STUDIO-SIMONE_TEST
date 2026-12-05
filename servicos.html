@@ -650,13 +650,27 @@
     document.querySelector("#tray-book-btn").addEventListener("click", () => {
       const selectedItems = TREATMENTS.filter((t) => selectedIds.has(t.id));
       if (!selectedItems.length) return;
+      const totalMins = selectedItems.reduce((acc, item) => acc + item.mins, 0);
       const summary = "Serviços escolhidos: " + selectedItems.map((i) => i.title).join(" + ");
+      const uniqueCats = [...new Set(selectedItems.map((i) => i.cat))];
+      const mappedService = uniqueCats.length === 1 ? uniqueCats[0] : "Combo Personalizado";
       sessionStorage.setItem("studio_combo_details", summary);
+      sessionStorage.setItem("studio_combo_payload", JSON.stringify({
+        service: mappedService,
+        totalMins,
+        summary,
+        titles: selectedItems.map((i) => i.title)
+      }));
       window.location.href = "index.html#agendamento";
     });
 
-    function bookQuickCombo(comboText) {
+    function bookQuickCombo(comboText, totalMins = 120) {
       sessionStorage.setItem("studio_combo_details", comboText);
+      sessionStorage.setItem("studio_combo_payload", JSON.stringify({
+        service: "Combo Personalizado",
+        totalMins,
+        summary: comboText
+      }));
       window.location.href = "index.html#agendamento";
     }
 

@@ -122,6 +122,21 @@
     .appointment-date { margin: 11px 0 0; color: #6f5c62; font-size: 11px; }
     .appointment-date span { margin-right: 5px; color: #aa6976; }
     .appointment-card .text-action { margin-top: 11px; }
+    .appointment-stepper { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 13px 0 4px; }
+    .stepper-node { display: flex; align-items: center; gap: 6px; padding: 6px 9px; border-radius: 9px; background: #faf4f6; color: #9c8c91; font-size: 9.5px; font-weight: 600; }
+    .stepper-node .step-dot { width: 16px; height: 16px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; background: #eadce0; color: #8c757b; font-size: 9px; }
+    .stepper-node.done { background: #edf6ef; color: #366a4a; }
+    .stepper-node.done .step-dot { background: #4d8a63; color: #fff; }
+    .stepper-node.current { background: #f8e9ed; color: #7e4650; border: 1px solid #e3c4cb; }
+    .stepper-node.current .step-dot { background: #7e4650; color: #fff; }
+    .appointment-actions-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; padding-top: 12px; border-top: 1px dashed #efe0e4; }
+    .apt-action-chip { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 11px; border: 1px solid #e9d7dc; border-radius: 9px; background: #fff; color: #67414a; font-size: 10.5px; font-weight: 600; cursor: pointer; text-decoration: none; transition: .18s ease; }
+    .apt-action-chip:hover { border-color: #874b59; background: #fff8fa; color: #522b35; }
+    .apt-action-chip.primary { background: #7e4650; border-color: #7e4650; color: #fff; }
+    .apt-action-chip.primary:hover { background: #5d3038; }
+    .apt-action-chip.danger { border-color: #efd0d4; color: #a73e49; }
+    .apt-action-chip.danger:hover { background: #fff2f3; border-color: #c96873; }
+    .appointment-meta-row { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; color: #6f5c62; font-size: 11px; }
     .empty-state { display: grid; justify-items: center; gap: 8px; padding: 34px 14px; color: #8a7b80; font-size: 12px; text-align: center; }
     .empty-state strong { color: #5a3740; font-size: 13px; }
     .empty-state p { margin: 0; }
@@ -447,9 +462,28 @@
     </div>
   </footer>
 
+  <!-- Self-Service Appointment Cancellation Modal -->
+  <div class="app-modal-overlay" id="cancel-apt-modal" role="dialog" aria-modal="true" aria-label="Cancelar solicitação de agendamento">
+    <div class="app-modal-sheet">
+      <div class="sheet-handle"></div>
+      <h3 style="font-family: var(--font-serif); font-size: 25px; color: var(--olive-dark); margin-bottom: 6px;">Cancelar agendamento?</h3>
+      <p id="cancel-apt-summary" style="font-size: 12.5px; color: var(--muted); margin-bottom: 14px;"></p>
+      <form id="cancel-apt-form" class="account-form">
+        <label>Motivo do cancelamento <span class="hint">Opcional</span>
+          <input type="text" id="cancel-apt-reason" maxlength="200" placeholder="Ex: Imprevisto, preciso reagendar para outro dia...">
+        </label>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="cancel-apt-close">Manter horário</button>
+          <button type="submit" class="btn btn-primary btn-sm" style="background:#a93b47;border-color:#a93b47;" id="cancel-apt-confirm">Confirmar cancelamento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
   <script src="assets/js/app.js"></script>
+  <script src="assets/js/scheduling.js"></script>
   <script src="assets/js/conta.js"></script>
 </body>
 </html>

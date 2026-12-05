@@ -1,4 +1,4 @@
-const CACHE_NAME = 'studio-simone-v11';
+const CACHE_NAME = 'studio-simone-v12';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const CORE_ASSETS = [
   './admin.html',
   './assets/css/app.css',
   './assets/js/app.js',
+  './assets/js/scheduling.js',
   './assets/js/conta.js',
   './assets/icons/simone-app-icon-64.png',
   './assets/icons/simone-app-icon-180.png',

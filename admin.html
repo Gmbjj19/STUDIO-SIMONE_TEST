@@ -633,6 +633,69 @@
       .dashboard-details>summary{align-items:flex-start;padding:12px}
       .dashboard-details-hint{display:none}
     }
+
+    /* CEO Agenda Command Center Upgrades */
+    .agenda-triage-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid #f2e6e8;background:#fffafb}
+    .triage-pills,.date-scope-pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+    .triage-pill,.scope-pill{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 11px;border:1px solid #ecdbe0;border-radius:99px;background:#fff;color:#6c5258;font:600 10px var(--font-sans);cursor:pointer;transition:.18s ease}
+    .triage-pill:hover,.scope-pill:hover{border-color:#c68792;color:#4a2b32}
+    .triage-pill.active{border-color:#7e4650;background:#7e4650;color:#fff}
+    .triage-pill.active .triage-count{background:rgba(255,255,255,.22);color:#fff}
+    .triage-pill.triage-warn{border-color:#e8c79b;background:#fff7eb;color:#99651d}
+    .triage-pill.triage-warn.active{border-color:#a56b1b;background:#a56b1b;color:#fff}
+    .triage-pill.triage-danger{border-color:#ebb8bd;background:#fff1f2;color:#a5333f}
+    .triage-pill.triage-danger.active{border-color:#a5333f;background:#a5333f;color:#fff}
+    .triage-count{padding:1px 6px;border-radius:99px;background:#f5e7ea;color:#7e4650;font-size:9px;font-weight:700}
+    .scope-pill{min-height:28px;padding:0 10px;font-size:9.5px;border-radius:8px}
+    .scope-pill.active{border-color:#5d3038;background:#f8e8eb;color:#5d3038}
+
+    .conflict-alert-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 13px;padding:11px 15px;border:1px solid #efc0c5;border-left:4px solid #b43b47;border-radius:12px;background:#fff4f5;color:#7d2630;font-size:11px}
+    .conflict-alert-bar strong{font-weight:700}
+    .conflict-badge{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:6px;background:#fde7e9;color:#a72c38;font-size:8.5px;font-weight:700;margin-left:4px;vertical-align:middle}
+    .meta-chip{display:inline-flex;align-items:center;padding:2px 6px;border-radius:6px;background:#f6eaed;color:#744650;font-size:8.5px;font-weight:600;margin-right:4px}
+    .meta-chip.value-chip{background:#e9f4ec;color:#316b46}
+    .quick-confirm-btn{min-height:30px;padding:0 9px;border:1px solid #cde4d4;border-radius:8px;background:#edf7f0;color:#2e6b45;font:700 10px var(--font-sans);cursor:pointer;white-space:nowrap}
+    .quick-confirm-btn:hover{background:#2e6b45;border-color:#2e6b45;color:#fff}
+
+    /* Day Executive Timeline */
+    .day-occupancy-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;padding:11px 14px;border:1px solid #f0e2e4;border-radius:12px;background:#fffafb}
+    .occupancy-meter-wrap{display:flex;align-items:center;gap:10px;min-width:210px;flex:1}
+    .occupancy-track{flex:1;max-width:220px;height:7px;border-radius:99px;background:#f1e3e6;overflow:hidden}
+    .occupancy-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c9828e,#7e4650)}
+    .day-occupancy-bar small{color:#7c676d;font-size:10px}
+    .day-occupancy-bar strong{color:#4b2d34;font-size:11px}
+    .unscheduled-tray{margin-bottom:12px;padding:11px 13px;border:1px dashed #e2c5cb;border-radius:12px;background:#fff9fa}
+    .unscheduled-tray-title{margin:0 0 8px;color:#874955;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+    .calendar-agenda-row.is-empty-slot{min-height:48px;background:#fff}
+    .calendar-agenda-row.is-empty-slot:hover{background:#fff9fa}
+    .slot-fit-btn{justify-self:start;padding:5px 10px;border:1px dashed #dfcbd0;border-radius:8px;background:transparent;color:#9a7b82;font:600 9.5px var(--font-sans);cursor:pointer;transition:.16s ease}
+    .slot-fit-btn:hover{border-color:#7e4650;background:#fdf3f5;color:#7e4650}
+    .calendar-block-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;border:1px dashed #d3bcc2;border-left:4px solid #7d686e;border-radius:9px;background:#f6f1f2;color:#5b4a4f;font-size:9.5px}
+    .calendar-block-card button{border:0;background:#fff;border-radius:6px;padding:3px 7px;color:#9b3540;font:700 9px var(--font-sans);cursor:pointer}
+    .calendar-day-event.has-conflict{border-color:#ebb2b8;box-shadow:0 0 0 2px rgba(180,59,71,.12)}
+    .calendar-day-conflict-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#c53b47;margin-left:3px}
+
+    /* Executive Detail & New Modals */
+    .crm-insight-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;padding:9px 12px;border:1px solid #efe0e4;border-radius:10px;background:#fdf6f7;color:#5d3840;font-size:11px}
+    .modal-status-pipeline{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}
+    .status-pipe-btn{min-height:32px;padding:0 11px;border:1px solid #eadbe0;border-radius:99px;background:#fff;color:#6c5258;font:600 10.5px var(--font-sans);cursor:pointer;transition:.16s ease}
+    .status-pipe-btn.active[data-pipe="Pendente"]{background:#fff2dc;border-color:#d3a34d;color:#8e6018}
+    .status-pipe-btn.active[data-pipe="Confirmado"]{background:#e7f4eb;border-color:#548f67;color:#2a643f}
+    .status-pipe-btn.active[data-pipe="Atendido"]{background:#efe8f9;border-color:#8a62a8;color:#5a3775}
+    .status-pipe-btn.active[data-pipe="Cancelado"],.status-pipe-btn.active[data-pipe="Não compareceu"]{background:#fce9eb;border-color:#c66068;color:#992e38}
+    .inline-conflict-warning{margin:0 0 12px;padding:10px 12px;border:1px solid #efc0c5;border-left:4px solid #b43b47;border-radius:10px;background:#fff4f5;color:#852832;font-size:11.5px;line-height:1.45}
+    .concierge-wa-bar{display:grid;gap:7px;margin-bottom:14px;padding:11px 12px;border:1px solid #d9ebe0;border-radius:12px;background:#f4fbf6}
+    .concierge-wa-bar span{color:#2d5c3f;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+    .concierge-wa-actions{display:flex;flex-wrap:wrap;gap:6px}
+    .concierge-wa-link{display:inline-flex;align-items:center;gap:5px;min-height:31px;padding:0 10px;border:1px solid #bdddc8;border-radius:8px;background:#fff;color:#215b38;font:600 10.5px var(--font-sans);text-decoration:none}
+    .concierge-wa-link:hover{background:#247a4b;border-color:#247a4b;color:#fff}
+    .new-apt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .new-apt-grid .full{grid-column:1/-1}
+    @media(max-width:620px){
+      .new-apt-grid{grid-template-columns:1fr}
+      .new-apt-grid .full{grid-column:auto}
+      .agenda-triage-bar{padding:10px 12px}
+    }
   </style>
 </head>
 
@@ -812,32 +875,58 @@
 
       <section class="appointments-section" id="appointments">
         <div class="appointments-section-heading">
-          <div><p class="eyebrow">GESTÃO DA AGENDA</p><h2>Agendamentos recebidos</h2><p>Consulte, confirme e acompanhe as solicitações das clientes.</p></div>
+          <div><p class="eyebrow">GESTÃO EXECUTIVA DA AGENDA</p><h2>Central de Agendamentos</h2><p>Triagem rápida, controle de conflitos, grade horária e atendimento concierge.</p></div>
           <div class="appointments-heading-actions">
             <div class="view-toggle" role="group" aria-label="Visualização dos agendamentos">
               <button type="button" class="view-toggle-button active" id="show-list-view" aria-pressed="true" aria-controls="list-view">Lista</button>
               <button type="button" class="view-toggle-button" id="show-calendar-view" aria-pressed="false" aria-controls="calendar-view">Calendário</button>
             </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-block-slot" title="Bloquear faixa de horário ou folga">⊘ Bloquear</button>
             <button type="button" class="btn btn-secondary btn-sm" id="btn-refresh">↻ Atualizar</button>
           </div>
         </div>
+
+        <div class="conflict-alert-bar" id="conflict-alert-bar" hidden role="alert">
+          <span id="conflict-alert-text">Existem conflitos de horário na agenda.</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-filter-conflicts" style="min-height:30px;padding:0 11px;font-size:10px;border-color:#e4a8af;color:#8e2530;">Ver conflitos</button>
+        </div>
+
         <div class="calendar-summary-grid" aria-label="Resumo dos agendamentos na data selecionada" hidden>
           <article class="calendar-summary-card"><span class="calendar-summary-icon">▦</span><span><small>Agendamentos no dia</small><strong id="calendar-stat-total">0</strong></span></article>
           <article class="calendar-summary-card"><span class="calendar-summary-icon confirmed">✓</span><span><small>Confirmados</small><strong id="calendar-stat-confirmed">0</strong></span></article>
           <article class="calendar-summary-card"><span class="calendar-summary-icon pending">◷</span><span><small>Aguardando confirmação</small><strong id="calendar-stat-pending">0</strong></span></article>
           <article class="calendar-summary-card"><span class="calendar-summary-icon cancelled">×</span><span><small>Cancelados</small><strong id="calendar-stat-cancelled">0</strong></span></article>
         </div>
+
         <div class="table-card">
+          <div class="agenda-triage-bar">
+            <div class="triage-pills" id="status-triage-pills" role="group" aria-label="Triagem rápida por status">
+              <button type="button" class="triage-pill active" data-triage-status="todos">Todos <span class="triage-count" id="triage-count-todos">0</span></button>
+              <button type="button" class="triage-pill triage-warn" data-triage-status="Pendente">⏳ Pendentes <span class="triage-count" id="triage-count-Pendente">0</span></button>
+              <button type="button" class="triage-pill" data-triage-status="Confirmado">✓ Confirmados <span class="triage-count" id="triage-count-Confirmado">0</span></button>
+              <button type="button" class="triage-pill" data-triage-status="Atendido">✦ Atendidos <span class="triage-count" id="triage-count-Atendido">0</span></button>
+              <button type="button" class="triage-pill" data-triage-status="Cancelado">× Cancelados <span class="triage-count" id="triage-count-Cancelado">0</span></button>
+              <button type="button" class="triage-pill triage-danger" data-triage-status="__conflicts__" id="triage-conflicts-pill" hidden>⚠ Conflitos <span class="triage-count" id="triage-count-conflicts">0</span></button>
+            </div>
+            <div class="date-scope-pills" id="date-scope-pills" role="group" aria-label="Filtro rápido de período">
+              <button type="button" class="scope-pill active" data-date-scope="all">Todas as datas</button>
+              <button type="button" class="scope-pill" data-date-scope="today">Hoje</button>
+              <button type="button" class="scope-pill" data-date-scope="tomorrow">Amanhã</button>
+              <button type="button" class="scope-pill" data-date-scope="week">Próx. 7 dias</button>
+              <button type="button" class="scope-pill" data-date-scope="unscheduled">Sem horário</button>
+            </div>
+          </div>
+
           <div class="table-toolbar">
             <div class="appointments-toolbar-main">
-              <input type="search" id="search-input" class="search-input" placeholder="Buscar cliente, telefone, serviço ou observação..." aria-label="Buscar agendamentos">
+              <input type="search" id="search-input" class="search-input" placeholder="Buscar cliente, telefone, protocolo, serviço, profissional ou nota..." aria-label="Buscar agendamentos">
               <div class="export-actions">
                 <button type="button" class="btn btn-primary btn-sm" id="btn-export-pdf" title="Abra a impressão e escolha Salvar como PDF">▧ Gerar PDF</button>
                 <button type="button" class="btn btn-secondary btn-sm" id="btn-export-csv">Exportar CSV</button>
               </div>
             </div>
             <details class="filter-panel">
-              <summary><span>Filtros</span><small id="filter-summary-count">Nenhum filtro ativo</small></summary>
+              <summary><span>Filtros avançados</span><small id="filter-summary-count">Nenhum filtro ativo</small></summary>
               <div class="filters-group">
                 <label class="filter-select-label"><span>Status</span><select id="status-filter" aria-label="Filtrar por status"><option value="todos">Todos os status</option><option value="Pendente">Pendente</option><option value="Confirmado">Confirmado</option><option value="Atendido">Atendido</option><option value="Cancelado">Cancelado</option><option value="Não compareceu">Não compareceu</option></select></label>
                 <label class="filter-select-label"><span>Serviço</span><select id="service-filter" aria-label="Filtrar por serviço"><option value="">Todos os serviços</option></select></label>
@@ -849,7 +938,7 @@
           <div class="table-responsive">
             <table>
               <thead>
-                <tr><th>Registrado</th><th>Cliente</th><th>Telefone / WhatsApp</th><th>Serviço &amp; Profissional</th><th>Data e horário</th><th>Status</th><th>Ações</th></tr>
+                <tr><th>Protocolo &amp; Data</th><th>Cliente</th><th>Telefone / WhatsApp</th><th>Serviço &amp; Profissional</th><th>Data e horário</th><th>Status</th><th>Ações</th></tr>
               </thead>
               <tbody id="appointments-tbody">
                 <tr><td colspan="7" class="table-loading">Carregando agendamentos...</td></tr>
@@ -872,7 +961,7 @@
                 <button type="button" class="calendar-mode-button" data-calendar-mode="day" aria-pressed="false">Dia</button>
               </div>
             </div>
-            <p class="calendar-guidance">Os horários disponíveis dependem da confirmação do salão. Solicitações sem horário definido aparecem como “A combinar”.</p>
+            <p class="calendar-guidance">Na visualização diária, clique em qualquer faixa livre para encaixar um atendimento na hora. Conflitos são sinalizados automaticamente.</p>
             <div class="calendar-viewport" id="calendar-content" aria-live="polite"></div>
           </section>
         </div>
@@ -885,7 +974,22 @@
     <div class="app-modal-sheet">
       <div class="sheet-handle"></div>
       <h3 id="detail-name" style="font-family: var(--font-serif); font-size: 26px; color: var(--olive-dark); margin-bottom: 4px;">Detalhes</h3>
-      <p id="detail-meta" style="font-size: 12.5px; color: var(--muted); margin-bottom: 16px;"></p>
+      <p id="detail-meta" style="font-size: 12px; color: var(--muted); margin-bottom: 12px;"></p>
+
+      <div class="crm-insight-strip" id="detail-crm-strip">
+        <span id="detail-crm-text">Histórico da cliente</span>
+        <strong id="detail-protocol-badge"></strong>
+      </div>
+
+      <div class="modal-status-pipeline" id="detail-status-pipeline" role="group" aria-label="Alterar status rapidamente">
+        <button type="button" class="status-pipe-btn" data-pipe="Pendente">⏳ Pendente</button>
+        <button type="button" class="status-pipe-btn" data-pipe="Confirmado">✓ Confirmado</button>
+        <button type="button" class="status-pipe-btn" data-pipe="Atendido">✦ Atendido</button>
+        <button type="button" class="status-pipe-btn" data-pipe="Cancelado">× Cancelado</button>
+        <button type="button" class="status-pipe-btn" data-pipe="Não compareceu">◌ Não compareceu</button>
+      </div>
+
+      <div class="inline-conflict-warning" id="detail-conflict-warning" hidden role="alert"></div>
 
       <div class="appointment-edit-grid">
         <div>
@@ -905,13 +1009,39 @@
           <input id="detail-time" type="time" class="admin-input">
         </div>
         <div>
+          <label for="detail-duration" class="admin-field-label">Duração estimada (min)</label>
+          <select id="detail-duration" class="admin-input">
+            <option value="30">30 min</option>
+            <option value="45">45 min</option>
+            <option value="60" selected>1h (60 min)</option>
+            <option value="90">1h 30min</option>
+            <option value="120">2h (120 min)</option>
+            <option value="150">2h 30min</option>
+            <option value="180">3h (180 min)</option>
+          </select>
+        </div>
+        <div>
+          <label for="detail-value" class="admin-field-label">Valor registrado (R$ · opcional)</label>
+          <input id="detail-value" type="number" step="0.01" min="0" class="admin-input" placeholder="Ex: 140.00">
+        </div>
+        <div>
           <label for="detail-obs" class="admin-field-label">Observações da cliente / internas</label>
-          <textarea id="detail-obs" class="admin-input" style="min-height: 100px; resize: vertical;"></textarea>
+          <textarea id="detail-obs" class="admin-input" style="min-height: 86px; resize: vertical;"></textarea>
+        </div>
+      </div>
+
+      <div class="concierge-wa-bar" id="detail-wa-bar">
+        <span>Mensagens rápidas de WhatsApp Concierge</span>
+        <div class="concierge-wa-actions">
+          <a id="detail-wa-confirm" href="#" target="_blank" rel="noopener noreferrer" class="concierge-wa-link">✓ Confirmar horário</a>
+          <a id="detail-wa-reminder" href="#" target="_blank" rel="noopener noreferrer" class="concierge-wa-link">⏰ Lembrete 24h</a>
+          <a id="detail-wa-reschedule" href="#" target="_blank" rel="noopener noreferrer" class="concierge-wa-link">↻ Reagendar</a>
+          <a id="detail-wa-thanks" href="#" target="_blank" rel="noopener noreferrer" class="concierge-wa-link">✦ Pós-atendimento</a>
         </div>
       </div>
 
       <div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
-        <a id="detail-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">💬 Chamar no WhatsApp</a>
+        <button type="button" class="btn btn-secondary btn-sm" id="detail-ics-btn">📅 Baixar .ICS</button>
         <div style="display: flex; gap: 8px;">
           <button type="button" class="btn btn-secondary btn-sm" id="detail-close-btn">Fechar</button>
           <button type="button" class="btn btn-primary btn-sm" id="detail-save-btn">Salvar alterações</button>
@@ -925,24 +1055,65 @@
     <div class="app-modal-sheet">
       <div class="sheet-handle"></div>
       <h3 style="font-family: var(--font-serif); font-size: 26px; color: var(--olive-dark); margin-bottom: 14px;">Novo Agendamento Manual</h3>
-      <form id="new-apt-form" style="display: grid; gap: 12px;">
-        <input id="new-name" class="admin-input" required placeholder="Nome completo da cliente *">
-        <input id="new-phone" class="admin-input" required placeholder="Telefone / WhatsApp *" maxlength="16">
-        <select id="new-service" class="admin-input" required>
-          <option value="" disabled selected>Selecione o serviço *</option>
-          <option value="Estética capilar">Estética capilar</option>
-          <option value="Unhas (manicure/pedicure)">Unhas (manicure/pedicure)</option>
-          <option value="Sobrancelhas">Design de Sobrancelhas</option>
-          <option value="Beleza e estética">Beleza e estética</option>
-          <option value="Combo Personalizado">Combo Personalizado</option>
-        </select>
+      <div class="inline-conflict-warning" id="new-conflict-warning" hidden role="alert"></div>
+      <form id="new-apt-form" class="new-apt-grid">
+        <div class="full"><input id="new-name" class="admin-input" required placeholder="Nome completo da cliente *"></div>
+        <div><input id="new-phone" class="admin-input" required placeholder="Telefone / WhatsApp *" maxlength="16"></div>
+        <div>
+          <select id="new-status" class="admin-input" aria-label="Status inicial">
+            <option value="Confirmado" selected>✅ Confirmado</option>
+            <option value="Pendente">⏳ Pendente</option>
+          </select>
+        </div>
+        <div class="full">
+          <select id="new-service" class="admin-input" required>
+            <option value="" disabled selected>Selecione o serviço *</option>
+            <option value="Estética capilar">Estética capilar</option>
+            <option value="Unhas (manicure/pedicure)">Unhas (manicure/pedicure)</option>
+            <option value="Sobrancelhas">Sobrancelhas</option>
+            <option value="Beleza e estética">Beleza e estética</option>
+            <option value="Combo Personalizado">Combo Personalizado</option>
+            <option value="Outro serviço">Outro serviço</option>
+          </select>
+        </div>
         <label class="new-appointment-field" for="new-date">Data do atendimento<input id="new-date" type="date" class="admin-input"></label>
-        <label class="new-appointment-field" for="new-time">Horário combinado (opcional)<input id="new-time" type="time" class="admin-input"></label>
-        <label class="new-appointment-field" for="new-professional">Profissional (opcional)<input id="new-professional" class="admin-input" list="professional-options" placeholder="Digite ou selecione um nome"></label>
-        <textarea id="new-obs" class="admin-input" placeholder="Observações (horário combinado, detalhes...)" style="min-height: 75px;"></textarea>
-        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px;">
+        <label class="new-appointment-field" for="new-time">Horário combinado<input id="new-time" type="time" class="admin-input"></label>
+        <label class="new-appointment-field" for="new-duration">Duração estimada
+          <select id="new-duration" class="admin-input">
+            <option value="30">30 min</option>
+            <option value="45">45 min</option>
+            <option value="60" selected>1h (60 min)</option>
+            <option value="90">1h 30min</option>
+            <option value="120">2h (120 min)</option>
+            <option value="150">2h 30min</option>
+            <option value="180">3h (180 min)</option>
+          </select>
+        </label>
+        <label class="new-appointment-field" for="new-value">Valor (R$ · opcional)<input id="new-value" type="number" step="0.01" min="0" class="admin-input" placeholder="Ex: 120.00"></label>
+        <label class="new-appointment-field full" for="new-professional">Profissional (opcional)<input id="new-professional" class="admin-input" list="professional-options" placeholder="Digite ou selecione um nome"></label>
+        <div class="full"><textarea id="new-obs" class="admin-input" placeholder="Observações (detalhes, preferências...)" style="min-height: 70px;"></textarea></div>
+        <div class="full" style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px;">
           <button type="button" class="btn btn-secondary btn-sm" id="new-cancel-btn">Cancelar</button>
-          <button type="submit" class="btn btn-primary btn-sm">Registrar</button>
+          <button type="submit" class="btn btn-primary btn-sm">Registrar agendamento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Block Time Slot Modal -->
+  <div class="app-modal-overlay" id="block-modal" role="dialog" aria-modal="true" aria-label="Bloquear faixa de horário">
+    <div class="app-modal-sheet">
+      <div class="sheet-handle"></div>
+      <h3 style="font-family: var(--font-serif); font-size: 25px; color: var(--olive-dark); margin-bottom: 6px;">Bloquear Horário na Agenda</h3>
+      <p style="font-size: 12.5px; color: var(--muted); margin-bottom: 14px;">Impede que novas solicitações escolham esta faixa no site público (ex: almoço, curso, folga ou feriado).</p>
+      <form id="block-slot-form" class="new-apt-grid">
+        <label class="new-appointment-field full" for="block-date">Data do bloqueio *<input id="block-date" type="date" class="admin-input" required></label>
+        <label class="new-appointment-field" for="block-start">Início *<input id="block-start" type="time" class="admin-input" value="12:00" required></label>
+        <label class="new-appointment-field" for="block-end">Término *<input id="block-end" type="time" class="admin-input" value="13:00" required></label>
+        <label class="new-appointment-field full" for="block-reason">Motivo (opcional)<input id="block-reason" class="admin-input" maxlength="140" placeholder="Ex: Intervalo da equipe, treinamento, feriado..."></label>
+        <div class="full" style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="block-cancel-btn">Cancelar</button>
+          <button type="submit" class="btn btn-primary btn-sm">Salvar bloqueio</button>
         </div>
       </form>
     </div>
@@ -964,11 +1135,17 @@
   </div>
 
   <script src="assets/js/app.js"></script>
+  <script src="assets/js/scheduling.js"></script>
   <script>
+    const S = window.SimoneScheduling;
     let currentFilter = "todos";
+    let currentDateScope = "all";
     let appointmentsList = [];
+    let blockedSlotsList = [];
+    let activeConflictsMap = new Map();
     let calendarMode = "month";
     let activeDetailId = null;
+    let activeDetailStatus = "Pendente";
     let pendingDeleteId = null;
 
     const authScreen = document.querySelector("#auth-screen");
@@ -1131,20 +1308,125 @@
         renderCalendar();
       });
     });
+    const blockModal = document.querySelector("#block-modal");
+
     document.querySelector("#show-list-view").addEventListener("click", () => setAppointmentView("list"));
     document.querySelector("#show-calendar-view").addEventListener("click", () => setAppointmentView("calendar"));
     document.querySelectorAll("[data-open-calendar]").forEach((link) => {
       link.addEventListener("click", () => setAppointmentView("calendar"));
     });
+
+    // Triage status pills & date scope pills
+    document.querySelector("#status-triage-pills").addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-triage-status]");
+      if (!btn) return;
+      currentFilter = btn.dataset.triageStatus;
+      if (currentFilter !== "__conflicts__") {
+        statusFilter.value = currentFilter;
+      } else {
+        statusFilter.value = "todos";
+      }
+      renderAll();
+    });
+
+    document.querySelector("#date-scope-pills").addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-date-scope]");
+      if (!btn) return;
+      currentDateScope = btn.dataset.dateScope;
+      document.querySelectorAll("[data-date-scope]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.dateScope === currentDateScope);
+      });
+      renderAll();
+    });
+
+    document.querySelector("#btn-filter-conflicts").addEventListener("click", () => {
+      currentFilter = "__conflicts__";
+      currentDateScope = "all";
+      document.querySelectorAll("[data-date-scope]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.dateScope === "all");
+      });
+      setAppointmentView("list");
+      renderAll();
+    });
+
+    // Block slot modal
+    document.querySelector("#btn-block-slot").addEventListener("click", () => {
+      const anchor = document.querySelector("#agenda-date").value || S.getTodayKey();
+      document.querySelector("#block-date").value = anchor;
+      blockModal.classList.add("open");
+    });
+    document.querySelector("#block-cancel-btn").addEventListener("click", () => blockModal.classList.remove("open"));
+    document.querySelector("#block-slot-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const dateVal = document.querySelector("#block-date").value;
+      const startVal = document.querySelector("#block-start").value;
+      const endVal = document.querySelector("#block-end").value;
+      const motivo = document.querySelector("#block-reason").value.trim() || "Horário bloqueado";
+      if (!dateVal || !startVal || !endVal || endVal <= startVal) {
+        showAppToast("Informe data e uma faixa válida (término maior que início).", "error");
+        return;
+      }
+      const client = getSupabaseClient();
+      if (!client) {
+        showAppToast("Conexão indisponível para salvar o bloqueio.", "error");
+        return;
+      }
+      const submitBtn = e.currentTarget.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      try {
+        const inicio = `${dateVal}T${startVal}:00-03:00`;
+        const fim = `${dateVal}T${endVal}:00-03:00`;
+        const { data, error } = await client
+          .from("bloqueios_agenda")
+          .insert([{ inicio, fim, motivo }])
+          .select("*")
+          .single();
+        if (error) throw error;
+        if (data) blockedSlotsList.push(data);
+        blockModal.classList.remove("open");
+        e.target.reset();
+        showAppToast("Horário bloqueado na agenda!", "success");
+        renderCalendar();
+      } catch (err) {
+        console.error("Falha ao criar bloqueio:", err);
+        showAppToast("Não foi possível bloquear. Execute o supabase-schema.sql atualizado para ativar bloqueios.", "error");
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    async function deleteBlockSlot(blockId) {
+      const client = getSupabaseClient();
+      if (!client) return;
+      try {
+        const { error } = await client.from("bloqueios_agenda").delete().eq("id", blockId);
+        if (error) throw error;
+        blockedSlotsList = blockedSlotsList.filter((b) => String(b.id) !== String(blockId));
+        showAppToast("Bloqueio removido.", "success", 2000);
+        renderCalendar();
+      } catch (err) {
+        console.error("Erro ao remover bloqueio:", err);
+        showAppToast("Não foi possível remover o bloqueio.", "error");
+      }
+    }
+
     calendarContent.addEventListener("click", (event) => {
-      const target = event.target.closest("[data-calendar-open], [data-calendar-day], [data-calendar-new]");
+      const target = event.target.closest("[data-calendar-open], [data-calendar-day], [data-calendar-new], [data-quick-confirm], [data-delete-block]");
       if (!target) return;
+      if (target.hasAttribute("data-delete-block")) {
+        deleteBlockSlot(target.dataset.deleteBlock);
+        return;
+      }
+      if (target.hasAttribute("data-quick-confirm")) {
+        updateAppointmentStatus(target.dataset.quickConfirm, "Confirmado");
+        return;
+      }
       if (target.hasAttribute("data-calendar-open")) {
         openDetailModal(target.dataset.calendarOpen);
         return;
       }
       if (target.hasAttribute("data-calendar-new")) {
-        openNewAppointment(target.dataset.calendarNew);
+        openNewAppointment(target.dataset.calendarNew, target.dataset.calendarTime || "");
         return;
       }
       document.querySelector("#agenda-date").value = target.dataset.calendarDay;
@@ -1165,12 +1447,13 @@
       }
 
       try {
-        const { data, error } = await client
-          .from("agendamentos")
-          .select("*")
-          .order("criado_em", { ascending: false });
-        if (error) throw error;
-        appointmentsList = data || [];
+        const [aptRes, blocksRes] = await Promise.all([
+          client.from("agendamentos").select("*").order("criado_em", { ascending: false }),
+          client.from("bloqueios_agenda").select("*").order("inicio", { ascending: true }).then((r) => r).catch(() => ({ data: [], error: true }))
+        ]);
+        if (aptRes.error) throw aptRes.error;
+        appointmentsList = aptRes.data || [];
+        blockedSlotsList = !blocksRes.error && Array.isArray(blocksRes.data) ? blocksRes.data : [];
         updateCalendarFilterOptions();
         renderAll();
         updateStats();
@@ -1210,24 +1493,137 @@
       updateStats();
     }
 
-    // Detail Modal (View & Edit Observacoes)
+    function getClientHistorySummary(item) {
+      const phoneDigits = String(item.telefone || "").replace(/\D/g, "");
+      const nameKey = String(item.nome || "").trim().toLowerCase();
+      const matches = appointmentsList.filter((a) => {
+        const aDigits = String(a.telefone || "").replace(/\D/g, "");
+        if (phoneDigits && aDigits) return aDigits === phoneDigits;
+        return nameKey && String(a.nome || "").trim().toLowerCase() === nameKey;
+      });
+      const attended = matches.filter((a) => a.status === "Atendido").length;
+      if (matches.length <= 1) return "Primeira solicitação desta cliente no sistema";
+      return `Cliente recorrente · ${matches.length} agendamentos (${attended} ${attended === 1 ? "atendido" : "atendidos"})`;
+    }
+
+    function refreshDetailConciergeLinks() {
+      const item = appointmentsList.find((a) => a.id == activeDetailId);
+      if (!item) return;
+      const draft = {
+        ...item,
+        servico: document.querySelector("#detail-service").value.trim() || item.servico,
+        profissional: document.querySelector("#detail-professional").value.trim() || null,
+        data_preferencia: document.querySelector("#detail-date").value || null,
+        hora_preferencia: document.querySelector("#detail-time").value || null,
+        duracao_minutos: Number(document.querySelector("#detail-duration").value) || 60
+      };
+      const phone = item.telefone;
+      const types = [
+        ["#detail-wa-confirm", "confirm"],
+        ["#detail-wa-reminder", "reminder"],
+        ["#detail-wa-reschedule", "reschedule"],
+        ["#detail-wa-thanks", "thanks"]
+      ];
+      types.forEach(([sel, type]) => {
+        const link = document.querySelector(sel);
+        const url = S.buildWhatsappUrl(phone, S.buildWhatsappMessage(type, draft));
+        link.href = url || "#";
+      });
+    }
+
+    function checkDetailConflicts() {
+      const warningEl = document.querySelector("#detail-conflict-warning");
+      const candidate = {
+        data_preferencia: document.querySelector("#detail-date").value || null,
+        hora_preferencia: document.querySelector("#detail-time").value || null,
+        duracao_minutos: Number(document.querySelector("#detail-duration").value) || 60,
+        profissional: document.querySelector("#detail-professional").value.trim() || null,
+        status: activeDetailStatus
+      };
+      if (!["Pendente", "Confirmado"].includes(activeDetailStatus)) {
+        warningEl.hidden = true;
+        return;
+      }
+      const conflicts = S.detectAppointmentConflicts(appointmentsList, candidate, activeDetailId);
+      if (conflicts.length) {
+        const names = conflicts.map((c) => `${c.nome} (${getAppointmentTime(c)} · ${c.servico})`).join("; ");
+        warningEl.innerHTML = `<strong>⚠ Conflito detectado neste horário:</strong> ${escapeHtmlSafe(names)}. Ajuste o horário ou atribua outra profissional.`;
+        warningEl.hidden = false;
+      } else {
+        warningEl.hidden = true;
+      }
+    }
+
+    function setModalPipelineStatus(status) {
+      activeDetailStatus = status;
+      document.querySelectorAll("#detail-status-pipeline [data-pipe]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.pipe === status);
+      });
+      checkDetailConflicts();
+    }
+
+    document.querySelector("#detail-status-pipeline").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-pipe]");
+      if (!btn) return;
+      setModalPipelineStatus(btn.dataset.pipe);
+    });
+
+    ["#detail-service", "#detail-professional", "#detail-date", "#detail-time", "#detail-duration"].forEach((sel) => {
+      document.querySelector(sel).addEventListener("input", () => {
+        refreshDetailConciergeLinks();
+        checkDetailConflicts();
+      });
+      document.querySelector(sel).addEventListener("change", () => {
+        refreshDetailConciergeLinks();
+        checkDetailConflicts();
+      });
+    });
+
+    // Detail Modal (View, Reschedule, Pipeline, CRM & Concierge)
     function openDetailModal(id) {
       const item = appointmentsList.find((a) => a.id == id);
       if (!item) return;
       activeDetailId = id;
       document.querySelector("#detail-name").textContent = item.nome;
-      document.querySelector("#detail-meta").textContent = `${item.telefone} · Status: ${item.status || "Pendente"}`;
+      document.querySelector("#detail-meta").textContent = `${item.telefone} · Registrado em ${item.criado_em ? new Date(item.criado_em).toLocaleDateString("pt-BR") : "—"}`;
+      document.querySelector("#detail-crm-text").textContent = getClientHistorySummary(item);
+      document.querySelector("#detail-protocol-badge").textContent = item.protocolo ? `#${item.protocolo}` : `#${item.id}`;
       document.querySelector("#detail-service").value = item.servico || "";
       document.querySelector("#detail-professional").value = item.profissional || "";
       document.querySelector("#detail-date").value = item.data_preferencia || "";
       document.querySelector("#detail-time").value = getAppointmentTime(item) || "";
+      const dur = String(item.duracao_minutos || S.getServiceDurationHint(item.servico));
+      const durSelect = document.querySelector("#detail-duration");
+      durSelect.value = [...durSelect.options].some((o) => o.value === dur) ? dur : "60";
+      document.querySelector("#detail-value").value = item.valor_servico != null ? String(item.valor_servico) : "";
       document.querySelector("#detail-obs").value = item.observacoes || "";
 
-      const waNum = normalizeWhatsappNumber(item.telefone);
-      const waMsg = encodeURIComponent(`Olá ${item.nome}! Aqui é a Simone do Salão. Estou entrando em contato sobre o seu agendamento de ${item.servico}.`);
-      document.querySelector("#detail-wa-btn").href = waNum ? `https://wa.me/${waNum}?text=${waMsg}` : "#";
+      setModalPipelineStatus(item.status || "Pendente");
+      refreshDetailConciergeLinks();
+      checkDetailConflicts();
       detailModal.classList.add("open");
     }
+
+    document.querySelector("#detail-ics-btn").addEventListener("click", () => {
+      const item = appointmentsList.find((a) => a.id == activeDetailId);
+      if (!item) return;
+      const draft = {
+        ...item,
+        servico: document.querySelector("#detail-service").value.trim() || item.servico,
+        profissional: document.querySelector("#detail-professional").value.trim() || null,
+        data_preferencia: document.querySelector("#detail-date").value || null,
+        hora_preferencia: document.querySelector("#detail-time").value || null,
+        duracao_minutos: Number(document.querySelector("#detail-duration").value) || 60,
+        status: activeDetailStatus
+      };
+      if (!draft.data_preferencia) {
+        showAppToast("Defina uma data antes de exportar para a agenda.", "error");
+        return;
+      }
+      if (S.downloadIcsFile(draft)) {
+        showAppToast("Arquivo .ICS gerado!", "success", 2200);
+      }
+    });
 
     document.querySelector("#detail-close-btn").addEventListener("click", () => detailModal.classList.remove("open"));
     document.querySelector("#detail-save-btn").addEventListener("click", async () => {
@@ -1236,6 +1632,9 @@
       const profissional = document.querySelector("#detail-professional").value.trim() || null;
       const data_preferencia = document.querySelector("#detail-date").value || null;
       const hora_preferencia = document.querySelector("#detail-time").value || null;
+      const duracao_minutos = Number(document.querySelector("#detail-duration").value) || 60;
+      const rawVal = document.querySelector("#detail-value").value.trim();
+      const valor_servico = rawVal !== "" && Number.isFinite(Number(rawVal)) ? Number(rawVal) : null;
       const obsVal = document.querySelector("#detail-obs").value.trim();
       if (!servico) {
         showAppToast("Informe o serviço do agendamento.", "error");
@@ -1246,33 +1645,34 @@
         showAppToast("Não foi possível conectar ao sistema para salvar as alterações.", "error");
         return;
       }
-      try {
-        const { data, error } = await client.from("agendamentos").update({
-          servico,
-          profissional,
-          data_preferencia,
-          hora_preferencia,
-          observacoes: obsVal || null
-        })
-          .eq("id", activeDetailId).select("id").maybeSingle();
-        if (error) throw error;
-        if (!data) throw new Error("Nenhum agendamento foi atualizado.");
-      } catch (error) {
-        console.error("Falha ao salvar alterações do agendamento:", error);
-        showAppToast("Não foi possível salvar. Verifique a atualização das colunas da agenda no supabase-schema.sql.", "error");
-        return;
-      }
-      const item = appointmentsList.find((a) => a.id == activeDetailId);
-      if (item) Object.assign(item, {
+      const patch = {
         servico,
         profissional,
         data_preferencia,
         hora_preferencia,
-        observacoes: obsVal
-      });
+        duracao_minutos,
+        valor_servico,
+        status: activeDetailStatus,
+        observacoes: obsVal || null
+      };
+      try {
+        const { data, error, schemaLevel } = await S.updateAppointmentAdaptive(client, activeDetailId, patch);
+        if (error) throw error;
+        if (!data) throw new Error("Nenhum agendamento foi atualizado.");
+        if (schemaLevel !== "full" && valor_servico != null) {
+          showAppToast("Salvo! Execute o supabase-schema.sql atualizado para persistir valor e duração.", "info", 4200);
+        } else {
+          showAppToast("Agendamento atualizado com sucesso!", "success");
+        }
+      } catch (error) {
+        console.error("Falha ao salvar alterações do agendamento:", error);
+        showAppToast("Não foi possível salvar as alterações. Tente novamente.", "error");
+        return;
+      }
+      const item = appointmentsList.find((a) => a.id == activeDetailId);
+      if (item) Object.assign(item, patch);
 
       detailModal.classList.remove("open");
-      showAppToast("Agendamento atualizado!", "success");
       renderAll();
       updateStats();
     });
@@ -1322,13 +1722,45 @@
     document.querySelector("#new-phone").addEventListener("input", (e) => {
       e.target.value = applyPhoneMask(e.target.value);
     });
-    function openNewAppointment(dateValue) {
+    document.querySelector("#new-service").addEventListener("change", (e) => {
+      const hint = String(S.getServiceDurationHint(e.target.value));
+      const durSelect = document.querySelector("#new-duration");
+      if ([...durSelect.options].some((o) => o.value === hint)) durSelect.value = hint;
+      checkNewConflicts();
+    });
+    ["#new-date", "#new-time", "#new-duration", "#new-professional"].forEach((sel) => {
+      document.querySelector(sel).addEventListener("change", checkNewConflicts);
+      document.querySelector(sel).addEventListener("input", checkNewConflicts);
+    });
+
+    function checkNewConflicts() {
+      const warningEl = document.querySelector("#new-conflict-warning");
+      const candidate = {
+        data_preferencia: document.querySelector("#new-date").value || null,
+        hora_preferencia: document.querySelector("#new-time").value || null,
+        duracao_minutos: Number(document.querySelector("#new-duration").value) || 60,
+        profissional: document.querySelector("#new-professional").value.trim() || null
+      };
+      const conflicts = S.detectAppointmentConflicts(appointmentsList, candidate, null);
+      if (conflicts.length) {
+        const names = conflicts.map((c) => `${c.nome} (${getAppointmentTime(c)} · ${c.servico})`).join("; ");
+        warningEl.innerHTML = `<strong>⚠ Atenção — conflito de horário:</strong> ${escapeHtmlSafe(names)}.`;
+        warningEl.hidden = false;
+      } else {
+        warningEl.hidden = true;
+      }
+    }
+
+    function openNewAppointment(dateValue, timeValue = "") {
       const selectedDate = dateValue || (!document.querySelector("#calendar-view").hidden ? document.querySelector("#agenda-date").value : "");
       document.querySelector("#new-date").value = selectedDate;
+      document.querySelector("#new-time").value = timeValue || "";
+      document.querySelector("#new-conflict-warning").hidden = true;
+      checkNewConflicts();
       newModal.classList.add("open");
     }
 
-    btnNewApt.addEventListener("click", () => openNewAppointment(""));
+    btnNewApt.addEventListener("click", () => openNewAppointment("", ""));
     document.querySelector("#new-cancel-btn").addEventListener("click", () => newModal.classList.remove("open"));
 
     document.querySelector("#new-apt-form").addEventListener("submit", async (e) => {
@@ -1336,8 +1768,12 @@
       const nome = document.querySelector("#new-name").value.trim();
       const telefone = document.querySelector("#new-phone").value.trim();
       const servico = document.querySelector("#new-service").value;
+      const status = document.querySelector("#new-status").value || "Confirmado";
       const data_preferencia = document.querySelector("#new-date").value || null;
       const hora_preferencia = document.querySelector("#new-time").value || null;
+      const duracao_minutos = Number(document.querySelector("#new-duration").value) || 60;
+      const rawVal = document.querySelector("#new-value").value.trim();
+      const valor_servico = rawVal !== "" && Number.isFinite(Number(rawVal)) ? Number(rawVal) : null;
       const profissional = document.querySelector("#new-professional").value.trim() || null;
       const observacoes = document.querySelector("#new-obs").value.trim() || null;
 
@@ -1349,17 +1785,28 @@
       const submitButton = e.currentTarget.querySelector('button[type="submit"]');
       submitButton.disabled = true;
       try {
-        const { data, error } = await client.from("agendamentos").insert({
-          nome, telefone, servico, data_preferencia, hora_preferencia, profissional, observacoes, status: "Confirmado",
+        const record = {
+          nome,
+          telefone,
+          servico,
+          data_preferencia,
+          hora_preferencia,
+          profissional,
+          protocolo: S.generateProtocol(new Date()),
+          duracao_minutos,
+          valor_servico,
+          observacoes,
+          status,
           consentimento_lgpd: true,
           consentimento_em: new Date().toISOString()
-        }).select("*").single();
+        };
+        const { data, error } = await S.insertAppointmentAdaptive(client, record, true);
         if (error) throw error;
         if (!data) throw new Error("O sistema não retornou o agendamento criado.");
         appointmentsList.unshift(data);
       } catch (error) {
         console.error("Falha ao criar agendamento manual:", error);
-        showAppToast("Não foi possível criar o agendamento. Verifique se a versão atualizada do supabase-schema.sql foi aplicada.", "error");
+        showAppToast("Não foi possível criar o agendamento. Tente novamente.", "error");
         submitButton.disabled = false;
         return;
       }
@@ -1372,26 +1819,72 @@
       updateStats();
     });
 
-    function getFilteredList() {
+    function matchesDateScope(item) {
+      if (currentDateScope === "all") return true;
+      const today = S.getTodayKey();
+      const tomorrow = S.addDays(today, 1);
+      const nextWeekEnd = S.addDays(today, 7);
+      if (currentDateScope === "today") return item.data_preferencia === today;
+      if (currentDateScope === "tomorrow") return item.data_preferencia === tomorrow;
+      if (currentDateScope === "week") return Boolean(item.data_preferencia && item.data_preferencia >= today && item.data_preferencia <= nextWeekEnd);
+      if (currentDateScope === "unscheduled") return !item.data_preferencia || !getAppointmentTime(item);
+      return true;
+    }
+
+    function getFilteredList(ignoreDateScope = false) {
       const searchTerm = searchInput.value.trim().toLowerCase();
       const selectedService = serviceFilter.value;
       const selectedProfessional = professionalFilter.value;
       return appointmentsList.filter((item) => {
-        const matchesFilter = currentFilter === "todos" || item.status === currentFilter;
+        const matchesFilter = currentFilter === "todos"
+          ? true
+          : currentFilter === "__conflicts__"
+            ? activeConflictsMap.has(String(item.id))
+            : item.status === currentFilter;
+        const matchesScope = ignoreDateScope ? true : matchesDateScope(item);
         const matchesService = !selectedService || item.servico === selectedService;
         const itemProfessional = String(item.profissional || "").trim();
         const matchesProfessional = !selectedProfessional ||
           (selectedProfessional === "__unassigned__" ? !itemProfessional : itemProfessional === selectedProfessional);
         const matchesSearch = !searchTerm ||
-          [item.nome, item.telefone, item.servico, item.profissional, item.observacoes]
+          [item.nome, item.telefone, item.protocolo, item.id, item.servico, item.profissional, item.observacoes]
             .some((value) => String(value || "").toLowerCase().includes(searchTerm));
-        return matchesFilter && matchesService && matchesProfessional && matchesSearch;
+        return matchesFilter && matchesScope && matchesService && matchesProfessional && matchesSearch;
+      });
+    }
+
+    function updateTriageCountsAndConflicts() {
+      activeConflictsMap = S.findAllConflictIds(appointmentsList);
+      const conflictCount = activeConflictsMap.size;
+
+      document.querySelector("#triage-count-todos").textContent = String(appointmentsList.length);
+      ["Pendente", "Confirmado", "Atendido", "Cancelado"].forEach((st) => {
+        const el = document.querySelector(`#triage-count-${st}`);
+        if (el) el.textContent = String(appointmentsList.filter((a) => a.status === st).length);
+      });
+
+      const conflictPill = document.querySelector("#triage-conflicts-pill");
+      const conflictAlert = document.querySelector("#conflict-alert-bar");
+      if (conflictCount > 0) {
+        conflictPill.hidden = false;
+        document.querySelector("#triage-count-conflicts").textContent = String(conflictCount);
+        conflictAlert.hidden = false;
+        document.querySelector("#conflict-alert-text").innerHTML = `<strong>⚠ ${conflictCount} ${conflictCount === 1 ? "agendamento com conflito" : "agendamentos com sobreposição"} de horário</strong> na agenda ativa.`;
+      } else {
+        conflictPill.hidden = true;
+        conflictAlert.hidden = true;
+        if (currentFilter === "__conflicts__") currentFilter = "todos";
+      }
+
+      document.querySelectorAll("[data-triage-status]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.triageStatus === currentFilter);
       });
     }
 
     function updateFilterSummary() {
       const activeFilters = [
         currentFilter !== "todos",
+        currentDateScope !== "all",
         Boolean(serviceFilter.value),
         Boolean(professionalFilter.value),
         Boolean(searchInput.value.trim())
@@ -1418,14 +1911,24 @@
       document.querySelector("#professional-options").replaceChildren(...professionalNames.map((name) => new Option(name, name)));
     }
 
+    function getSmartWhatsappUrl(item) {
+      const type = item.status === "Confirmado"
+        ? "reminder"
+        : item.status === "Atendido"
+          ? "thanks"
+          : "confirm";
+      return S.buildWhatsappUrl(item.telefone, S.buildWhatsappMessage(type, item));
+    }
+
     function renderAll() {
+      updateTriageCountsAndConflicts();
       updateCalendarFilterOptions();
       updateFilterSummary();
-      const filtered = getFilteredList();
+      const filtered = getFilteredList(false);
       renderCalendar();
 
       if (filtered.length === 0) {
-        const emptyHtml = `<tr><td colspan="7" style="text-align:center;padding:36px;color:var(--muted);">Nenhum agendamento encontrado.</td></tr>`;
+        const emptyHtml = `<tr><td colspan="7" style="text-align:center;padding:36px;color:var(--muted);">Nenhum agendamento encontrado com os filtros atuais.</td></tr>`;
         appointmentsTbody.innerHTML = emptyHtml;
         appointmentsMobile.innerHTML = `<div style="text-align:center;padding:28px;color:var(--muted);">Nenhum agendamento encontrado.</div>`;
         return;
@@ -1435,25 +1938,41 @@
         const dateCreated = item.criado_em ? new Date(item.criado_em).toLocaleDateString("pt-BR", {
           day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit"
         }) : "-";
-        const waNum = normalizeWhatsappNumber(item.telefone);
-        const waMsg = encodeURIComponent(`Olá ${item.nome}! Aqui é a Simone do Salão. Estou entrando em contato sobre o seu agendamento de ${item.servico}.`);
+        const waUrl = getSmartWhatsappUrl(item);
+        const hasConflict = activeConflictsMap.has(String(item.id));
+        const protocolLabel = item.protocolo ? `#${item.protocolo}` : `#${item.id}`;
+        const durLabel = item.duracao_minutos ? S.formatDuration(item.duracao_minutos) : "";
+        const valLabel = item.valor_servico != null ? S.formatCurrencyBrl(item.valor_servico) : "";
 
         return `
           <tr>
-            <td><small style="color: var(--muted);">${dateCreated}</small></td>
-            <td><strong>${escapeHtmlSafe(item.nome)}</strong></td>
             <td>
-              <div style="display:flex;align-items:center;gap:8px;">
+              <strong style="font-size:9.5px;color:#7e4650;">${escapeHtmlSafe(protocolLabel)}</strong>
+              <small style="display:block;color: var(--muted);margin-top:2px;">${dateCreated}</small>
+            </td>
+            <td>
+              <strong>${escapeHtmlSafe(item.nome)}</strong>
+              ${hasConflict ? `<span class="conflict-badge" title="Sobreposição de horário na agenda">⚠ Conflito</span>` : ""}
+            </td>
+            <td>
+              <div style="display:flex;align-items:center;gap:6px;">
                 <span>${escapeHtmlSafe(item.telefone)}</span>
-                ${waNum ? `<a href="https://wa.me/${waNum}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm" style="min-height:30px;padding:0 10px;" title="WhatsApp">💬</a>` : ""}
+                ${waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm" style="min-height:28px;padding:0 9px;" title="Enviar mensagem concierge no WhatsApp">💬</a>` : ""}
               </div>
             </td>
             <td>
-              <div>${escapeHtmlSafe(item.servico)}</div>
-              ${item.profissional ? `<span class="obs-snippet">Profissional: ${escapeHtmlSafe(item.profissional)}</span>` : ""}
+              <div><strong>${escapeHtmlSafe(item.servico)}</strong></div>
+              <div style="margin-top:3px;">
+                ${durLabel ? `<span class="meta-chip">⏱ ${escapeHtmlSafe(durLabel)}</span>` : ""}
+                ${valLabel ? `<span class="meta-chip value-chip">${escapeHtmlSafe(valLabel)}</span>` : ""}
+              </div>
+              ${item.profissional ? `<span class="obs-snippet">Especialista: ${escapeHtmlSafe(item.profissional)}</span>` : ""}
               ${item.observacoes ? `<span class="obs-snippet" title="${escapeHtmlSafe(item.observacoes)}">📝 ${escapeHtmlSafe(item.observacoes)}</span>` : ""}
             </td>
-            <td><strong>${item.data_preferencia ? formatBrDate(item.data_preferencia) : "A combinar"}</strong><small class="obs-snippet">${escapeHtmlSafe(getAppointmentTime(item) ? `${getAppointmentTime(item)} · ` : "")}${item.data_preferencia && !getAppointmentTime(item) ? "Horário a confirmar" : ""}</small></td>
+            <td>
+              <strong>${item.data_preferencia ? formatBrDate(item.data_preferencia) : "A combinar"}</strong>
+              <small class="obs-snippet">${escapeHtmlSafe(getAppointmentTime(item) ? `${getAppointmentTime(item)}` : item.data_preferencia ? "Horário a confirmar" : "Data a combinar")}</small>
+            </td>
             <td>
               <select class="status-select" onchange="updateAppointmentStatus('${item.id}', this.value)">
                 <option value="Pendente" ${item.status === "Pendente" ? "selected" : ""}>⏳ Pendente</option>
@@ -1464,8 +1983,9 @@
               </select>
             </td>
             <td>
-              <div style="display:flex;gap:6px;">
-                <button type="button" onclick="openDetailModal('${item.id}')" class="icon-btn" title="Ver/Editar Notas">📝</button>
+              <div style="display:flex;gap:5px;align-items:center;">
+                ${item.status === "Pendente" ? `<button type="button" onclick="updateAppointmentStatus('${item.id}', 'Confirmado')" class="quick-confirm-btn" title="Confirmar agendamento em 1 clique">✓ Confirmar</button>` : ""}
+                <button type="button" onclick="openDetailModal('${item.id}')" class="icon-btn" title="Gerenciar, reagendar e WhatsApp">✎</button>
                 <button type="button" onclick="askDeleteAppointment('${item.id}')" class="icon-btn" title="Excluir">🗑️</button>
               </div>
             </td>
@@ -1474,13 +1994,17 @@
       }).join("");
 
       appointmentsMobile.innerHTML = filtered.map((item) => {
-        const waNum = normalizeWhatsappNumber(item.telefone);
-        const waMsg = encodeURIComponent(`Olá ${item.nome}! Aqui é a Simone do Salão. Estou entrando em contato sobre o seu agendamento de ${item.servico}.`);
+        const waUrl = getSmartWhatsappUrl(item);
+        const hasConflict = activeConflictsMap.has(String(item.id));
+        const protocolLabel = item.protocolo ? `#${item.protocolo}` : `#${item.id}`;
+        const valLabel = item.valor_servico != null ? S.formatCurrencyBrl(item.valor_servico) : "";
         return `
-          <div class="apt-mobile-card">
+          <div class="apt-mobile-card" ${hasConflict ? 'style="border-color:#ebb2b8;"' : ""}>
             <div class="apt-mobile-top">
               <div>
-                <strong style="font-size:15px;color:var(--olive-dark);">${escapeHtmlSafe(item.nome)}</strong>
+                <span style="font-size:10px;font-weight:700;color:#874955;">${escapeHtmlSafe(protocolLabel)}</span>
+                ${hasConflict ? `<span class="conflict-badge">⚠ Conflito</span>` : ""}
+                <strong style="display:block;font-size:15px;color:var(--olive-dark);">${escapeHtmlSafe(item.nome)}</strong>
                 <div style="font-size:12px;color:var(--muted);">${escapeHtmlSafe(item.telefone)}</div>
               </div>
               <select class="status-select" onchange="updateAppointmentStatus('${item.id}', this.value)">
@@ -1492,14 +2016,16 @@
               </select>
             </div>
             <div style="font-size:13px;">
-              <strong>Serviço:</strong> ${escapeHtmlSafe(item.servico)}<br>
+              <strong>Serviço:</strong> ${escapeHtmlSafe(item.servico)}${item.duracao_minutos ? ` (~${escapeHtmlSafe(S.formatDuration(item.duracao_minutos))})` : ""}<br>
               <strong>Data:</strong> ${item.data_preferencia ? formatBrDate(item.data_preferencia) : "A combinar"}${getAppointmentTime(item) ? ` · ${escapeHtmlSafe(getAppointmentTime(item))}` : ""}
-              ${item.profissional ? `<br><strong>Profissional:</strong> ${escapeHtmlSafe(item.profissional)}` : ""}
+              ${item.profissional ? `<br><strong>Especialista:</strong> ${escapeHtmlSafe(item.profissional)}` : ""}
+              ${valLabel ? `<br><strong>Valor:</strong> ${escapeHtmlSafe(valLabel)}` : ""}
               ${item.observacoes ? `<div style="margin-top:4px;color:var(--muted);">📝 ${escapeHtmlSafe(item.observacoes)}</div>` : ""}
             </div>
-            <div style="display:flex;gap:8px;justify-content:flex-end;padding-top:6px;border-top:1px dashed var(--sand);">
-              ${waNum ? `<a href="https://wa.me/${waNum}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm" style="min-height:34px;padding:0 12px;">💬 WhatsApp</a>` : ""}
-              <button type="button" onclick="openDetailModal('${item.id}')" class="btn btn-secondary btn-sm" style="min-height:34px;padding:0 12px;">📝 Nota</button>
+            <div style="display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end;padding-top:8px;border-top:1px dashed var(--sand);">
+              ${item.status === "Pendente" ? `<button type="button" onclick="updateAppointmentStatus('${item.id}', 'Confirmado')" class="quick-confirm-btn">✓ Confirmar</button>` : ""}
+              ${waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm" style="min-height:32px;padding:0 11px;">💬 WhatsApp</a>` : ""}
+              <button type="button" onclick="openDetailModal('${item.id}')" class="btn btn-secondary btn-sm" style="min-height:32px;padding:0 11px;">✎ Gerenciar</button>
               <button type="button" onclick="askDeleteAppointment('${item.id}')" class="icon-btn" title="Excluir">🗑️</button>
             </div>
           </div>
@@ -1521,8 +2047,31 @@
     }
 
     function getAppointmentTime(item) {
-      const time = String(item.hora_preferencia || "").slice(0, 5);
-      return /^([01]\d|2[0-3]):[0-5]\d$/.test(time) ? time : "";
+      return S.normalizeTime(item.hora_preferencia);
+    }
+
+    function getBlocksForDate(dateKey) {
+      return blockedSlotsList
+        .map((b) => {
+          const startDate = new Date(b.inicio);
+          const endDate = new Date(b.fim);
+          if (Number.isNaN(startDate.getTime()) || Number.isNaN(endDate.getTime())) return null;
+          const bKey = new Intl.DateTimeFormat("en-CA", {
+            timeZone: S.STUDIO_TIMEZONE, year: "numeric", month: "2-digit", day: "2-digit"
+          }).format(startDate);
+          if (bKey !== dateKey) return null;
+          const fmtTime = (d) => new Intl.DateTimeFormat("pt-BR", {
+            timeZone: S.STUDIO_TIMEZONE, hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+          }).format(d);
+          return {
+            id: b.id,
+            startTime: fmtTime(startDate),
+            endTime: fmtTime(endDate),
+            startHour: fmtTime(startDate).slice(0, 2),
+            motivo: b.motivo || "Horário bloqueado"
+          };
+        })
+        .filter(Boolean);
     }
 
     function setAppointmentView(view) {
@@ -1551,16 +2100,17 @@
     }
 
     function getCalendarItems(dateKey) {
-      return getFilteredList()
+      return getFilteredList(true)
         .filter((item) => item.data_preferencia === dateKey)
         .sort((a, b) => (getAppointmentTime(a) || "99:99").localeCompare(getAppointmentTime(b) || "99:99"));
     }
 
     function getCalendarEventMarkup(item) {
       const time = getAppointmentTime(item);
+      const hasConflict = activeConflictsMap.has(String(item.id));
       const serviceLabel = [item.servico, item.profissional].filter(Boolean).join(" · ");
       return `<button type="button" class="calendar-event" data-status="${escapeHtmlSafe(item.status || "Pendente")}" data-calendar-open="${escapeHtmlSafe(item.id)}" aria-label="Abrir agendamento de ${escapeHtmlSafe(item.nome || "cliente")}">
-        <span class="calendar-event-time">${escapeHtmlSafe(time || "A combinar")}</span>
+        <span class="calendar-event-time">${escapeHtmlSafe(time || "A combinar")}${hasConflict ? ` <strong style="color:#b42318;">⚠</strong>` : ""}</span>
         <span class="calendar-event-name">${escapeHtmlSafe(item.nome || "Cliente")}</span>
         <span class="calendar-event-service">${escapeHtmlSafe(serviceLabel || "Serviço não informado")}</span>
       </button>`;
@@ -1583,6 +2133,7 @@
         date.setDate(1 - dayOffset + index);
         const key = localDateKey(date);
         const items = getCalendarItems(key);
+        const dayHasConflict = items.some((i) => activeConflictsMap.has(String(i.id)));
         const classes = ["calendar-day-cell"];
         if (date.getMonth() !== anchorDate.getMonth()) classes.push("outside-month");
         if (key === todayKey) classes.push("is-today");
@@ -1591,7 +2142,7 @@
         return `<div class="${classes.join(" ")}">
           <div class="calendar-day-heading">
             <button type="button" class="calendar-day-number" data-calendar-day="${key}" aria-label="Ver ${new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long" }).format(date)}">${date.getDate()}</button>
-            <span class="calendar-day-count">${items.length ? `${items.length} ${items.length === 1 ? "agendamento" : "agendamentos"}` : ""}</span>
+            <span class="calendar-day-count">${items.length ? `${items.length}${dayHasConflict ? `<span class="calendar-day-conflict-dot" title="Conflito neste dia"></span>` : ""}` : ""}</span>
             <button type="button" class="calendar-add-button" data-calendar-new="${key}" aria-label="Novo agendamento em ${new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long" }).format(date)}">+</button>
           </div>
           <div class="calendar-event-list">${visibleItems}${moreItems}</div>
@@ -1610,47 +2161,124 @@
         date.setDate(start.getDate() + index);
         const key = localDateKey(date);
         const items = getCalendarItems(key);
+        const blocks = getBlocksForDate(key);
         const label = new Intl.DateTimeFormat("pt-BR", { weekday: "short" }).format(date).replace(".", "");
-        return `<section class="calendar-week-column">
+        return `<section class="calendar-week-column" ${key === todayKey ? 'style="background:#fffafb;"' : ""}>
           <header class="calendar-week-heading">
             <button type="button" data-calendar-day="${key}" aria-label="Ver agenda de ${new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long" }).format(date)}">${label} ${date.getDate()}</button>
-            <small>${items.length} ${items.length === 1 ? "agendamento" : "agendamentos"}</small>
+            <small>${items.length} ${items.length === 1 ? "atend." : "atends."}</small>
             <button type="button" class="calendar-add-button" data-calendar-new="${key}" aria-label="Novo agendamento neste dia">+</button>
           </header>
-          <div class="calendar-week-events">${items.length ? items.map(getCalendarEventMarkup).join("") : `<span class="calendar-more-events">${key === todayKey ? "Sem agendamentos" : "Sem registros"}</span>`}</div>
+          <div class="calendar-week-events">
+            ${blocks.map((b) => `<div class="calendar-block-card" style="padding:5px 7px;font-size:8px;"><span>⊘ ${escapeHtmlSafe(b.startTime)}–${escapeHtmlSafe(b.endTime)} · ${escapeHtmlSafe(b.motivo)}</span></div>`).join("")}
+            ${items.length ? items.map(getCalendarEventMarkup).join("") : !blocks.length ? `<span class="calendar-more-events">${key === todayKey ? "Agenda livre" : "Sem registros"}</span>` : ""}
+          </div>
         </section>`;
       }).join("")}</div>`;
+    }
+
+    function renderDayEventCard(item) {
+      const time = getAppointmentTime(item);
+      const dur = Number(item.duracao_minutos) || 60;
+      const startMin = S.parseTimeToMinutes(time);
+      const timeRange = startMin != null ? `${time} – ${S.minutesToTime(startMin + dur)}` : "Horário a combinar";
+      const professional = item.profissional || "Profissional a definir";
+      const hasConflict = activeConflictsMap.has(String(item.id));
+      const waUrl = getSmartWhatsappUrl(item);
+      return `<article class="calendar-day-event ${hasConflict ? "has-conflict" : ""}" data-status="${escapeHtmlSafe(item.status || "Pendente")}">
+        <button type="button" data-calendar-open="${escapeHtmlSafe(item.id)}" style="border:0;background:transparent;text-align:left;cursor:pointer;min-width:0;">
+          <strong>${escapeHtmlSafe(item.nome || "Cliente")}${hasConflict ? ` <span class="conflict-badge">⚠ Conflito</span>` : ""}</strong>
+          <small>${escapeHtmlSafe(timeRange)} · ${escapeHtmlSafe(item.telefone || "")}</small>
+        </button>
+        <div style="min-width:0;">
+          <strong>${escapeHtmlSafe(item.servico || "Serviço não informado")}</strong>
+          <small>${escapeHtmlSafe(professional)}${item.valor_servico != null ? ` · ${escapeHtmlSafe(S.formatCurrencyBrl(item.valor_servico))}` : ""}</small>
+        </div>
+        <div class="calendar-day-event-actions">
+          ${item.status === "Pendente" ? `<button type="button" class="quick-confirm-btn" data-quick-confirm="${escapeHtmlSafe(item.id)}">✓ Confirmar</button>` : ""}
+          ${waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="icon-btn" title="WhatsApp Concierge">💬</a>` : ""}
+          <select class="status-select" aria-label="Status de ${escapeHtmlSafe(item.nome || "cliente")}" onchange="updateAppointmentStatus('${escapeHtmlSafe(item.id)}', this.value)">
+            ${["Pendente", "Confirmado", "Atendido", "Cancelado", "Não compareceu"].map((status) => `<option value="${status}" ${item.status === status ? "selected" : ""}>${status}</option>`).join("")}
+          </select>
+          <button type="button" class="icon-btn" data-calendar-open="${escapeHtmlSafe(item.id)}" aria-label="Editar agendamento">✎</button>
+        </div>
+      </article>`;
     }
 
     function renderDayCalendar(anchorDate) {
       const key = localDateKey(anchorDate);
       const items = getCalendarItems(key);
-      if (!items.length) return `<div class="calendar-empty">Nenhum agendamento nesta data.<br>Use “+ Novo” para registrar um atendimento.</div>`;
-      const groups = new Map();
-      items.forEach((item) => {
-        const time = getAppointmentTime(item) || "Horário a combinar";
-        if (!groups.has(time)) groups.set(time, []);
-        groups.get(time).push(item);
+      const blocks = getBlocksForDate(key);
+      const hours = S.getBusinessHoursForDate(key);
+      const openHour = hours ? Math.floor(hours.open / 60) : 9;
+      const closeHour = hours ? Math.ceil(hours.close / 60) : 18;
+
+      const scheduledItems = items.filter((i) => Boolean(getAppointmentTime(i)));
+      const unscheduledItems = items.filter((i) => !getAppointmentTime(i));
+
+      // Compute real day occupancy (active scheduled minutes vs operating minutes)
+      const activeScheduledMins = scheduledItems
+        .filter((i) => ["Pendente", "Confirmado", "Atendido"].includes(i.status || "Pendente"))
+        .reduce((sum, i) => sum + (Number(i.duracao_minutos) || 60), 0);
+      const totalDayMins = hours ? (hours.close - hours.open) : 9 * 60;
+      const occupancyPct = Math.min(100, Math.round((activeScheduledMins / Math.max(60, totalDayMins)) * 100));
+
+      // Collect hour buckets (studio hours + any out-of-hours scheduled items)
+      const hourSet = new Set();
+      for (let h = openHour; h < closeHour; h += 1) hourSet.add(h);
+      scheduledItems.forEach((i) => {
+        const h = Number(getAppointmentTime(i).slice(0, 2));
+        if (Number.isFinite(h)) hourSet.add(h);
       });
-      return `<div class="calendar-day-agenda">${[...groups.entries()].map(([time, group]) => `
-        <div class="calendar-agenda-row">
-          <div class="calendar-agenda-time">${escapeHtmlSafe(time)}</div>
-          <div class="calendar-agenda-items">${group.map((item) => {
-            const professional = item.profissional || "Profissional a definir";
-            return `<article class="calendar-day-event" data-status="${escapeHtmlSafe(item.status || "Pendente")}">
-              <button type="button" data-calendar-open="${escapeHtmlSafe(item.id)}" style="border:0;background:transparent;text-align:left;cursor:pointer;">
-                <strong>${escapeHtmlSafe(item.nome || "Cliente")}</strong><small>${escapeHtmlSafe(item.telefone || "")}</small>
-              </button>
-              <div><strong>${escapeHtmlSafe(item.servico || "Serviço não informado")}</strong><small>${escapeHtmlSafe(professional)}</small></div>
-              <div class="calendar-day-event-actions">
-                <select class="status-select" aria-label="Status de ${escapeHtmlSafe(item.nome || "cliente")}" onchange="updateAppointmentStatus('${escapeHtmlSafe(item.id)}', this.value)">
-                  ${["Pendente", "Confirmado", "Atendido", "Cancelado", "Não compareceu"].map((status) => `<option value="${status}" ${item.status === status ? "selected" : ""}>${status}</option>`).join("")}
-                </select>
-                <button type="button" class="icon-btn" data-calendar-open="${escapeHtmlSafe(item.id)}" aria-label="Editar agendamento">✎</button>
+      blocks.forEach((b) => {
+        const h = Number(b.startHour);
+        if (Number.isFinite(h)) hourSet.add(h);
+      });
+      const sortedHours = [...hourSet].sort((a, b) => a - b);
+
+      const occupancyBar = `
+        <div class="day-occupancy-bar">
+          <div class="occupancy-meter-wrap">
+            <strong>Ocupação do dia: ${occupancyPct}%</strong>
+            <div class="occupancy-track"><span style="width:${occupancyPct}%"></span></div>
+            <small>${S.formatDuration(activeScheduledMins) || "0 min"} agendados${hours ? ` · Funcionamento ${hours.label}` : " · Sob consulta"}</small>
+          </div>
+          <small>${unscheduledItems.length ? `${unscheduledItems.length} sem horário definido` : "Todos os agendamentos com horário"}</small>
+        </div>
+      `;
+
+      const unscheduledHtml = unscheduledItems.length
+        ? `<div class="unscheduled-tray">
+            <p class="unscheduled-tray-title">◷ Aguardando definição de horário (${unscheduledItems.length})</p>
+            <div style="display:grid;gap:7px;">${unscheduledItems.map(renderDayEventCard).join("")}</div>
+          </div>`
+        : "";
+
+      const timelineRows = sortedHours
+        .map((h) => {
+          const hourLabel = `${String(h).padStart(2, "0")}:00`;
+          const hourItems = scheduledItems.filter((i) => Number(getAppointmentTime(i).slice(0, 2)) === h);
+          const hourBlocks = blocks.filter((b) => Number(b.startHour) === h);
+          const hasContent = hourItems.length > 0 || hourBlocks.length > 0;
+          return `
+            <div class="calendar-agenda-row ${hasContent ? "" : "is-empty-slot"}">
+              <div class="calendar-agenda-time">${hourLabel}</div>
+              <div class="calendar-agenda-items">
+                ${hourBlocks.map((b) => `
+                  <div class="calendar-block-card">
+                    <span><strong>⊘ Bloqueado (${escapeHtmlSafe(b.startTime)} – ${escapeHtmlSafe(b.endTime)})</strong> · ${escapeHtmlSafe(b.motivo)}</span>
+                    <button type="button" data-delete-block="${escapeHtmlSafe(b.id)}">Desbloquear</button>
+                  </div>
+                `).join("")}
+                ${hourItems.map(renderDayEventCard).join("")}
+                ${!hasContent ? `<button type="button" class="slot-fit-btn" data-calendar-new="${key}" data-calendar-time="${hourLabel}">+ Encaixar atendimento às ${hourLabel}</button>` : ""}
               </div>
-            </article>`;
-          }).join("")}</div>
-        </div>`).join("")}</div>`;
+            </div>
+          `;
+        })
+        .join("");
+
+      return `<div style="padding:12px;">${occupancyBar}${unscheduledHtml}<div class="calendar-day-agenda" style="border:1px solid #f0e2e4;border-radius:12px;overflow:hidden;">${timelineRows}</div></div>`;
     }
 
     function renderCalendar() {
@@ -1802,7 +2430,7 @@
     }
 
     function renderTodayAgenda(items) {
-      const recent = [...items].sort((a, b) => (getAppointmentDate(b)?.getTime() || 0) - (getAppointmentDate(a)?.getTime() || 0)).slice(0, 5);
+      const recent = [...items].sort((a, b) => (getAppointmentTime(a) || "99:99").localeCompare(getAppointmentTime(b) || "99:99")).slice(0, 5);
       document.querySelector("#today-schedule").innerHTML = recent.length
         ? recent.map((item) => {
           const scheduleDetails = [item.servico || "Serviço não informado", getAppointmentTime(item) || "Horário a confirmar", item.profissional].filter(Boolean).join(" · ");
@@ -1812,7 +2440,7 @@
             <small>${escapeHtmlSafe(scheduleDetails)}</small>
           </div>`;
         }).join("")
-        : `<div class="empty-state">Nenhuma solicitação com preferência para hoje.</div>`;
+        : `<div class="empty-state">Nenhuma solicitação com preferência para esta data.</div>`;
     }
 
     function renderRecentClients(periodStart) {
@@ -1832,6 +2460,9 @@
     }
 
     function renderOperationalSummary(todayItems) {
+      const dayRevenue = todayItems
+        .filter((i) => i.status === "Atendido" && i.valor_servico != null)
+        .reduce((sum, i) => sum + Number(i.valor_servico || 0), 0);
       const statuses = [
         ["Solicitações na data selecionada", todayItems.length],
         ["Aguardando confirmação", todayItems.filter((item) => item.status === "Pendente").length],
@@ -1841,12 +2472,20 @@
       ];
       document.querySelector("#operational-summary").innerHTML = `${statuses.map(([label, count]) => `
         <div class="summary-row"><span>${label}</span><strong>${count}</strong></div>`).join("")}
-        <div class="summary-row"><span>Receita registrada</span><strong class="summary-total">—</strong></div>`;
+        <div class="summary-row"><span>Receita registrada no dia</span><strong class="summary-total">${dayRevenue > 0 ? S.formatCurrencyBrl(dayRevenue) : "—"}</strong></div>`;
     }
 
     function renderNotifications(todayItems, selectedDateLabel) {
       const pending = appointmentsList.filter((item) => item.status === "Pendente");
+      const conflictCount = activeConflictsMap.size;
       const notifications = [];
+      if (conflictCount > 0) {
+        notifications.push({
+          icon: "⚠",
+          title: `${conflictCount} ${conflictCount === 1 ? "conflito de horário" : "agendamentos em conflito"}`,
+          detail: "Revise os horários sobrepostos na Central de Agendamentos."
+        });
+      }
       if (pending.length) {
         notifications.push({
           icon: "◷",
@@ -1862,7 +2501,7 @@
         });
       }
       if (!notifications.length) notifications.push({ icon: "✓", title: "Tudo em dia por aqui", detail: "Nenhuma pendência operacional encontrada." });
-      document.querySelector("#notification-count").textContent = pending.length || todayItems.length ? notifications.length : 0;
+      document.querySelector("#notification-count").textContent = (pending.length || todayItems.length || conflictCount) ? notifications.length : 0;
       document.querySelector("#admin-notifications").innerHTML = notifications.map((item) => `
         <div class="notification-row">
           <span class="notification-icon">${item.icon}</span>
@@ -1902,6 +2541,28 @@
       const todayItems = appointmentsList.filter((item) => item.data_preferencia === agendaDate);
       const numberFormat = new Intl.NumberFormat("pt-BR");
 
+      // Real recorded revenue (never fabricated: only sums explicit valor_servico entered by team)
+      const attendedWithValue = currentItems.filter((i) => i.status === "Atendido" && i.valor_servico != null && Number(i.valor_servico) > 0);
+      const realizedRevenue = attendedWithValue.reduce((sum, i) => sum + Number(i.valor_servico), 0);
+      const confirmedPipeline = currentItems
+        .filter((i) => i.status === "Confirmado" && i.valor_servico != null && Number(i.valor_servico) > 0)
+        .reduce((sum, i) => sum + Number(i.valor_servico), 0);
+      const revenueEl = document.querySelector("#stat-revenue");
+      const revenueNoteEl = document.querySelector("#stat-revenue-note");
+      if (realizedRevenue > 0 || confirmedPipeline > 0) {
+        revenueEl.classList.remove("unavailable-value");
+        revenueEl.textContent = S.formatCurrencyBrl(realizedRevenue);
+        const avgTicket = attendedWithValue.length ? realizedRevenue / attendedWithValue.length : 0;
+        const notes = [];
+        if (avgTicket > 0) notes.push(`Ticket médio ${S.formatCurrencyBrl(avgTicket)}`);
+        if (confirmedPipeline > 0) notes.push(`Confirmado: ${S.formatCurrencyBrl(confirmedPipeline)}`);
+        revenueNoteEl.textContent = notes.join(" · ") || "Receita registrada em atendimentos concluídos";
+      } else {
+        revenueEl.classList.add("unavailable-value");
+        revenueEl.textContent = "—";
+        revenueNoteEl.textContent = "Registre o valor ao editar atendimentos para acompanhar";
+      }
+
       document.querySelector("#stat-total").textContent = numberFormat.format(currentItems.length);
       document.querySelector("#stat-atendidos").textContent = numberFormat.format(attended);
       document.querySelector("#stat-atendidos-note").textContent = "Solicitações do período marcadas como atendidas";
@@ -1938,13 +2599,13 @@
     professionalFilter.addEventListener("change", renderAll);
     document.querySelector("#btn-refresh").addEventListener("click", async () => {
       const loaded = await loadAppointments();
-      if (loaded) showAppToast("Lista atualizada.", "success", 1800);
+      if (loaded) showAppToast("Agenda atualizada.", "success", 1800);
     });
 
     function getPdfAppointments() {
-      let items = getFilteredList();
-      let scopeLabel = "Relação de agendamentos";
       const isCalendarView = !document.querySelector("#calendar-view").hidden;
+      let items = getFilteredList(isCalendarView);
+      let scopeLabel = "Relação Executiva de Agendamentos";
       if (isCalendarView) {
         const anchorDate = parseLocalDate(document.querySelector("#agenda-date").value);
         let start = new Date(anchorDate);
@@ -1985,10 +2646,17 @@
       const generatedAt = new Intl.DateTimeFormat("pt-BR", {
         dateStyle: "long", timeStyle: "short"
       }).format(new Date());
+      const confirmedCount = items.filter((i) => i.status === "Confirmado").length;
+      const pendingCount = items.filter((i) => i.status === "Pendente").length;
+      const attendedCount = items.filter((i) => i.status === "Atendido").length;
+      const recordedTotal = items
+        .filter((i) => i.valor_servico != null)
+        .reduce((sum, i) => sum + Number(i.valor_servico || 0), 0);
+
       const rows = items.map((item) => `<tr>
-        <td>${escapeHtmlSafe(item.data_preferencia ? formatBrDate(item.data_preferencia) : "A combinar")}${getAppointmentTime(item) ? `<small>${escapeHtmlSafe(getAppointmentTime(item))}</small>` : ""}</td>
-        <td><strong>${escapeHtmlSafe(item.nome || "Cliente")}</strong><small>${escapeHtmlSafe(item.telefone || "")}</small></td>
-        <td>${escapeHtmlSafe(item.servico || "Serviço não informado")}${item.profissional ? `<small>${escapeHtmlSafe(item.profissional)}</small>` : ""}</td>
+        <td><strong>${escapeHtmlSafe(item.data_preferencia ? formatBrDate(item.data_preferencia) : "A combinar")}</strong>${getAppointmentTime(item) ? `<small>${escapeHtmlSafe(getAppointmentTime(item))}${item.duracao_minutos ? ` · ${escapeHtmlSafe(S.formatDuration(item.duracao_minutos))}` : ""}</small>` : ""}</td>
+        <td><strong>${escapeHtmlSafe(item.nome || "Cliente")}</strong><small>${escapeHtmlSafe(item.telefone || "")}${item.protocolo ? ` · #${escapeHtmlSafe(item.protocolo)}` : ""}</small></td>
+        <td>${escapeHtmlSafe(item.servico || "Serviço não informado")}${item.profissional ? `<small>${escapeHtmlSafe(item.profissional)}</small>` : ""}${item.valor_servico != null ? `<small>Valor: ${escapeHtmlSafe(S.formatCurrencyBrl(item.valor_servico))}</small>` : ""}</td>
         <td><span class="status">${escapeHtmlSafe(item.status || "Pendente")}</span></td>
         <td>${escapeHtmlSafe(item.observacoes || "—")}</td>
       </tr>`).join("");
@@ -1999,22 +2667,33 @@
           @page{size:A4 landscape;margin:12mm}
           *{box-sizing:border-box}
           body{margin:0;color:#33282b;font:10px Arial,sans-serif}
-          header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding-bottom:14px;border-bottom:2px solid #864854}
-          .brand{color:#864854;font:600 19px Georgia,serif}
-          h1{margin:4px 0 0;font:600 20px Georgia,serif}
+          header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding-bottom:12px;border-bottom:2px solid #864854}
+          .brand{color:#864854;font:600 18px Georgia,serif}
+          h1{margin:4px 0 0;font:600 19px Georgia,serif}
           .meta{color:#77696c;font-size:9px;text-align:right}
-          table{width:100%;margin-top:16px;border-collapse:collapse;table-layout:fixed}
+          .kpi-row{display:flex;gap:10px;margin-top:12px}
+          .kpi-box{flex:1;padding:8px 10px;border:1px solid #eadfe1;border-radius:8px;background:#fcf7f8}
+          .kpi-box small{display:block;color:#77696c;font-size:8px;text-transform:uppercase}
+          .kpi-box strong{display:block;margin-top:2px;color:#5d3038;font-size:14px}
+          table{width:100%;margin-top:14px;border-collapse:collapse;table-layout:fixed}
           th{padding:8px;background:#f7edef;color:#62464d;text-align:left;font-size:8px;text-transform:uppercase;letter-spacing:.04em}
           td{padding:8px;border-bottom:1px solid #eadfe1;vertical-align:top;overflow-wrap:anywhere}
-          th:nth-child(1){width:12%}th:nth-child(2){width:22%}th:nth-child(3){width:21%}th:nth-child(4){width:13%}th:nth-child(5){width:32%}
+          th:nth-child(1){width:14%}th:nth-child(2){width:22%}th:nth-child(3){width:22%}th:nth-child(4){width:12%}th:nth-child(5){width:30%}
           td small{display:block;margin-top:3px;color:#77696c;font-size:8px}
-          .status{display:inline-block;padding:4px 7px;border-radius:10px;background:#f7edef;color:#62464d}
+          .status{display:inline-block;padding:4px 7px;border-radius:10px;background:#f7edef;color:#62464d;font-weight:700}
           footer{margin-top:12px;color:#77696c;font-size:9px}
           thead{display:table-header-group}tr{break-inside:avoid}
         </style></head><body>
-        <header><div><div class="brand">STUDIOS SIMONE</div><h1>${escapeHtmlSafe(scopeLabel)}</h1></div><div class="meta">Gerado em ${escapeHtmlSafe(generatedAt)}<br>${items.length} ${items.length === 1 ? "agendamento" : "agendamentos"}</div></header>
-        <table><thead><tr><th>Data e horário</th><th>Cliente e telefone</th><th>Serviço e profissional</th><th>Status</th><th>Observações</th></tr></thead><tbody>${rows}</tbody></table>
-        <footer>Relatório administrativo · Studios e Salão de Beleza Simone</footer>
+        <header><div><div class="brand">STUDIOS SIMONE · RELATÓRIO EXECUTIVO</div><h1>${escapeHtmlSafe(scopeLabel)}</h1></div><div class="meta">Gerado em ${escapeHtmlSafe(generatedAt)}<br>${items.length} ${items.length === 1 ? "agendamento" : "agendamentos"}</div></header>
+        <section class="kpi-row">
+          <div class="kpi-box"><small>Total filtrado</small><strong>${items.length}</strong></div>
+          <div class="kpi-box"><small>Confirmados</small><strong>${confirmedCount}</strong></div>
+          <div class="kpi-box"><small>Pendentes</small><strong>${pendingCount}</strong></div>
+          <div class="kpi-box"><small>Atendidos</small><strong>${attendedCount}</strong></div>
+          <div class="kpi-box"><small>Valor registrado</small><strong>${recordedTotal > 0 ? escapeHtmlSafe(S.formatCurrencyBrl(recordedTotal)) : "—"}</strong></div>
+        </section>
+        <table><thead><tr><th>Data e horário</th><th>Cliente e protocolo</th><th>Serviço e especialista</th><th>Status</th><th>Observações</th></tr></thead><tbody>${rows}</tbody></table>
+        <footer>Relatório administrativo · Studios e Salão de Beleza Simone · Rua Antonio de Alencar, 213, São Paulo</footer>
         </body></html>`;
 
       try {
@@ -2046,10 +2725,11 @@
         const spreadsheetSafe = /^[\u0000-\u0020]*[=+\-@]/.test(text) ? `'${text}` : text;
         return `"${spreadsheetSafe.replace(/"/g, '""')}"`;
       };
-      let csv = "ID;Criado Em;Cliente;Telefone;Servico;Profissional;Data Preferencia;Horario Preferido;Observacoes;Status\n";
+      let csv = "ID;Protocolo;Criado Em;Cliente;Telefone;Servico;Profissional;Data Preferencia;Horario Preferido;Duracao Min;Valor Servico;Observacoes;Status\n";
       appointmentsList.forEach((a) => {
         csv += [
           a.id,
+          a.protocolo,
           a.criado_em,
           a.nome,
           a.telefone,
@@ -2057,6 +2737,8 @@
           a.profissional,
           a.data_preferencia,
           a.hora_preferencia,
+          a.duracao_minutos,
+          a.valor_servico,
           a.observacoes,
           a.status
         ].map(csvField).join(";") + "\n";

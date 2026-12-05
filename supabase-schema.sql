@@ -13,6 +13,10 @@ create table if not exists public.agendamentos (
   data_preferencia date,
   hora_preferencia time,
   profissional varchar(120),
+  protocolo varchar(32),
+  duracao_minutos integer,
+  valor_servico numeric(10,2),
+  motivo_cancelamento text,
   observacoes text,
   status varchar(30) default 'Pendente' not null,
   consentimento_lgpd boolean default false not null,
@@ -26,6 +30,10 @@ alter table public.agendamentos
   add column if not exists user_id uuid references auth.users(id) on delete set null,
   add column if not exists hora_preferencia time,
   add column if not exists profissional varchar(120),
+  add column if not exists protocolo varchar(32),
+  add column if not exists duracao_minutos integer,
+  add column if not exists valor_servico numeric(10,2),
+  add column if not exists motivo_cancelamento text,
   add column if not exists consentimento_lgpd boolean default false not null,
   add column if not exists consentimento_em timestamp with time zone,
   add column if not exists atualizado_em timestamp with time zone
@@ -405,17 +413,37 @@ as $$
 declare
   notification_title varchar(140);
   notification_message text;
+  schedule_summary text;
 begin
   if new.user_id is null then
     return new;
   end if;
 
+  schedule_summary := case
+    when new.data_preferencia is not null and new.hora_preferencia is not null
+      then to_char(new.data_preferencia, 'DD/MM/YYYY') || ' às ' || to_char(new.hora_preferencia, 'HH24:MI')
+    when new.data_preferencia is not null
+      then to_char(new.data_preferencia, 'DD/MM/YYYY')
+    else 'data a combinar'
+  end;
+
   if tg_op = 'INSERT' then
     notification_title := 'Solicitação recebida';
-    notification_message := 'Recebemos sua solicitação para ' || new.servico || '. O salão confirmará os detalhes.';
+    notification_message := 'Recebemos sua solicitação para ' || new.servico || ' (' || schedule_summary || '). O salão confirmará os detalhes.';
   elsif new.status is distinct from old.status then
-    notification_title := 'Agendamento atualizado';
-    notification_message := 'O status da sua solicitação para ' || new.servico || ' foi atualizado para ' || new.status || '.';
+    notification_title := case
+      when new.status = 'Confirmado' then 'Horário confirmado'
+      when new.status = 'Atendido' then 'Atendimento concluído'
+      when new.status = 'Cancelado' then 'Agendamento cancelado'
+      else 'Agendamento atualizado'
+    end;
+    notification_message := 'Sua solicitação para ' || new.servico || ' (' || schedule_summary || ') foi atualizada para ' || new.status || '.';
+  elsif new.data_preferencia is distinct from old.data_preferencia
+     or new.hora_preferencia is distinct from old.hora_preferencia
+     or new.profissional is distinct from old.profissional then
+    notification_title := 'Horário atualizado pelo salão';
+    notification_message := 'Seu atendimento de ' || new.servico || ' foi ajustado para ' || schedule_summary ||
+      case when coalesce(trim(new.profissional), '') <> '' then ' com ' || new.profissional else '' end || '.';
   else
     return new;
   end if;
@@ -431,7 +459,7 @@ revoke all on function public.notificar_cliente_sobre_agendamento() from public,
 
 drop trigger if exists trg_notificar_cliente_sobre_agendamento on public.agendamentos;
 create trigger trg_notificar_cliente_sobre_agendamento
-after insert or update of status on public.agendamentos
+after insert or update of status, data_preferencia, hora_preferencia, profissional on public.agendamentos
 for each row
 execute function public.notificar_cliente_sobre_agendamento();
 
@@ -484,3 +512,97 @@ using (
   bucket_id = 'client-avatars'
   and (storage.foldername(name))[1] = auth.uid()::text
 );
+
+-- 11. Agenda executiva: disponibilidade sem PII, bloqueios e autocancelamento seguro
+create index if not exists idx_agendamentos_protocolo
+  on public.agendamentos(protocolo);
+
+grant select on table public.servicos, public.profissionais to anon, authenticated;
+grant insert, update, delete on table public.servicos, public.profissionais, public.bloqueios_agenda to authenticated;
+grant select on table public.bloqueios_agenda to authenticated;
+grant usage, select on sequence public.servicos_id_seq, public.profissionais_id_seq, public.bloqueios_agenda_id_seq to authenticated;
+
+-- Consulta pública de faixas ocupadas/bloqueadas sem expor dados pessoais das clientes
+create or replace function public.consultar_horarios_ocupados(
+  p_data date,
+  p_profissional text default null
+)
+returns table (
+  hora_inicio time,
+  duracao_minutos integer,
+  profissional text,
+  origem text
+)
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  select
+    a.hora_preferencia as hora_inicio,
+    coalesce(a.duracao_minutos, 60) as duracao_minutos,
+    a.profissional::text as profissional,
+    'agendamento'::text as origem
+  from public.agendamentos a
+  where a.data_preferencia = p_data
+    and a.hora_preferencia is not null
+    and a.status in ('Confirmado', 'Pendente')
+    and (
+      p_profissional is null
+      or trim(p_profissional) = ''
+      or a.profissional is null
+      or lower(trim(a.profissional)) = lower(trim(p_profissional))
+    )
+  union all
+  select
+    (b.inicio at time zone 'America/Sao_Paulo')::time as hora_inicio,
+    greatest(30, extract(epoch from (b.fim - b.inicio))::integer / 60) as duracao_minutos,
+    p.nome::text as profissional,
+    'bloqueio'::text as origem
+  from public.bloqueios_agenda b
+  left join public.profissionais p on p.id = b.profissional_id
+  where (b.inicio at time zone 'America/Sao_Paulo')::date = p_data
+    and (
+      p_profissional is null
+      or trim(p_profissional) = ''
+      or b.profissional_id is null
+      or lower(trim(coalesce(p.nome, ''))) = lower(trim(p_profissional))
+    );
+$$;
+
+revoke all on function public.consultar_horarios_ocupados(date, text) from public;
+grant execute on function public.consultar_horarios_ocupados(date, text) to anon, authenticated;
+
+-- Permite que a própria cliente cancele com segurança uma solicitação Pendente ou Confirmada
+create or replace function public.cancelar_proprio_agendamento(
+  p_agendamento_id bigint,
+  p_motivo text default null
+)
+returns boolean
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  affected integer := 0;
+begin
+  if auth.uid() is null then
+    raise exception 'AUTENTICACAO_NECESSARIA';
+  end if;
+
+  update public.agendamentos
+  set
+    status = 'Cancelado',
+    motivo_cancelamento = nullif(left(trim(coalesce(p_motivo, '')), 260), ''),
+    atualizado_em = timezone('utc'::text, now())
+  where id = p_agendamento_id
+    and user_id = auth.uid()
+    and status in ('Pendente', 'Confirmado');
+
+  get diagnostics affected = row_count;
+  return affected > 0;
+end;
+$$;
+
+revoke all on function public.cancelar_proprio_agendamento(bigint, text) from public, anon;
+grant execute on function public.cancelar_proprio_agendamento(bigint, text) to authenticated;

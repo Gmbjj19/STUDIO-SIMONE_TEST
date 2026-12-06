@@ -1788,6 +1788,50 @@
         color: #f6ecef;
       }
     }
+
+    .admin-auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 16px 0 12px;
+      color: #9a8b8f;
+      font-size: 11px;
+    }
+    .admin-auth-divider::before,
+    .admin-auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #efe2e5;
+    }
+    .admin-google-btn {
+      display: inline-flex;
+      width: 100%;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid #eadde0;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #58474c;
+      font: 600 13px var(--font-sans);
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .admin-google-btn:hover {
+      border-color: #d4b483;
+      background: #fffafb;
+    }
+    .admin-google-btn:disabled {
+      cursor: wait;
+      opacity: 0.65;
+    }
+    .admin-google-btn svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+    }
   </style>
 </head>
 
@@ -1817,6 +1861,16 @@
       <input type="email" id="admin-email" class="admin-input" placeholder="E-mail autorizado" autocomplete="username" style="margin-bottom: 14px;">
       <input type="password" id="admin-pass" class="admin-input" placeholder="Senha da conta" autocomplete="current-password" style="margin-bottom: 14px;">
       <button type="button" class="btn btn-primary" style="width: 100%;" id="btn-login">Entrar no Painel</button>
+      <div class="admin-auth-divider"><span>ou continue com</span></div>
+      <button type="button" class="admin-google-btn" id="btn-admin-google-login">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3.02h3.88c2.27-2.09 3.54-5.17 3.54-8.89z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.88-3.02c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.96H1.27v3.12A12 12 0 0 0 12 24z"/>
+          <path fill="#FBBC05" d="M5.28 14.26A7.22 7.22 0 0 1 4.9 12c0-.79.14-1.56.38-2.26V6.62H1.27A12 12 0 0 0 0 12c0 1.94.46 3.77 1.27 5.38l4.01-3.12z"/>
+          <path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.59 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.62l4.01 3.12C6.23 6.88 8.88 4.77 12 4.77z"/>
+        </svg>
+        Continuar com Google
+      </button>
       <p id="auth-error" style="color: #b42318; font-size: 12.5px; margin-top: 12px; display: none;">Não foi possível validar esta conta.</p>
     </div>
   </div>
@@ -2385,6 +2439,7 @@
     const adminEmail = document.querySelector("#admin-email");
     const adminPass = document.querySelector("#admin-pass");
     const btnLogin = document.querySelector("#btn-login");
+    const btnAdminGoogleLogin = document.querySelector("#btn-admin-google-login");
     const authError = document.querySelector("#auth-error");
     const btnLogout = document.querySelector("#btn-logout");
     const btnNewApt = document.querySelector("#btn-new-apt");
@@ -2409,19 +2464,19 @@
     const newModal = document.querySelector("#new-modal");
     const deleteModal = document.querySelector("#delete-modal");
 
-    (async () => {
-      const client = getSupabaseClient();
-      if (!client) return;
+    let adminDashboardInitialized = false;
+
+    async function validateAndShowAdminSession(client, session) {
+      if (!session || adminDashboardInitialized) return;
       try {
-        const { data, error } = await client.auth.getSession();
-        if (error) throw error;
-        if (!data?.session) return;
         await requireAdminAccess(client);
+        authError.style.display = "none";
+        adminDashboardInitialized = true;
         showDashboard();
       } catch (error) {
         console.error("Falha ao restaurar acesso administrativo:", error);
         authError.textContent = error.message === "ADMIN_ACCESS_DENIED"
-          ? "Esta conta não tem autorização para acessar o painel."
+          ? "Esta conta Google/e-mail não tem autorização para acessar o painel administrativo."
           : "Não foi possível validar as permissões desta conta. Tente entrar novamente.";
         authError.style.display = "block";
         try {
@@ -2431,11 +2486,62 @@
           console.error("Falha ao encerrar sessão sem autorização:", signOutError);
         }
       }
+    }
+
+    (async () => {
+      const client = getSupabaseClient();
+      if (!client) return;
+
+      if (typeof client.auth.onAuthStateChange === "function") {
+        client.auth.onAuthStateChange((event, session) => {
+          if ((event === "SIGNED_IN" || event === "TOKEN_REFRESHED") && session) {
+            window.SimoneAuth?.clearOAuthUrlParams?.();
+            validateAndShowAdminSession(client, session);
+          }
+        });
+      }
+
+      try {
+        const resolved = window.SimoneAuth
+          ? await window.SimoneAuth.resolveOAuthSession(client)
+          : await client.auth.getSession().then(({ data, error }) => ({ session: data?.session || null, error, errorMessage: "" }));
+        if (resolved.error) {
+          authError.textContent = resolved.errorMessage || "Não foi possível concluir o acesso com Google. Tente novamente.";
+          authError.style.display = "block";
+          return;
+        }
+        if (!resolved.session) return;
+        await validateAndShowAdminSession(client, resolved.session);
+      } catch (error) {
+        console.error("Falha ao inicializar sessão administrativa:", error);
+        authError.textContent = "Não foi possível verificar sua sessão. Atualize a página.";
+        authError.style.display = "block";
+      }
     })();
 
     btnLogin.addEventListener("click", handleLogin);
     adminPass.addEventListener("keyup", (e) => {
       if (e.key === "Enter") handleLogin();
+    });
+
+    btnAdminGoogleLogin?.addEventListener("click", async () => {
+      const client = getSupabaseClient();
+      if (!client) {
+        authError.textContent = "Conecte o Supabase antes de entrar.";
+        authError.style.display = "block";
+        return;
+      }
+      btnAdminGoogleLogin.disabled = true;
+      authError.style.display = "none";
+      const result = window.SimoneAuth
+        ? await window.SimoneAuth.startGoogleSignIn(client, "admin.html")
+        : await client.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin + window.location.pathname } });
+      if (result?.error) {
+        console.error("Erro no login Google do admin:", result.error);
+        authError.textContent = result.errorMessage || "Não foi possível conectar com o Google.";
+        authError.style.display = "block";
+        btnAdminGoogleLogin.disabled = false;
+      }
     });
 
     async function handleLogin() {
@@ -2463,7 +2569,10 @@
         }
         await requireAdminAccess(client);
         authError.style.display = "none";
-        showDashboard();
+        if (!adminDashboardInitialized) {
+          adminDashboardInitialized = true;
+          showDashboard();
+        }
       } catch (accessError) {
         try {
           const { error: signOutError } = await client.auth.signOut();

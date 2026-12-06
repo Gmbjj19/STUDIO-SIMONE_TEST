@@ -19,6 +19,7 @@ window.StudioIcons = {
 };
 
 document.addEventListener("DOMContentLoaded", () => {
+  if (window.SimoneAuth?.rescueOAuthRedirectIfNeeded?.()) return;
   injectSharedShellElements();
   initScrollProgress();
   initMobileDrawer();

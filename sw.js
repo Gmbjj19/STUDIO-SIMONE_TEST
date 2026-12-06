@@ -1,4 +1,4 @@
-const CACHE_NAME = 'studio-simone-v13';
+const CACHE_NAME = 'studio-simone-v14';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -48,6 +48,14 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  if (
+    url.searchParams.has('code') ||
+    url.searchParams.has('error') ||
+    url.searchParams.has('error_description') ||
+    url.searchParams.has('redefinir')
+  ) {
+    return;
+  }
 
   event.respondWith(
     fetch(event.request)

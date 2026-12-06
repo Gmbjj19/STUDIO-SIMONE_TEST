@@ -38,7 +38,8 @@
     .google-button { display: flex; width: 100%; min-height: 46px; align-items: center; justify-content: center; gap: 10px; border: 1px solid #eadde0; border-radius: 10px; background: #fff; color: #58474c; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; transition: background .2s ease, border-color .2s ease; }
     .google-button:hover { border-color: #d7bec4; background: #fffafb; }
     .google-button:disabled { cursor: wait; opacity: .65; }
-    .google-mark { color: #4285f4; font-family: Arial, sans-serif; font-size: 19px; font-weight: 700; }
+    .google-mark { display: inline-flex; width: 18px; height: 18px; flex: 0 0 18px; }
+    .google-mark svg { width: 18px; height: 18px; display: block; }
     .account-message { min-height: 20px; margin: 13px 0 0; color: #80515b; font-size: 12px; text-align: center; }
     .account-message.error { color: #b42318; }
     .account-message.success { color: #47745b; }
@@ -289,7 +290,14 @@
         <div id="oauth-options">
           <div class="auth-divider"><span>ou continue com</span></div>
           <button class="google-button" type="button" id="google-signin">
-            <span class="google-mark" aria-hidden="true">G</span>
+            <span class="google-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3.02h3.88c2.27-2.09 3.54-5.17 3.54-8.89z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.88-3.02c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.96H1.27v3.12A12 12 0 0 0 12 24z"/>
+                <path fill="#FBBC05" d="M5.28 14.26A7.22 7.22 0 0 1 4.9 12c0-.79.14-1.56.38-2.26V6.62H1.27A12 12 0 0 0 0 12c0 1.94.46 3.77 1.27 5.38l4.01-3.12z"/>
+                <path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.59 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.62l4.01 3.12C6.23 6.88 8.88 4.77 12 4.77z"/>
+              </svg>
+            </span>
             Continuar com Google
           </button>
         </div>
@@ -471,9 +479,10 @@
               <p class="view-intro">Proteja sua conta e controle o acesso aos seus dados.</p>
               <div class="section-grid">
                 <article class="account-card">
-                  <div class="card-heading"><div><span class="card-eyebrow">ACESSO</span><h2>Alterar senha</h2></div></div>
+                  <div class="card-heading"><div><span class="card-eyebrow">ACESSO</span><h2 id="password-card-title">Alterar senha</h2></div></div>
+                  <div class="security-note" id="google-security-note" hidden style="margin-bottom:14px;">Você acessa com sua conta Google. Se desejar também entrar usando e-mail e senha, defina uma senha abaixo.</div>
                   <form class="account-form" id="password-form">
-                    <label>Senha atual<input type="password" id="current-password" autocomplete="current-password" required></label>
+                    <label id="current-password-field">Senha atual<input type="password" id="current-password" autocomplete="current-password" required></label>
                     <label>Nova senha<input type="password" id="new-password" autocomplete="new-password" minlength="8" required></label>
                     <label>Confirme a nova senha<input type="password" id="confirm-new-password" autocomplete="new-password" minlength="8" required></label>
                     <button class="btn btn-primary btn-sm" type="submit">Atualizar senha</button>

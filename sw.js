@@ -1,4 +1,4 @@
-const CACHE_NAME = 'studio-simone-v16';
+const CACHE_NAME = 'studio-simone-v17';
 const CORE_ASSETS = [
   './',
   './index.html',

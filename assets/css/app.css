@@ -1242,14 +1242,204 @@ footer {
   #main-header.premium-header .brand-logo { width: 144px; max-height: 38px; }
 }
 
+/* ==========================================================================
+   MAISON SIMONE — CEO EDITORIAL MOTION SYSTEM (60fps GPU-Only)
+   ========================================================================== */
+
+/* 1. Choreographed Scroll Reveal with Automatic Stagger */
+.ceo-reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.988);
+  transition:
+    opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1) var(--stagger-delay, 0ms),
+    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1) var(--stagger-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.ceo-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* 2. Editorial 3D Micro-Tilt & Champagne Specular Sheen on Luxury Cards */
+.ceo-tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+}
+
+.ceo-tilt-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(232, 213, 183, 0.22),
+    rgba(232, 213, 183, 0.04) 42%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ceo-tilt-card.is-tilting::after {
+  opacity: 1;
+}
+
+/* 3. Magnetic Shimmer on Primary CTAs */
+.ceo-magnetic-btn {
+  position: relative;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.ceo-magnetic-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 22%, rgba(255, 248, 236, 0.28) 50%, transparent 78%);
+  transform: translateX(-130%);
+  transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.ceo-magnetic-btn:hover::before {
+  transform: translateX(130%);
+}
+
+/* 4. Hero Editorial Entrance Choreography & Champagne Particles */
+.hero-particles-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-bg-photo {
+  will-change: transform;
+  animation: heroKenBurns 24s ease-in-out infinite alternate;
+}
+
+@keyframes heroKenBurns {
+  from { transform: scale(1.02) translate3d(0, var(--hero-py, 0px), 0); }
+  to { transform: scale(1.09) translate3d(-1%, var(--hero-py, 0px), 0); }
+}
+
+.hero-copy .eyebrow,
+.hero-copy h1,
+.hero-copy .hero-lead,
+.hero-copy .hero-actions,
+.hero-copy .hero-trust {
+  animation: heroLineReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-copy .eyebrow { animation-delay: 0.06s; }
+.hero-copy h1 { animation-delay: 0.16s; }
+.hero-copy .hero-lead { animation-delay: 0.28s; }
+.hero-copy .hero-actions { animation-delay: 0.4s; }
+.hero-copy .hero-trust { animation-delay: 0.52s; }
+
+@keyframes heroLineReveal {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.hero-copy h1 em {
+  position: relative;
+  display: inline-block;
+}
+
+.hero-copy h1 em::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 168px;
+  max-width: 100%;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, rgba(232, 213, 183, 0.95), rgba(200, 168, 120, 0.2));
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: heroUnderlineDraw 0.95s 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes heroUnderlineDraw {
+  to { transform: scaleX(1); }
+}
+
+/* 5. Luxury Editorial Marquee Ribbon */
+.luxury-marquee {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #4b222b 0%, #65323e 50%, #4b222b 100%);
+  border-top: 1px solid rgba(232, 213, 183, 0.24);
+  border-bottom: 1px solid rgba(232, 213, 183, 0.24);
+  padding: 13px 0;
+  color: #f6e7ce;
+  user-select: none;
+}
+
+.luxury-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  width: max-content;
+  animation: luxuryMarqueeScroll 34s linear infinite;
+  will-change: transform;
+}
+
+.luxury-marquee:hover .luxury-marquee-track {
+  animation-play-state: paused;
+}
+
+.luxury-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 34px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.luxury-marquee-dot {
+  color: #d8b580;
+  font-size: 10px;
+}
+
+@keyframes luxuryMarqueeScroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* 6. Beauty Advisor Quiz Swap Animation */
+.quiz-result-box.is-swapping {
+  animation: quizSwapFade 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes quizSwapFade {
+  from { opacity: 0.45; transform: translate3d(0, 8px, 0) scale(0.99); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
   }
-  .reveal, .reveal-left, .reveal-right {
+  .reveal, .reveal-left, .reveal-right, .ceo-reveal {
     opacity: 1 !important;
     transform: none !important;
+  }
+  .luxury-marquee-track {
+    animation: none !important;
   }
 }

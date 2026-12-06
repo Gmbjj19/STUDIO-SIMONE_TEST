@@ -12,7 +12,9 @@
     appointmentFilter: "upcoming"
   };
   const createSupabaseClient = getSupabaseClient;
+  const AuthHelper = window.SimoneAuth;
   let supabaseClient;
+  let activeSessionUserId = null;
   const fallbackServices = [
     "Estética capilar",
     "Unhas (manicure/pedicure)",
@@ -359,12 +361,16 @@
       state.profile = null;
       return;
     }
+    const metaName = AuthHelper
+      ? AuthHelper.getUserDisplayName(state.user)
+      : (state.user.user_metadata?.nome || state.user.user_metadata?.full_name || state.user.user_metadata?.name || "");
     state.profile = data || {
-      nome: state.user.user_metadata?.nome || "",
+      nome: metaName,
       telefone: state.user.user_metadata?.telefone || "",
       data_nascimento: "",
       avatar_path: null
     };
+    if (!state.profile.nome && metaName) state.profile.nome = metaName;
     $("#profile-name").value = state.profile.nome || "";
     $("#profile-phone").value = state.profile.telefone || "";
     $("#profile-birth-date").value = state.profile.data_nascimento || "";
@@ -378,6 +384,22 @@
     $("#profile-display-name-edit").textContent = state.profile.nome || "Cliente Simone";
     $("#dashboard-greeting").textContent = `Olá, ${(state.profile.nome || state.user.email || "cliente").split(/\s+/)[0]}!`;
     $("#profile-display-email").textContent = state.user.email || "";
+    const showAvatarImage = (src) => {
+      ["#profile-avatar", "#profile-avatar-edit"].forEach((sel) => {
+        const img = $(sel);
+        if (!img) return;
+        img.referrerPolicy = "no-referrer";
+        img.onerror = () => {
+          img.hidden = true;
+          $("#profile-initials").hidden = false;
+          $("#profile-initials-edit").hidden = false;
+        };
+        img.src = src;
+        img.hidden = false;
+      });
+      $("#profile-initials").hidden = true;
+      $("#profile-initials-edit").hidden = true;
+    };
     $("#profile-avatar").removeAttribute("src");
     $("#profile-avatar-edit").removeAttribute("src");
     $("#profile-avatar").hidden = true;
@@ -389,15 +411,15 @@
         .from("client-avatars")
         .createSignedUrl(state.profile.avatar_path, 3600);
       if (imageError) {
-        setMessage($("#profile-message"), "Não foi possível carregar sua foto de perfil.", true);
+        const googleAvatar = AuthHelper?.getUserGoogleAvatar(state.user);
+        if (googleAvatar) showAvatarImage(googleAvatar);
+        else setMessage($("#profile-message"), "Não foi possível carregar sua foto de perfil.", true);
       } else {
-        $("#profile-avatar").src = signedImage.signedUrl;
-        $("#profile-avatar-edit").src = signedImage.signedUrl;
-        $("#profile-avatar").hidden = false;
-        $("#profile-avatar-edit").hidden = false;
-        $("#profile-initials").hidden = true;
-        $("#profile-initials-edit").hidden = true;
+        showAvatarImage(signedImage.signedUrl);
       }
+    } else {
+      const googleAvatar = AuthHelper?.getUserGoogleAvatar(state.user);
+      if (googleAvatar) showAvatarImage(googleAvatar);
     }
   }
 
@@ -508,14 +530,31 @@
     });
   }
 
+  function syncSecurityCardForProvider(user) {
+    const oauthOnly = Boolean(AuthHelper?.isOAuthOnlyUser(user));
+    const currentField = $("#current-password-field");
+    const currentInput = $("#current-password");
+    const googleNote = $("#google-security-note");
+    const title = $("#password-card-title");
+    if (currentField) currentField.hidden = oauthOnly;
+    if (currentInput) currentInput.required = !oauthOnly;
+    if (googleNote) googleNote.hidden = !oauthOnly;
+    if (title) title.textContent = oauthOnly ? "Definir senha de acesso" : "Alterar senha";
+  }
+
   async function showAccount(supabase, user) {
+    if (activeSessionUserId === user.id && !dashboard.hidden) return;
+    activeSessionUserId = user.id;
     state.user = user;
     authCard.hidden = true;
     dashboard.hidden = false;
     setMessage(dashboardNotice, "");
-    const name = user.user_metadata?.nome || user.email || "cliente";
-    $("#dashboard-greeting").textContent = `Olá, ${name.split(/\s+/)[0]}!`;
+    const name = AuthHelper
+      ? AuthHelper.getUserDisplayName(user)
+      : (user.user_metadata?.nome || user.user_metadata?.full_name || user.user_metadata?.name || user.email || "cliente");
+    $("#dashboard-greeting").textContent = `Olá, ${(name || "cliente").split(/\s+/)[0]}!`;
     $("#profile-display-email").textContent = user.email || "";
+    syncSecurityCardForProvider(user);
     await Promise.all([
       loadProfile(supabase),
       loadAppointments(supabase),
@@ -546,13 +585,17 @@
     const button = $("#google-signin");
     button.disabled = true;
     setMessage(accountMessage, "Conectando com o Google...");
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: getAuthRedirectUrl() }
-    });
-    if (error) {
+    const result = AuthHelper
+      ? await AuthHelper.startGoogleSignIn(supabase, "conta.html")
+      : await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: getAuthRedirectUrl() } });
+    if (result?.error) {
+      console.error("Erro no login Google:", result.error);
       button.disabled = false;
-      return setMessage(accountMessage, "Não foi possível conectar com o Google. Verifique a configuração do provedor e tente novamente.", true);
+      return setMessage(
+        accountMessage,
+        result.errorMessage || "Não foi possível conectar com o Google. Verifique a configuração do provedor e tente novamente.",
+        true
+      );
     }
   });
 
@@ -749,21 +792,24 @@
       return setMessage($("#password-message"), "As novas senhas não coincidem.", true);
     }
     if (newPassword.length < 8) return setMessage($("#password-message"), "Use uma senha com pelo menos 8 caracteres.", true);
+    const oauthOnly = Boolean(AuthHelper?.isOAuthOnlyUser(state.user));
     const submit = passwordForm.querySelector("button[type='submit']");
     submit.disabled = true;
-    const { error: verifyError } = await supabase.auth.signInWithPassword({
-      email: state.user.email,
-      password: currentPassword
-    });
-    if (verifyError) {
-      submit.disabled = false;
-      return setMessage($("#password-message"), "A senha atual não confere.", true);
+    if (!oauthOnly) {
+      const { error: verifyError } = await supabase.auth.signInWithPassword({
+        email: state.user.email,
+        password: currentPassword
+      });
+      if (verifyError) {
+        submit.disabled = false;
+        return setMessage($("#password-message"), "A senha atual não confere.", true);
+      }
     }
     const { error } = await supabase.auth.updateUser({ password: newPassword });
     submit.disabled = false;
     if (error) return setMessage($("#password-message"), "Não foi possível atualizar a senha. Entre novamente e tente outra vez.", true);
     passwordForm.reset();
-    setMessage($("#password-message"), "Senha atualizada com sucesso.");
+    setMessage($("#password-message"), oauthOnly ? "Senha definida com sucesso! Agora você pode entrar com Google ou e-mail e senha." : "Senha atualizada com sucesso.");
   });
 
   favoriteForm.addEventListener("submit", async (event) => {
@@ -1120,6 +1166,20 @@
     window.location.reload();
   });
 
+  async function handleAuthenticatedSession(supabase, session) {
+    if (!session?.user) return;
+    const { data: isAdmin, error: roleError } = await supabase.rpc("is_admin_autorizado");
+    if (roleError) {
+      setMessage(accountMessage, "Não foi possível verificar as permissões desta conta.", true);
+      return;
+    }
+    if (isAdmin) {
+      window.location.href = "admin.html";
+      return;
+    }
+    await showAccount(supabase, session.user);
+  }
+
   async function initialize() {
     const supabase = getAccountSupabase();
     if (!supabase) {
@@ -1139,28 +1199,33 @@
       if (!data.session) setMessage(accountMessage, "Abra o link de redefinição recebido por e-mail para continuar.", true);
       return;
     }
-    const { data, error } = await supabase.auth.getSession();
-    if (error) {
-      setMessage(accountMessage, "Não foi possível verificar sua sessão. Atualize a página.", true);
+
+    // Escuta eventos assíncronos de autenticação (retorno PKCE / hash do Google)
+    if (typeof supabase.auth.onAuthStateChange === "function") {
+      supabase.auth.onAuthStateChange((event, session) => {
+        if ((event === "SIGNED_IN" || event === "TOKEN_REFRESHED") && session?.user) {
+          AuthHelper?.clearOAuthUrlParams?.();
+          handleAuthenticatedSession(supabase, session);
+        }
+      });
+    }
+
+    const resolved = AuthHelper
+      ? await AuthHelper.resolveOAuthSession(supabase)
+      : await supabase.auth.getSession().then(({ data, error }) => ({
+          session: data?.session || null,
+          error,
+          errorMessage: error ? "Não foi possível verificar sua sessão. Atualize a página." : ""
+        }));
+
+    if (resolved.error) {
+      console.error("Erro ao validar sessão/retorno OAuth:", resolved.error);
+      setMessage(accountMessage, resolved.errorMessage || "Não foi possível verificar sua sessão. Atualize a página.", true);
       return;
     }
-    if (!data.session) {
-      const callbackParams = new URLSearchParams(`${window.location.search}&${window.location.hash.slice(1)}`);
-      if (callbackParams.has("error")) {
-        setMessage(accountMessage, "O acesso com Google não foi concluído. Tente novamente.", true);
-      }
-      return;
-    }
-    const { data: isAdmin, error: roleError } = await supabase.rpc("is_admin_autorizado");
-    if (roleError) {
-      setMessage(accountMessage, "Não foi possível verificar as permissões desta conta.", true);
-      return;
-    }
-    if (isAdmin) {
-      window.location.href = "admin.html";
-      return;
-    }
-    await showAccount(supabase, data.session.user);
+    if (!resolved.session) return;
+
+    await handleAuthenticatedSession(supabase, resolved.session);
   }
 
   initialize();

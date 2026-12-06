@@ -34,7 +34,201 @@
   const passwordForm = $("#password-form");
   const emailForm = $("#email-form");
   const resetForm = $("#reset-form");
+  const forgotForm = $("#forgot-form");
   const oauthOptions = $("#oauth-options");
+  const authPanel = $("#auth-panel");
+  const authSuccessOverlay = $("#auth-success-overlay");
+  const REMEMBER_EMAIL_KEY = "simone_remembered_email";
+
+  const EYE_OPEN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const EYE_OFF_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 10.6a3 3 0 0 0 4.2 4.2"/><path d="M9.9 5.1A10.7 10.7 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.3 4.3"/><path d="M6.6 6.6C4 8.3 2 12 2 12s3.5 7 10 7c1.6 0 3.1-.4 4.4-1"/></svg>';
+
+  function triggerAuthShake() {
+    if (!authCard) return;
+    authCard.classList.remove("is-shaking");
+    void authCard.offsetWidth;
+    authCard.classList.add("is-shaking");
+  }
+
+  function setButtonLoading(button, loading, loadingText) {
+    if (!button) return;
+    if (loading) {
+      if (!button.dataset.origHtml) button.dataset.origHtml = button.innerHTML;
+      button.disabled = true;
+      button.innerHTML = `<span class="btn-spinner" aria-hidden="true"></span><span>${escapeHtml(loadingText)}</span>`;
+    } else {
+      button.disabled = false;
+      if (button.dataset.origHtml) {
+        button.innerHTML = button.dataset.origHtml;
+        delete button.dataset.origHtml;
+      }
+    }
+  }
+
+  async function playWelcomeCurtain(user, isAdminRedirect = false) {
+    if (!authSuccessOverlay || authCard.hidden) return;
+    const displayName = AuthHelper
+      ? AuthHelper.getUserDisplayName(user)
+      : (user?.user_metadata?.nome || user?.user_metadata?.full_name || user?.email || "");
+    const firstName = (displayName || "").trim().split(/\s+/)[0];
+    const titleEl = $("#auth-success-title");
+    const subEl = $("#auth-success-sub");
+    if (titleEl) titleEl.textContent = firstName ? `Olá, ${firstName}!` : "Bem-vinda!";
+    if (subEl) subEl.textContent = isAdminRedirect ? "Abrindo o Painel Executivo..." : "Preparando sua área exclusiva...";
+    authSuccessOverlay.hidden = false;
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    await new Promise((r) => setTimeout(r, reduced ? 120 : 620));
+  }
+
+  // Champagne Golden Particles Canvas + Cursor Spotlight
+  function initAuthAmbientMotion() {
+    if (authPanel) {
+      authPanel.addEventListener("pointermove", (e) => {
+        const rect = authPanel.getBoundingClientRect();
+        authPanel.style.setProperty("--spot-x", `${((e.clientX - rect.left) / rect.width) * 100}%`);
+        authPanel.style.setProperty("--spot-y", `${((e.clientY - rect.top) / rect.height) * 100}%`);
+      });
+    }
+
+    const canvas = $("#auth-particles");
+    if (!canvas || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    const pointer = { x: -999, y: -999 };
+    const particles = Array.from({ length: 28 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 0.9 + Math.random() * 2.1,
+      vx: (Math.random() - 0.5) * 0.00022,
+      vy: -(0.00012 + Math.random() * 0.00028),
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0.25 + Math.random() * 0.55
+    }));
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    canvas.parentElement?.addEventListener("pointermove", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+    });
+    canvas.parentElement?.addEventListener("pointerleave", () => {
+      pointer.x = -999;
+      pointer.y = -999;
+    });
+
+    resize();
+    window.addEventListener("resize", resize);
+
+    let rafId = null;
+    function frame(now) {
+      if (authCard.hidden || document.hidden) {
+        rafId = window.requestAnimationFrame(frame);
+        return;
+      }
+      if (!width || !height) resize();
+      ctx.clearRect(0, 0, width, height);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -0.04) { p.y = 1.04; p.x = Math.random(); }
+        if (p.x < -0.04) p.x = 1.04;
+        if (p.x > 1.04) p.x = -0.04;
+        let px = p.x * width;
+        let py = p.y * height;
+        const dx = px - pointer.x;
+        const dy = py - pointer.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 0 && dist < 95) {
+          const push = (1 - dist / 95) * 8;
+          px += (dx / dist) * push;
+          py += (dy / dist) * push;
+        }
+        const twinkle = 0.65 + 0.35 * Math.sin(now * 0.0022 + p.phase);
+        ctx.beginPath();
+        ctx.arc(px, py, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(243, 220, 186, ${(p.alpha * twinkle).toFixed(3)})`;
+        ctx.fill();
+      }
+      rafId = window.requestAnimationFrame(frame);
+    }
+    rafId = window.requestAnimationFrame(frame);
+    window.addEventListener("beforeunload", () => rafId && window.cancelAnimationFrame(rafId));
+  }
+
+  // Password toggles, Caps Lock detector, Password Strength Meter, Remember Email
+  function initAuthSmartInputs() {
+    document.querySelectorAll("[data-toggle-pw]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.togglePw);
+        if (!input) return;
+        const showing = input.type === "text";
+        input.type = showing ? "password" : "text";
+        btn.setAttribute("aria-pressed", String(!showing));
+        btn.setAttribute("aria-label", showing ? "Mostrar senha" : "Ocultar senha");
+        btn.innerHTML = showing ? EYE_OPEN_SVG : EYE_OFF_SVG;
+        input.focus();
+      });
+    });
+
+    const loginPw = $("#login-password");
+    const capsHint = $("#caps-lock-hint");
+    if (loginPw && capsHint) {
+      const checkCaps = (e) => {
+        if (typeof e.getModifierState === "function") {
+          capsHint.hidden = !e.getModifierState("CapsLock");
+        }
+      };
+      loginPw.addEventListener("keydown", checkCaps);
+      loginPw.addEventListener("keyup", checkCaps);
+      loginPw.addEventListener("blur", () => { capsHint.hidden = true; });
+    }
+
+    const signupPw = $("#signup-password");
+    const strengthBox = $("#signup-strength");
+    const strengthLabel = $("#signup-strength-label");
+    if (signupPw && strengthBox && strengthLabel) {
+      const labels = ["Muito fraca", "Fraca", "Média", "Forte", "Excelente"];
+      signupPw.addEventListener("input", () => {
+        const val = signupPw.value;
+        strengthBox.hidden = val.length === 0;
+        if (!val) return;
+        const hasLen = val.length >= 8;
+        const hasUpper = /[A-Z]/.test(val);
+        const hasNumOrSym = /[0-9!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/.test(val);
+        let score = 1;
+        if (val.length >= 6) score = 2;
+        if (hasLen && (hasUpper || hasNumOrSym)) score = 3;
+        if (hasLen && hasUpper && hasNumOrSym) score = 4;
+        strengthBox.dataset.level = String(score);
+        strengthLabel.textContent = labels[score];
+        strengthBox.querySelector('[data-rule="len"]')?.classList.toggle("is-met", hasLen);
+        strengthBox.querySelector('[data-rule="upper"]')?.classList.toggle("is-met", hasUpper);
+        strengthBox.querySelector('[data-rule="num"]')?.classList.toggle("is-met", hasNumOrSym);
+      });
+    }
+
+    try {
+      const savedEmail = localStorage.getItem(REMEMBER_EMAIL_KEY);
+      if (savedEmail && $("#login-email")) {
+        $("#login-email").value = savedEmail;
+      }
+    } catch {
+      // Ignore storage restrictions
+    }
+  }
 
   function getAccountSupabase() {
     if (!supabaseClient) supabaseClient = createSupabaseClient();
@@ -566,13 +760,33 @@
 
   function selectAuthTab(tab) {
     const signup = tab === "signup";
-    $("#login-tab").classList.toggle("active", !signup);
+    const isForgot = tab === "forgot";
+    if (authTabs) {
+      authTabs.hidden = isForgot;
+      authTabs.classList.toggle("is-signup", signup);
+    }
+    $("#login-tab").classList.toggle("active", !signup && !isForgot);
     $("#signup-tab").classList.toggle("active", signup);
-    $("#login-tab").setAttribute("aria-selected", String(!signup));
+    $("#login-tab").setAttribute("aria-selected", String(!signup && !isForgot));
     $("#signup-tab").setAttribute("aria-selected", String(signup));
-    $("#login-form").hidden = signup;
+    $("#login-form").hidden = signup || isForgot;
     $("#signup-form").hidden = !signup;
-    $("#forgot-password").hidden = signup;
+    if (forgotForm) forgotForm.hidden = !isForgot;
+    if (oauthOptions) oauthOptions.hidden = isForgot;
+    const title = $("#auth-title");
+    const sub = $("#auth-subtitle");
+    if (title && sub) {
+      if (isForgot) {
+        title.textContent = "Recuperar acesso.";
+        sub.textContent = "Enviaremos um link seguro no seu e-mail para redefinir a senha.";
+      } else if (signup) {
+        title.textContent = "Crie sua conta.";
+        sub.textContent = "Cadastre-se em segundos e desbloqueie o Clube Simone.";
+      } else {
+        title.textContent = "Um momento só seu.";
+        sub.textContent = "Entre para acompanhar seus agendamentos e benefícios exclusivos.";
+      }
+    }
     setMessage(accountMessage, "");
   }
 
@@ -583,14 +797,15 @@
     const supabase = getAccountSupabase();
     if (!supabase) return setMessage(accountMessage, "O sistema de contas está indisponível. Tente novamente mais tarde.", true);
     const button = $("#google-signin");
-    button.disabled = true;
-    setMessage(accountMessage, "Conectando com o Google...");
+    setButtonLoading(button, true, "Conectando com o Google...");
+    setMessage(accountMessage, "");
     const result = AuthHelper
       ? await AuthHelper.startGoogleSignIn(supabase, "conta.html")
       : await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: getAuthRedirectUrl() } });
     if (result?.error) {
       console.error("Erro no login Google:", result.error);
-      button.disabled = false;
+      setButtonLoading(button, false);
+      triggerAuthShake();
       return setMessage(
         accountMessage,
         result.errorMessage || "Não foi possível conectar com o Google. Verifique a configuração do provedor e tente novamente.",
@@ -603,17 +818,32 @@
     event.preventDefault();
     const supabase = getAccountSupabase();
     if (!supabase) return setMessage(accountMessage, "O sistema de contas está indisponível. Tente novamente mais tarde.", true);
+    const email = $("#login-email").value.trim();
     const submit = $("#login-form button[type='submit']");
-    submit.disabled = true;
-    setMessage(accountMessage, "Entrando...");
+    setButtonLoading(submit, true, "Entrando...");
+    setMessage(accountMessage, "");
     const { data, error } = await supabase.auth.signInWithPassword({
-      email: $("#login-email").value.trim(),
+      email,
       password: $("#login-password").value
     });
-    submit.disabled = false;
-    if (error) return setMessage(accountMessage, "Não foi possível entrar. Confira seu e-mail e sua senha.", true);
+    if (error) {
+      setButtonLoading(submit, false);
+      triggerAuthShake();
+      return setMessage(accountMessage, "Não foi possível entrar. Confira seu e-mail e sua senha.", true);
+    }
+    try {
+      if ($("#login-remember")?.checked) localStorage.setItem(REMEMBER_EMAIL_KEY, email);
+      else localStorage.removeItem(REMEMBER_EMAIL_KEY);
+    } catch {
+      // Ignore storage restrictions
+    }
     const { data: isAdmin, error: roleError } = await supabase.rpc("is_admin_autorizado");
-    if (roleError) return setMessage(accountMessage, "Não foi possível verificar as permissões desta conta.", true);
+    if (roleError) {
+      setButtonLoading(submit, false);
+      return setMessage(accountMessage, "Não foi possível verificar as permissões desta conta.", true);
+    }
+    await playWelcomeCurtain(data.user, Boolean(isAdmin));
+    setButtonLoading(submit, false);
     if (isAdmin) {
       window.location.href = "admin.html";
       return;
@@ -632,8 +862,8 @@
     const name = $("#signup-name").value.trim();
     const phone = $("#signup-phone").value.trim();
     const submit = $("#signup-form button[type='submit']");
-    submit.disabled = true;
-    setMessage(accountMessage, "Criando sua conta...");
+    setButtonLoading(submit, true, "Criando sua conta...");
+    setMessage(accountMessage, "");
     const { data, error } = await supabase.auth.signUp({
       email: $("#signup-email").value.trim(),
       password: $("#signup-password").value,
@@ -642,30 +872,51 @@
         emailRedirectTo: getAuthRedirectUrl()
       }
     });
-    submit.disabled = false;
+    setButtonLoading(submit, false);
     if (error) {
+      triggerAuthShake();
       const message = /already registered|already exists/i.test(error.message)
         ? "Este e-mail já possui uma conta. Entre ou recupere sua senha."
         : "Não foi possível criar a conta. Verifique os dados e tente novamente.";
       return setMessage(accountMessage, message, true);
     }
     if (data.session && data.user) {
+      await playWelcomeCurtain(data.user, false);
       await showAccount(supabase, data.user);
     } else {
       setMessage(accountMessage, "Conta criada! Confira seu e-mail para confirmar o cadastro.");
     }
   });
 
-  $("#forgot-password").addEventListener("click", async () => {
+  $("#forgot-password").addEventListener("click", () => {
+    const typed = $("#login-email")?.value.trim() || "";
+    if ($("#forgot-email") && typed) $("#forgot-email").value = typed;
+    selectAuthTab("forgot");
+    $("#forgot-email")?.focus();
+  });
+
+  $("#forgot-back")?.addEventListener("click", () => {
+    selectAuthTab("login");
+    $("#login-email")?.focus();
+  });
+
+  forgotForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
     const supabase = getAccountSupabase();
-    const email = $("#login-email").value.trim();
+    const email = $("#forgot-email").value.trim();
     if (!email) return setMessage(accountMessage, "Informe seu e-mail para receber o link de recuperação.", true);
     if (!supabase) return setMessage(accountMessage, "O sistema de contas está indisponível. Tente novamente mais tarde.", true);
+    const submit = forgotForm.querySelector("button[type='submit']");
+    setButtonLoading(submit, true, "Enviando link...");
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: `${getAuthRedirectUrl()}?redefinir=1`
     });
-    if (error) return setMessage(accountMessage, "Não foi possível enviar o link. Confira o e-mail e tente novamente.", true);
-    setMessage(accountMessage, "Se houver uma conta com este e-mail, você receberá instruções para redefinir a senha.");
+    setButtonLoading(submit, false);
+    if (error) {
+      triggerAuthShake();
+      return setMessage(accountMessage, "Não foi possível enviar o link. Confira o e-mail e tente novamente.", true);
+    }
+    setMessage(accountMessage, "Se houver uma conta com este e-mail, enviamos um link seguro para redefinir sua senha.");
   });
 
   resetForm.addEventListener("submit", async (event) => {
@@ -674,21 +925,23 @@
     if (!supabase) return setMessage(accountMessage, "O sistema de contas está indisponível. Tente novamente mais tarde.", true);
     const password = $("#reset-password").value;
     if (password !== $("#reset-password-confirm").value) {
+      triggerAuthShake();
       return setMessage(accountMessage, "As senhas não coincidem.", true);
     }
     const { data: sessionData } = await supabase.auth.getSession();
     if (!sessionData.session) return setMessage(accountMessage, "Abra o link de redefinição recebido por e-mail para continuar.", true);
+    const submit = resetForm.querySelector("button[type='submit']");
+    setButtonLoading(submit, true, "Atualizando senha...");
     const { error } = await supabase.auth.updateUser({ password });
-    if (error) return setMessage(accountMessage, "Não foi possível redefinir a senha. Solicite um novo link.", true);
+    setButtonLoading(submit, false);
+    if (error) {
+      triggerAuthShake();
+      return setMessage(accountMessage, "Não foi possível redefinir a senha. Solicite um novo link.", true);
+    }
     window.history.replaceState({}, "", window.location.pathname);
     resetForm.hidden = true;
-    authTabs.hidden = false;
-    $("#login-form").hidden = false;
-    $("#signup-form").hidden = true;
-    $("#forgot-password").hidden = false;
-    oauthOptions.hidden = false;
     selectAuthTab("login");
-    setMessage(accountMessage, "Senha atualizada. Entre com sua nova senha.");
+    setMessage(accountMessage, "Senha atualizada com sucesso! Entre com sua nova senha.");
   });
 
   profileForm.addEventListener("submit", async (event) => {
@@ -1228,5 +1481,7 @@
     await handleAuthenticatedSession(supabase, resolved.session);
   }
 
+  initAuthAmbientMotion();
+  initAuthSmartInputs();
   initialize();
 })();

@@ -435,6 +435,7 @@
   <main>
     <section class="hero" id="inicio">
       <img class="hero-bg-photo" src="assets/img/hero-portrait.jpg" srcset="assets/img/hero-portrait-480.jpg 540w, assets/img/hero-portrait.jpg 896w" sizes="100vw" width="896" height="1200" fetchpriority="high" decoding="async" alt="" aria-hidden="true">
+      <canvas class="hero-particles-canvas" id="hero-particles" aria-hidden="true"></canvas>
       <div class="container hero-inner">
         <div class="hero-copy">
           <p class="eyebrow">Beleza · autoestima · bem-estar</p>
@@ -452,6 +453,27 @@
         </div>
       </div>
     </section>
+
+    <div class="luxury-marquee" aria-label="Destaques Studios Simone">
+      <div class="luxury-marquee-track">
+        <div class="luxury-marquee-item">
+          <span>Estética Capilar</span><span class="luxury-marquee-dot" aria-hidden="true">✦</span>
+          <span>Manicure &amp; Spa</span><span class="luxury-marquee-dot" aria-hidden="true">✦</span>
+          <span>Design de Sobrancelhas</span><span class="luxury-marquee-dot" aria-hidden="true">✦</span>
+          <span>Biossegurança em Autoclave</span><span class="luxury-marquee-dot" aria-hidden="true">✦</span>
+          <span>Clube Simone Fidelidade</span><span class="luxury-marquee-dot" aria-hidden="true">✦</span>
+          <span>Atendimento Concierge · São Paulo</span><span class="luxury-marquee-dot" aria-hidden="true">✦</span>
+        </div>
+        <div class="luxury-marquee-item" aria-hidden="true">
+          <span>Estética Capilar</span><span class="luxury-marquee-dot">✦</span>
+          <span>Manicure &amp; Spa</span><span class="luxury-marquee-dot">✦</span>
+          <span>Design de Sobrancelhas</span><span class="luxury-marquee-dot">✦</span>
+          <span>Biossegurança em Autoclave</span><span class="luxury-marquee-dot">✦</span>
+          <span>Clube Simone Fidelidade</span><span class="luxury-marquee-dot">✦</span>
+          <span>Atendimento Concierge · São Paulo</span><span class="luxury-marquee-dot">✦</span>
+        </div>
+      </div>
+    </div>
 
     <section class="section services" id="servicos">
       <div class="container">
@@ -1676,6 +1698,12 @@
           $("#quiz-rec-desc").textContent = rec.desc;
           $("#quiz-rec-dur").textContent = rec.durLabel;
           $("#quiz-rec-price").textContent = rec.priceLabel;
+          const box = $("#quiz-result-box");
+          if (box) {
+            box.classList.remove("is-swapping");
+            void box.offsetWidth;
+            box.classList.add("is-swapping");
+          }
         });
       });
       $("#quiz-apply-btn")?.addEventListener("click", () => {

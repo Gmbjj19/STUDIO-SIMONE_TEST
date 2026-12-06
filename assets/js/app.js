@@ -28,6 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
   highlightActiveNav();
   hydrateHeaderAccountState();
   initPrivacyModal();
+  initEditorialMotion();
   registerServiceWorker();
 });
 
@@ -209,6 +210,196 @@ function initScrollReveal() {
   );
 
   revealElements.forEach((el) => revealObserver.observe(el));
+}
+
+// 3b. Maison Simone CEO Editorial Motion Engine (Stagger Reveal, 3D Tilt, Magnetic Buttons, Hero Parallax & Particles)
+function initEditorialMotion() {
+  if (isAdminPage()) return;
+  const reducedMotion = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const finePointer = Boolean(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+
+  // A. Auto-staggered scroll reveal across editorial sections & cards
+  const revealSelectors = [
+    ".section-heading",
+    ".service-card",
+    ".quiz-card",
+    ".experience-image",
+    ".experience-copy",
+    ".gallery-item",
+    ".specialist-card",
+    ".review-card",
+    ".treatment-card",
+    ".gallery-card",
+    ".pillar-card",
+    ".location-panel",
+    ".booking-concierge-shell"
+  ];
+  const targets = [...document.querySelectorAll(revealSelectors.join(", "))].filter(
+    (el) => !el.classList.contains("reveal") && !el.classList.contains("reveal-left") && !el.classList.contains("reveal-right")
+  );
+
+  if (targets.length) {
+    // Group siblings by parent so grids cascade naturally (0ms, 85ms, 170ms...)
+    const byParent = new Map();
+    targets.forEach((el) => {
+      const list = byParent.get(el.parentElement) || [];
+      list.push(el);
+      byParent.set(el.parentElement, list);
+    });
+    byParent.forEach((siblings) => {
+      siblings.forEach((el, idx) => {
+        el.classList.add("ceo-reveal");
+        el.style.setProperty("--stagger-delay", `${Math.min(idx, 5) * 85}ms`);
+      });
+    });
+
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      targets.forEach((el) => el.classList.add("is-visible"));
+    } else {
+      const obs = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -28px 0px" }
+      );
+      targets.forEach((el) => obs.observe(el));
+    }
+  }
+
+  if (reducedMotion) return;
+
+  // B. Subtle 3D Micro-Tilt & Champagne Specular Sheen on Luxury Cards (desktop pointer only)
+  if (finePointer) {
+    const tiltSelectors = ".service-card, .treatment-card, .gallery-card, .review-card, .specialist-card, .pillar-card";
+    const bindTilt = (card) => {
+      if (card.dataset.ceoTiltBound === "1") return;
+      card.dataset.ceoTiltBound = "1";
+      card.classList.add("ceo-tilt-card");
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        const rx = (0.5 - py) * 5.2; // max ~2.6deg subtle luxury tilt
+        const ry = (px - 0.5) * 5.2;
+        card.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+        card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+        card.classList.add("is-tilting");
+        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translate3d(0, -4px, 0)`;
+      });
+      card.addEventListener("pointerleave", () => {
+        card.classList.remove("is-tilting");
+        card.style.transform = "";
+      });
+    };
+
+    document.querySelectorAll(tiltSelectors).forEach(bindTilt);
+    // Also bind dynamically rendered cards (e.g. servicos.html / galeria.html / specialists)
+    const mo = new MutationObserver(() => {
+      document.querySelectorAll(tiltSelectors).forEach(bindTilt);
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+
+    // C. Magnetic Shimmer on Primary CTAs
+    document.querySelectorAll(".btn-primary, .hero-actions .button:first-child, #quiz-apply-btn").forEach((btn) => {
+      btn.classList.add("ceo-magnetic-btn");
+      btn.addEventListener("pointermove", (e) => {
+        const rect = btn.getBoundingClientRect();
+        const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 7;
+        const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 5;
+        btn.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
+      });
+      btn.addEventListener("pointerleave", () => {
+        btn.style.transform = "";
+      });
+    });
+  }
+
+  // D. Hero Subtle Parallax + Champagne Ambient Particles (pauses off-screen)
+  const hero = document.querySelector(".hero");
+  const heroPhoto = hero?.querySelector(".hero-bg-photo");
+  if (hero && heroPhoto) {
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        const y = window.scrollY || 0;
+        const h = hero.offsetHeight || 700;
+        if (y <= h * 1.2) {
+          heroPhoto.style.setProperty("--hero-py", `${(y * 0.14).toFixed(1)}px`);
+        }
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
+  const heroCanvas = document.querySelector("#hero-particles");
+  if (hero && heroCanvas) {
+    const ctx = heroCanvas.getContext("2d");
+    if (ctx) {
+      let w = 0;
+      let h = 0;
+      let inView = true;
+      const dots = Array.from({ length: 22 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 1 + Math.random() * 2.2,
+        vx: (Math.random() - 0.5) * 0.00018,
+        vy: -(0.0001 + Math.random() * 0.00024),
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.2 + Math.random() * 0.45
+      }));
+
+      const resize = () => {
+        const rect = heroCanvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = rect.width;
+        h = rect.height;
+        heroCanvas.width = Math.round(w * dpr);
+        heroCanvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+
+      resize();
+      window.addEventListener("resize", resize);
+
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver((entries) => {
+          inView = Boolean(entries[0]?.isIntersecting);
+        }, { threshold: 0.02 }).observe(hero);
+      }
+
+      let rafId = null;
+      const loop = (now) => {
+        if (inView && !document.hidden) {
+          if (!w || !h) resize();
+          ctx.clearRect(0, 0, w, h);
+          for (const d of dots) {
+            d.x += d.vx;
+            d.y += d.vy;
+            if (d.y < -0.04) { d.y = 1.04; d.x = Math.random(); }
+            if (d.x < -0.04) d.x = 1.04;
+            if (d.x > 1.04) d.x = -0.04;
+            const twinkle = 0.6 + 0.4 * Math.sin(now * 0.002 + d.phase);
+            ctx.beginPath();
+            ctx.arc(d.x * w, d.y * h, d.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(243, 220, 186, ${(d.alpha * twinkle).toFixed(3)})`;
+            ctx.fill();
+          }
+        }
+        rafId = window.requestAnimationFrame(loop);
+      };
+      rafId = window.requestAnimationFrame(loop);
+      window.addEventListener("beforeunload", () => rafId && window.cancelAnimationFrame(rafId));
+    }
+  }
 }
 
 // 4. Live São Paulo Studio Open/Closed Status

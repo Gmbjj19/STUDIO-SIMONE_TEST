@@ -696,6 +696,50 @@
       .new-apt-grid .full{grid-column:auto}
       .agenda-triage-bar{padding:10px 12px}
     }
+
+    /* CEO Executive Typography & Suite Modules Override */
+    .sidebar-nav a,.sidebar-nav button{font-size:13px}
+    .stat-card span.label{font-size:12px}
+    .stat-note{font-size:11px;line-height:1.45}
+    .quick-stat small{font-size:11px}
+    .table-responsive table{font-size:13px}
+    .table-responsive thead th{font-size:11px;padding:12px 14px}
+    .table-responsive tbody td{padding:13px 14px}
+    .search-input{font-size:13.5px;min-height:42px}
+    .status-select{font-size:12px;padding:7px 10px}
+    .obs-snippet{font-size:11.5px;max-width:220px}
+    .calendar-event-time{font-size:10px}
+    .calendar-event-name{font-size:11.5px}
+    .calendar-event-service{font-size:10.5px}
+    .calendar-day-event strong{font-size:13px}
+    .calendar-day-event small{font-size:11.5px}
+    .summary-row{font-size:12.5px;padding:9px 0}
+    .summary-row strong{font-size:13px}
+    .ceo-section{margin-top:36px;scroll-margin-top:100px}
+    .ceo-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+    .ceo-kpi-card{padding:18px;border:1px solid #f0e2e4;border-radius:16px;background:#fff;box-shadow:0 6px 18px rgba(84,42,52,.045)}
+    .ceo-kpi-card.highlight{background:linear-gradient(135deg,#5d3038,#864652);color:#fff;border-color:transparent}
+    .ceo-kpi-card span{display:block;font-size:12px;color:var(--muted)}
+    .ceo-kpi-card.highlight span,.ceo-kpi-card.highlight small{color:rgba(255,245,247,.84)}
+    .ceo-kpi-card strong{display:block;margin:8px 0 4px;font-size:24px;color:#35282c}
+    .ceo-kpi-card.highlight strong{color:#fff}
+    .ceo-kpi-card small{display:block;font-size:11.5px;color:#827277}
+    .ceo-goal-track{height:6px;margin-top:10px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+    .ceo-goal-track span{display:block;height:100%;border-radius:99px;background:#e8d5b7}
+    .ceo-two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .ceo-inline-form{display:grid;gap:10px}
+    .ceo-inline-form label{display:grid;gap:5px;font-size:12px;font-weight:600;color:#5a4148}
+    .ceo-form-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .ceo-form-3{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px}
+    .ceo-pix-box{margin-top:12px;padding:12px;border:1px solid #d5e8dc;border-radius:11px;background:#f4fbf6;color:#275338;font-size:12px}
+    @media(max-width:980px){
+      .ceo-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .ceo-two-col,.ceo-form-3{grid-template-columns:1fr}
+    }
+    @media(max-width:620px){
+      .admin-input,.search-input{font-size:16px}
+      .ceo-kpi-grid,.ceo-form-2{grid-template-columns:1fr}
+    }
   </style>
 </head>
 
@@ -740,10 +784,9 @@
         <a class="active" href="#overview" aria-current="page"><span class="nav-glyph">◈</span>Visão geral</a>
         <a href="#appointments"><span class="nav-glyph">▤</span>Agendamentos</a>
         <a href="#appointments" data-open-calendar><span class="nav-glyph">▦</span>Calendário</a>
-        <a href="#clients-panel"><span class="nav-glyph">♧</span>Clientes</a>
-        <a href="#popular-services"><span class="nav-glyph">✿</span>Serviços</a>
-        <a href="#team-panel"><span class="nav-glyph">♙</span>Profissionais</a>
-        <span class="sidebar-nav-disabled"><span class="nav-glyph">＄</span>Financeiro <small>EM BREVE</small></span>
+        <a href="#ceo-finance-section"><span class="nav-glyph">＄</span>Financeiro CEO</a>
+        <a href="#ceo-clients-section"><span class="nav-glyph">♧</span>Clientes 360°</a>
+        <a href="#ceo-cms-section"><span class="nav-glyph">✿</span>Catálogo &amp; Equipe</a>
         <button type="button" id="sidebar-export"><span class="nav-glyph">▥</span>Gerar relatório PDF</button>
         <a href="index.html" target="_blank" rel="noopener noreferrer"><span class="nav-glyph">↗</span>Site público</a>
       </nav>
@@ -966,6 +1009,30 @@
           </section>
         </div>
       </section>
+
+      <!-- CEO Module 1: Financeiro & Unit Economics -->
+      <section class="ceo-section" id="ceo-finance-section" aria-label="Financeiro CEO">
+        <div class="appointments-section-heading">
+          <div><p class="eyebrow">FINANCEIRO &amp; UNIT ECONOMICS</p><h2>Centro Financeiro CEO</h2><p>Receita por competência (data do atendimento), RevPAH, comissões e gerador Pix para sinais.</p></div>
+        </div>
+        <div id="ceo-finance-root"></div>
+      </section>
+
+      <!-- CEO Module 2: Clientes 360 & Radar de Retenção -->
+      <section class="ceo-section" id="ceo-clients-section" aria-label="CRM 360 e Retenção">
+        <div class="appointments-section-heading">
+          <div><p class="eyebrow">CRM 360° &amp; RETENÇÃO</p><h2>Clientes, LTV &amp; Lista de Espera</h2><p>Radar de reativação (+45 dias), fila de encaixe VIP, aniversariantes e histórico de LTV.</p></div>
+        </div>
+        <div id="ceo-clients-root"></div>
+      </section>
+
+      <!-- CEO Module 3: CMS Autônomo (Serviços, Profissionais, Galeria) -->
+      <section class="ceo-section" id="ceo-cms-section" aria-label="CMS do Salão">
+        <div class="appointments-section-heading">
+          <div><p class="eyebrow">BACKOFFICE AUTÔNOMO</p><h2>Catálogo, Especialistas &amp; Galeria</h2><p>Gerencie serviços, equipe e lookbook em tempo real direto no Supabase.</p></div>
+        </div>
+        <div id="ceo-cms-root"></div>
+      </section>
     </div>
   </main>
 
@@ -1023,6 +1090,24 @@
         <div>
           <label for="detail-value" class="admin-field-label">Valor registrado (R$ · opcional)</label>
           <input id="detail-value" type="number" step="0.01" min="0" class="admin-input" placeholder="Ex: 140.00">
+        </div>
+        <div>
+          <label for="detail-payment" class="admin-field-label">Forma de pagamento</label>
+          <select id="detail-payment" class="admin-input">
+            <option value="">Não informado</option>
+            <option value="Pix">Pix</option>
+            <option value="Cartão de Crédito">Cartão de Crédito</option>
+            <option value="Cartão de Débito">Cartão de Débito</option>
+            <option value="Dinheiro">Dinheiro</option>
+          </select>
+        </div>
+        <div>
+          <label for="detail-discount" class="admin-field-label">Desconto (R$ · opcional)</label>
+          <input id="detail-discount" type="number" step="0.01" min="0" class="admin-input" placeholder="0.00">
+        </div>
+        <div>
+          <label for="detail-commission" class="admin-field-label">Comissão especialista (%)</label>
+          <input id="detail-commission" type="number" step="1" min="0" max="100" class="admin-input" placeholder="Ex: 40">
         </div>
         <div>
           <label for="detail-obs" class="admin-field-label">Observações da cliente / internas</label>
@@ -1108,6 +1193,7 @@
       <p style="font-size: 12.5px; color: var(--muted); margin-bottom: 14px;">Impede que novas solicitações escolham esta faixa no site público (ex: almoço, curso, folga ou feriado).</p>
       <form id="block-slot-form" class="new-apt-grid">
         <label class="new-appointment-field full" for="block-date">Data do bloqueio *<input id="block-date" type="date" class="admin-input" required></label>
+        <label class="new-appointment-field full" for="block-professional">Aplicar para<select id="block-professional" class="admin-input"><option value="">Todo o salão (bloqueio geral)</option></select></label>
         <label class="new-appointment-field" for="block-start">Início *<input id="block-start" type="time" class="admin-input" value="12:00" required></label>
         <label class="new-appointment-field" for="block-end">Término *<input id="block-end" type="time" class="admin-input" value="13:00" required></label>
         <label class="new-appointment-field full" for="block-reason">Motivo (opcional)<input id="block-reason" class="admin-input" maxlength="140" placeholder="Ex: Intervalo da equipe, treinamento, feriado..."></label>
@@ -1136,11 +1222,13 @@
 
   <script src="assets/js/app.js"></script>
   <script src="assets/js/scheduling.js"></script>
+  <script src="assets/js/admin-ceo.js"></script>
   <script>
     const S = window.SimoneScheduling;
     let currentFilter = "todos";
     let currentDateScope = "all";
     let appointmentsList = [];
+    window.getAdminAppointments = () => appointmentsList;
     let blockedSlotsList = [];
     let activeConflictsMap = new Map();
     let calendarMode = "month";
@@ -1276,6 +1364,7 @@
       btnLogout.style.display = "inline-flex";
       btnNewApt.style.display = "inline-flex";
       loadAppointments();
+      window.AdminCeoSuite?.loadCeoModulesData();
     }
 
     document.querySelector("#sidebar-export").addEventListener("click", generatePdfReport);
@@ -1376,9 +1465,16 @@
       try {
         const inicio = `${dateVal}T${startVal}:00-03:00`;
         const fim = `${dateVal}T${endVal}:00-03:00`;
+        const profIdVal = document.querySelector("#block-professional")?.value || "";
+        const blockPayload = {
+          inicio,
+          fim,
+          motivo,
+          ...(profIdVal ? { profissional_id: Number(profIdVal) } : {})
+        };
         const { data, error } = await client
           .from("bloqueios_agenda")
-          .insert([{ inicio, fim, motivo }])
+          .insert([blockPayload])
           .select("*")
           .single();
         if (error) throw error;
@@ -1545,9 +1641,16 @@
         return;
       }
       const conflicts = S.detectAppointmentConflicts(appointmentsList, candidate, activeDetailId);
-      if (conflicts.length) {
-        const names = conflicts.map((c) => `${c.nome} (${getAppointmentTime(c)} · ${c.servico})`).join("; ");
-        warningEl.innerHTML = `<strong>⚠ Conflito detectado neste horário:</strong> ${escapeHtmlSafe(names)}. Ajuste o horário ou atribua outra profissional.`;
+      const blockConflicts = S.detectBlockConflicts(blockedSlotsList, candidate);
+      if (conflicts.length || blockConflicts.length) {
+        const parts = [];
+        if (conflicts.length) {
+          parts.push(conflicts.map((c) => `${c.nome} (${getAppointmentTime(c)} · ${c.servico})`).join("; "));
+        }
+        if (blockConflicts.length) {
+          parts.push(`Bloqueio de agenda (${blockConflicts.map((b) => b.motivo || "Horário bloqueado").join(", ")})`);
+        }
+        warningEl.innerHTML = `<strong>⚠ Conflito detectado neste horário:</strong> ${escapeHtmlSafe(parts.join(" | "))}. Ajuste o horário ou atribua outra profissional.`;
         warningEl.hidden = false;
       } else {
         warningEl.hidden = true;
@@ -1596,6 +1699,9 @@
       const durSelect = document.querySelector("#detail-duration");
       durSelect.value = [...durSelect.options].some((o) => o.value === dur) ? dur : "60";
       document.querySelector("#detail-value").value = item.valor_servico != null ? String(item.valor_servico) : "";
+      document.querySelector("#detail-payment").value = item.forma_pagamento || "";
+      document.querySelector("#detail-discount").value = item.desconto != null ? String(item.desconto) : "";
+      document.querySelector("#detail-commission").value = item.comissao_percentual != null ? String(item.comissao_percentual) : "";
       document.querySelector("#detail-obs").value = item.observacoes || "";
 
       setModalPipelineStatus(item.status || "Pendente");
@@ -1635,6 +1741,11 @@
       const duracao_minutos = Number(document.querySelector("#detail-duration").value) || 60;
       const rawVal = document.querySelector("#detail-value").value.trim();
       const valor_servico = rawVal !== "" && Number.isFinite(Number(rawVal)) ? Number(rawVal) : null;
+      const forma_pagamento = document.querySelector("#detail-payment").value || null;
+      const rawDiscount = document.querySelector("#detail-discount").value.trim();
+      const desconto = rawDiscount !== "" && Number.isFinite(Number(rawDiscount)) ? Number(rawDiscount) : null;
+      const rawComm = document.querySelector("#detail-commission").value.trim();
+      const comissao_percentual = rawComm !== "" && Number.isFinite(Number(rawComm)) ? Number(rawComm) : null;
       const obsVal = document.querySelector("#detail-obs").value.trim();
       if (!servico) {
         showAppToast("Informe o serviço do agendamento.", "error");
@@ -1652,6 +1763,10 @@
         hora_preferencia,
         duracao_minutos,
         valor_servico,
+        forma_pagamento,
+        desconto,
+        comissao_percentual,
+        pago_em: activeDetailStatus === "Atendido" && valor_servico != null ? new Date().toISOString() : null,
         status: activeDetailStatus,
         observacoes: obsVal || null
       };
@@ -1742,9 +1857,12 @@
         profissional: document.querySelector("#new-professional").value.trim() || null
       };
       const conflicts = S.detectAppointmentConflicts(appointmentsList, candidate, null);
-      if (conflicts.length) {
-        const names = conflicts.map((c) => `${c.nome} (${getAppointmentTime(c)} · ${c.servico})`).join("; ");
-        warningEl.innerHTML = `<strong>⚠ Atenção — conflito de horário:</strong> ${escapeHtmlSafe(names)}.`;
+      const blockConflicts = S.detectBlockConflicts(blockedSlotsList, candidate);
+      if (conflicts.length || blockConflicts.length) {
+        const parts = [];
+        if (conflicts.length) parts.push(conflicts.map((c) => `${c.nome} (${getAppointmentTime(c)} · ${c.servico})`).join("; "));
+        if (blockConflicts.length) parts.push(`Bloqueio de agenda (${blockConflicts.map((b) => b.motivo || "Bloqueado").join(", ")})`);
+        warningEl.innerHTML = `<strong>⚠ Atenção — conflito de horário:</strong> ${escapeHtmlSafe(parts.join(" | "))}.`;
         warningEl.hidden = false;
       } else {
         warningEl.hidden = true;
@@ -2051,6 +2169,7 @@
     }
 
     function getBlocksForDate(dateKey) {
+      const profs = window.AdminCeoSuite?.getProfessionals?.() || [];
       return blockedSlotsList
         .map((b) => {
           const startDate = new Date(b.inicio);
@@ -2063,11 +2182,19 @@
           const fmtTime = (d) => new Intl.DateTimeFormat("pt-BR", {
             timeZone: S.STUDIO_TIMEZONE, hour: "2-digit", minute: "2-digit", hourCycle: "h23"
           }).format(d);
+          const startTime = fmtTime(startDate);
+          const endTime = fmtTime(endDate);
+          const startMin = S.parseTimeToMinutes(startTime) ?? 0;
+          const endMin = S.parseTimeToMinutes(endTime) ?? (startMin + 60);
+          const matchedProf = b.profissional_id ? profs.find((p) => String(p.id) === String(b.profissional_id)) : null;
           return {
             id: b.id,
-            startTime: fmtTime(startDate),
-            endTime: fmtTime(endDate),
-            startHour: fmtTime(startDate).slice(0, 2),
+            startTime,
+            endTime,
+            startMin,
+            endMin,
+            startHour: startTime.slice(0, 2),
+            profissional: matchedProf ? matchedProf.nome : "",
             motivo: b.motivo || "Horário bloqueado"
           };
         })
@@ -2257,8 +2384,10 @@
       const timelineRows = sortedHours
         .map((h) => {
           const hourLabel = `${String(h).padStart(2, "0")}:00`;
+          const hourStart = h * 60;
+          const hourEnd = (h + 1) * 60;
           const hourItems = scheduledItems.filter((i) => Number(getAppointmentTime(i).slice(0, 2)) === h);
-          const hourBlocks = blocks.filter((b) => Number(b.startHour) === h);
+          const hourBlocks = blocks.filter((b) => b.startMin < hourEnd && b.endMin > hourStart);
           const hasContent = hourItems.length > 0 || hourBlocks.length > 0;
           return `
             <div class="calendar-agenda-row ${hasContent ? "" : "is-empty-slot"}">
@@ -2266,7 +2395,7 @@
               <div class="calendar-agenda-items">
                 ${hourBlocks.map((b) => `
                   <div class="calendar-block-card">
-                    <span><strong>⊘ Bloqueado (${escapeHtmlSafe(b.startTime)} – ${escapeHtmlSafe(b.endTime)})</strong> · ${escapeHtmlSafe(b.motivo)}</span>
+                    <span><strong>⊘ Bloqueado (${escapeHtmlSafe(b.startTime)} – ${escapeHtmlSafe(b.endTime)})</strong>${b.profissional ? ` · ${escapeHtmlSafe(b.profissional)}` : ""} · ${escapeHtmlSafe(b.motivo)}</span>
                     <button type="button" data-delete-block="${escapeHtmlSafe(b.id)}">Desbloquear</button>
                   </div>
                 `).join("")}
@@ -2541,11 +2670,22 @@
       const todayItems = appointmentsList.filter((item) => item.data_preferencia === agendaDate);
       const numberFormat = new Intl.NumberFormat("pt-BR");
 
-      // Real recorded revenue (never fabricated: only sums explicit valor_servico entered by team)
-      const attendedWithValue = currentItems.filter((i) => i.status === "Atendido" && i.valor_servico != null && Number(i.valor_servico) > 0);
-      const realizedRevenue = attendedWithValue.reduce((sum, i) => sum + Number(i.valor_servico), 0);
-      const confirmedPipeline = currentItems
-        .filter((i) => i.status === "Confirmado" && i.valor_servico != null && Number(i.valor_servico) > 0)
+      // Real recorded revenue by SERVICE DATE (regime de competência/caixa, nunca criado_em!)
+      const periodStartKey = localDateKey(periodStart);
+      const todayEndKey = localDateKey(now);
+      const serviceDateKey = (i) =>
+        i.pago_em ? String(i.pago_em).slice(0, 10) : i.data_preferencia || String(i.criado_em || "").slice(0, 10);
+      const attendedWithValue = appointmentsList.filter((i) => {
+        if (i.status !== "Atendido" || i.valor_servico == null || Number(i.valor_servico) <= 0) return false;
+        const dKey = serviceDateKey(i);
+        return dKey >= periodStartKey && dKey <= todayEndKey;
+      });
+      const realizedRevenue = attendedWithValue.reduce(
+        (sum, i) => sum + Math.max(0, Number(i.valor_servico) - Number(i.desconto || 0)),
+        0
+      );
+      const confirmedPipeline = appointmentsList
+        .filter((i) => i.status === "Confirmado" && i.valor_servico != null && Number(i.valor_servico) > 0 && (i.data_preferencia || "") >= todayEndKey)
         .reduce((sum, i) => sum + Number(i.valor_servico), 0);
       const revenueEl = document.querySelector("#stat-revenue");
       const revenueNoteEl = document.querySelector("#stat-revenue-note");
@@ -2588,6 +2728,7 @@
       renderNotifications(todayItems, selectedDateLabel);
       updateCalendarSummary();
       renderCalendar();
+      window.AdminCeoSuite?.refreshAllSuites?.();
     }
 
     searchInput.addEventListener("input", renderAll);
@@ -2719,14 +2860,15 @@
     }
 
     document.querySelector("#btn-export-csv").addEventListener("click", () => {
-      if (appointmentsList.length === 0) return showAppToast("Nenhum dado para exportar.", "error");
+      const exportRows = getFilteredList(false);
+      if (exportRows.length === 0) return showAppToast("Nenhum dado com os filtros atuais para exportar.", "error");
       const csvField = (value) => {
         const text = value == null ? "" : String(value);
         const spreadsheetSafe = /^[\u0000-\u0020]*[=+\-@]/.test(text) ? `'${text}` : text;
         return `"${spreadsheetSafe.replace(/"/g, '""')}"`;
       };
-      let csv = "ID;Protocolo;Criado Em;Cliente;Telefone;Servico;Profissional;Data Preferencia;Horario Preferido;Duracao Min;Valor Servico;Observacoes;Status\n";
-      appointmentsList.forEach((a) => {
+      let csv = "ID;Protocolo;Criado Em;Cliente;Telefone;Servico;Profissional;Data Preferencia;Horario Preferido;Duracao Min;Valor Servico;Desconto;Forma Pagamento;Comissao Pct;Observacoes;Status\n";
+      exportRows.forEach((a) => {
         csv += [
           a.id,
           a.protocolo,
@@ -2739,6 +2881,9 @@
           a.hora_preferencia,
           a.duracao_minutos,
           a.valor_servico,
+          a.desconto,
+          a.forma_pagamento,
+          a.comissao_percentual,
           a.observacoes,
           a.status
         ].map(csvField).join(";") + "\n";
@@ -2751,7 +2896,8 @@
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      showAppToast("Arquivo CSV exportado!", "success");
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showAppToast(`CSV exportado (${exportRows.length} ${exportRows.length === 1 ? "registro" : "registros"})!`, "success");
     });
   </script>
 </body>

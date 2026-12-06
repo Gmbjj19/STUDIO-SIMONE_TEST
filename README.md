@@ -6,18 +6,18 @@
 
 ## 🌟 Páginas e Funcionalidades
 
-- **`index.html` — Início & Concierge de Agendamento (3 etapas)**:
-  - Experiência visual premium, catálogo de serviços, galeria, menu responsivo e fluxo guiado de pré-agendamento em 3 passos (Experiência → Data & Horário → Dados) com resumo ao vivo, seleção de faixa horária integrada aos horários de funcionamento do salão e consulta sem PII de faixas ocupadas/bloqueadas (`consultar_horarios_ocupados`), autopreenchimento para clientes conectadas, comprovante PDF executivo com protocolo, exportação para Google Agenda / `.ICS` e envio formatado pelo WhatsApp.
-- **`servicos.html` — Serviços & Monte seu Combo**:
-  - Catálogo pesquisável com filtros por categoria, duração estimada e bandeja flutuante para combinar vários serviços em 1 clique e transferir duração + itens automaticamente para o concierge de agendamento.
-- **`galeria.html` — Galeria & Antes/Depois**:
-  - Portfólio com filtros, Lightbox interativo (setas e teclado) e comparador deslizante *Antes & Depois*.
+- **`index.html` — Início, Consultor de Beleza & Concierge de Agendamento (3 etapas)**:
+  - Design System Maison Simone unificado (`Cormorant Garamond` + `Plus Jakarta Sans`), Hero otimizado (`fetchpriority="high"`), Consultor de Beleza interativo (quiz de recomendação), vitrine de Especialistas dinâmica, prova social, FAQ interativo, mapa embutido, modal LGPD e Concierge em 3 passos com capacidade multi-profissional, legenda visual de horários, **Lista de Espera VIP**, comprovante PDF executivo, Google Agenda / `.ICS` e WhatsApp.
+- **`servicos.html` — Serviços Dinâmicos & Monte seu Combo**:
+  - Conectado ao catálogo `public.servicos` do Supabase (com fallback rico), fotos otimizadas, preços transparentes, botão de favoritar sincronizado com a conta e bandeja flutuante com tempo + investimento estimado.
+- **`galeria.html` — Lookbook Fotográfico & Antes/Depois Real**:
+  - Galeria fotográfica otimizada conectada à tabela `public.galeria`, Lightbox interativo e comparador fotográfico *Antes & Depois* alternável (Cabelos e Unhas).
 - **`sobre.html` — O Espaço & Localização**:
-  - História do studio, pilares de biossegurança, indicador ao vivo de aberto/fechado (fuso de São Paulo), mapa embutido e links diretos para Google Maps e Waze.
-- **`admin.html` — Central Executiva de Agendamentos & CRM**:
-  - Acesso por conta autorizada, indicadores principais (com faturamento real quando valores são registrados nos atendimentos), triagem rápida por status e período (`Hoje`, `Amanhã`, `Próx. 7 dias`, `Sem horário`), detecção automática de conflitos de horário, agenda mensal/semanal/diária com grade horária clicável para encaixe imediato e taxa de ocupação do dia, bloqueio de horários/folgas (`bloqueios_agenda`), confirmação em 1 clique, histórico CRM da cliente no modal, mensagens prontas de WhatsApp Concierge (confirmar, lembrete 24h, reagendar, pós-atendimento), exportação `.ICS`, CSV e relatório executivo em PDF.
-- **`conta.html` — Minha Conta**:
-  - Login por e-mail ou Google, cadastro, resumo pessoal, perfil editável, foto privada, linha do tempo visual de status nos agendamentos, download de comprovante PDF, exportação Google Agenda / `.ICS`, reagendamento em 1 clique no histórico, autocancelamento seguro (`cancelar_proprio_agendamento`), favoritos e notificações automáticas de status e horário com políticas RLS por cliente.
+  - História do studio, pilares de biossegurança com iconografia SVG editorial, indicador ao vivo de aberto/fechado (fuso de São Paulo), mapa embutido e links diretos para Google Maps e Waze.
+- **`admin.html` + `assets/js/admin-ceo.js` — Centro de Comando CEO**:
+  - Acesso RBAC via Supabase, faturamento real por **data do atendimento (regime de competência)**, triagem rápida, detecção de conflitos (agendamentos + bloqueios multi-hora por profissional), **Centro Financeiro CEO** (RevPAH, formas de pagamento, descontos, comissões, lucratividade por hora, meta mensal e gerador Pix Copia-e-Cola EMV), **Clientes 360° & Radar de Retenção** (+45 dias, aniversariantes e Lista de Espera VIP), **CMS Autônomo** (CRUD de Serviços, Profissionais e Galeria), exportação `.ICS`, CSV filtrado e PDF executivo.
+- **`conta.html` + `assets/js/conta.js` — Super-App Minha Conta**:
+  - Login por e-mail ou Google, **Cartão Fidelidade Clube Simone** (6 selos automáticos), linha do tempo de status, **reagendamento self-service** com horários ao vivo (`reagendar_proprio_agendamento`), autocancelamento seguro (`cancelar_proprio_agendamento`), **avaliação NPS inteligente** (4–5★ convida para Google Maps; 1–3★ encaminha prioridade privada à Simone), download de comprovante PDF e notificações via RLS.
 - **Modo Aplicativo (PWA)**:
   - Manifesto (`manifest.webmanifest`), Service Worker (`sw.js`) com cache offline, ícones responsivos com o novo monograma e barra de navegação inferior fixa no mobile.
   - Identidade visual atualizada com versões vinho, dourada e branca do novo logo, otimizadas para cabeçalhos, rodapés e fundos contrastantes.
@@ -50,7 +50,7 @@ MEU_PRIMEIRO_SITE/
 - Execute a versão atual de [`supabase-schema.sql`](./supabase-schema.sql) no SQL Editor do Supabase para habilitar perfil estendido, fotos privadas, favoritos, notificações e sincronizar o nome do perfil Google. O script também configura as políticas RLS correspondentes. A agenda executiva requer as colunas `hora_preferencia` e `profissional` adicionadas por esse script; reexecute-o em instalações existentes antes de cadastrar ou reagendar com esses campos.
 - Configure no Supabase Auth o endereço do site e a URL de redirecionamento para `https://gmbjj19.github.io/STUDIO-SIMONE_TEST/conta.html` para que confirmação de e-mail e recuperação de senha retornem à conta.
 - Para login Google, ative o provedor em **Authentication > Sign In / Providers > Google** no Supabase e configure o OAuth Client no Google Cloud. Use a URL de callback exibida pelo Supabase como URI de redirecionamento autorizada no Google e mantenha a URL da conta na lista de redirecionamentos permitidos do Supabase. Guarde o Client Secret apenas nas configurações do provedor; nunca no código do site.
-- Agendamentos públicos guardam a data solicitada; a equipe pode registrar horário e profissional no painel. A agenda exibe solicitações sem horário como “A combinar” e não inventa disponibilidade: os horários precisam ser confirmados pelo salão. Valores e pagamentos ainda não são registrados. Pedidos de alteração e exclusão de conta são encaminhados ao salão para validação.
+- Agendamentos públicos consultam faixas ocupadas/bloqueadas sem expor PII (`consultar_horarios_ocupados`), salvam protocolo, duração e preferências. No painel administrativo, a equipe pode registrar valor, forma de pagamento, desconto e comissão para acompanhar o faturamento real e repasses. Reexecute [`supabase-schema.sql`](./supabase-schema.sql) no SQL Editor do Supabase para ativar todas as colunas financeiras, Lista de Espera VIP (`lista_espera`), avaliações NPS (`nps_avaliacoes`) e reagendamento self-service (`reagendar_proprio_agendamento`).
 - Os avisos são internos à conta e acompanham novos pedidos vinculados e mudanças de status. Não há envio automático por e-mail ou WhatsApp.
 
 ---

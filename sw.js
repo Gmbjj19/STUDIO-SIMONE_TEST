@@ -1,4 +1,4 @@
-const CACHE_NAME = 'studio-simone-v12';
+const CACHE_NAME = 'studio-simone-v13';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -11,6 +11,7 @@ const CORE_ASSETS = [
   './assets/js/app.js',
   './assets/js/scheduling.js',
   './assets/js/conta.js',
+  './assets/js/admin-ceo.js',
   './assets/icons/simone-app-icon-64.png',
   './assets/icons/simone-app-icon-180.png',
   './assets/icons/simone-app-icon-192.png',
@@ -21,6 +22,8 @@ const CORE_ASSETS = [
   './assets/images/logo-simone-dourado-450.png',
   './assets/images/logo-simone-vinho.png',
   './assets/images/logo-simone-vinho-450.png',
+  './assets/img/hero-portrait.jpg',
+  './assets/img/hero-portrait-480.jpg',
   './supabase-config.js',
   './manifest.webmanifest'
 ];
@@ -49,8 +52,10 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     fetch(event.request)
       .then((response) => {
-        const clone = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        if (response && response.ok && response.status === 200) {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
         return response;
       })
       .catch(() => caches.match(event.request))

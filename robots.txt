@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+Sitemap: https://gmbjj19.github.io/STUDIO-SIMONE_TEST/sitemap.xml

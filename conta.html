@@ -136,7 +136,35 @@
     .apt-action-chip.primary:hover { background: #5d3038; }
     .apt-action-chip.danger { border-color: #efd0d4; color: #a73e49; }
     .apt-action-chip.danger:hover { background: #fff2f3; border-color: #c96873; }
-    .appointment-meta-row { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; color: #6f5c62; font-size: 11px; }
+    .appointment-meta-row { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; color: #6f5c62; font-size: 12.5px; }
+    /* CEO Clube Simone Loyalty Card & Modals */
+    .loyalty-card { margin-bottom: 17px; padding: 22px 24px; border-radius: 18px; background: linear-gradient(125deg, #4a232b, #743b46 65%, #935361); color: #fff; box-shadow: 0 14px 30px rgba(74, 35, 43, 0.16); border: 1px solid rgba(232, 213, 183, 0.32); }
+    .loyalty-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+    .loyalty-top span { color: #e8d5b7; font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .loyalty-top h2 { margin: 4px 0 0; font-family: var(--font-serif); font-size: 27px; color: #fff; line-height: 1.08; }
+    .loyalty-badge { padding: 6px 12px; border-radius: 99px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(232, 213, 183, 0.4); color: #f6e7ce; font-size: 11.5px; font-weight: 700; }
+    .loyalty-stamps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin: 14px 0 12px; }
+    .loyalty-stamp { aspect-ratio: 1; border-radius: 14px; border: 1.5px dashed rgba(232, 213, 183, 0.42); background: rgba(255, 255, 255, 0.06); display: grid; place-items: center; font-family: var(--font-serif); font-size: 20px; color: rgba(255, 245, 247, 0.45); }
+    .loyalty-stamp.earned { border-style: solid; border-color: #e8d5b7; background: linear-gradient(135deg, #c8a878, #e8d5b7); color: #4a232b; font-weight: 700; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18); }
+    .loyalty-note { margin: 0; font-size: 12px; color: rgba(255, 248, 250, 0.84); }
+    .nps-stars-picker { display: flex; justify-content: center; gap: 10px; margin: 12px 0; }
+    .nps-star-btn { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid #ead8dc; background: #fff; color: #cbb6bc; font-size: 22px; cursor: pointer; transition: .18s ease; }
+    .nps-star-btn.active, .nps-star-btn:hover { border-color: #c8a878; background: #fff9ee; color: #c89f5d; transform: scale(1.06); }
+    .reschedule-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 7px; margin-top: 8px; }
+    .reschedule-slot-btn { min-height: 36px; border: 1.5px solid #ead8dc; border-radius: 9px; background: #fff; color: #4a2b32; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .reschedule-slot-btn.selected { background: #7e4650; border-color: #7e4650; color: #fff; }
+    .reschedule-slot-btn:disabled { opacity: .45; cursor: not-allowed; text-decoration: line-through; }
+    /* Improved executive legibility across Conta */
+    .account-form input, .account-form select, .account-form textarea { font-size: 14px; }
+    .metric-card span { font-size: 12px; }
+    .account-nav button { font-size: 13px; }
+    .appointment-disclaimer { font-size: 12px; }
+    .apt-action-chip { font-size: 12px; min-height: 35px; padding: 0 12px; }
+    .status-pill { font-size: 11px; padding: 5px 11px; }
+    @media (max-width: 700px) {
+      .account-form input, .account-form select, .account-form textarea { font-size: 16px; }
+      .loyalty-stamps { gap: 6px; }
+    }
     .empty-state { display: grid; justify-items: center; gap: 8px; padding: 34px 14px; color: #8a7b80; font-size: 12px; text-align: center; }
     .empty-state strong { color: #5a3740; font-size: 13px; }
     .empty-state p { margin: 0; }
@@ -331,6 +359,17 @@
                 <article class="metric-card"><span>Solicitações pendentes</span><strong id="metric-pending">—</strong></article>
                 <article class="metric-card"><span>Serviços favoritos</span><strong id="metric-favorites">—</strong></article>
               </div>
+              <article class="loyalty-card" id="loyalty-card" aria-label="Cartão Fidelidade Clube Simone">
+                <div class="loyalty-top">
+                  <div>
+                    <span>Clube Simone · Fidelidade</span>
+                    <h2>Seus selos de autocuidado</h2>
+                  </div>
+                  <div class="loyalty-badge" id="loyalty-badge">0 / 6 selos</div>
+                </div>
+                <div class="loyalty-stamps" id="loyalty-stamps"></div>
+                <p class="loyalty-note" id="loyalty-note">A cada 6 atendimentos concluídos no salão, você ganha um mimo especial Simone (Hidratação Express ou Spa dos Pés).</p>
+              </article>
               <div class="account-columns">
                 <article class="account-card">
                   <div class="card-heading">
@@ -458,9 +497,64 @@
   <footer class="account-footer">
     <div class="container">
       <img class="footer-brand-logo" src="assets/images/logo-simone-dourado.png" srcset="assets/images/logo-simone-dourado-450.png 450w, assets/images/logo-simone-dourado.png 900w" sizes="(max-width: 620px) 80vw, 250px" width="900" height="193" loading="lazy" decoding="async" alt="Studios Simone Beauty & Experience">
-      <p class="footer-copy">© 2026 Studios e Salão de Beleza Simone · São Paulo</p>
+      <p class="footer-copy">© 2026 Studios e Salão de Beleza Simone · São Paulo · <a href="#" data-open-privacy style="text-decoration:underline;">Privacidade &amp; LGPD</a></p>
     </div>
   </footer>
+
+  <!-- Self-Service Reschedule Modal -->
+  <div class="app-modal-overlay" id="reschedule-apt-modal" role="dialog" aria-modal="true" aria-label="Reagendar horário">
+    <div class="app-modal-sheet">
+      <div class="sheet-handle"></div>
+      <h3 style="font-family: var(--font-serif); font-size: 26px; color: var(--wine-800); margin-bottom: 4px;">Reagendar Atendimento</h3>
+      <p id="reschedule-apt-summary" style="font-size: 13px; color: var(--muted); margin-bottom: 14px;"></p>
+      <form id="reschedule-apt-form" class="account-form">
+        <label>Nova data de preferência *
+          <input type="date" id="reschedule-date" required>
+        </label>
+        <div>
+          <span style="display:block;font-size:12px;font-weight:600;color:#5e4d52;margin-bottom:4px;">Horários disponíveis</span>
+          <div class="reschedule-slots" id="reschedule-slots"><small style="color:var(--muted);">Selecione uma data para ver as faixas.</small></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="reschedule-close">Cancelar</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="reschedule-confirm">Confirmar nova data</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Smart NPS Rating Modal -->
+  <div class="app-modal-overlay" id="nps-apt-modal" role="dialog" aria-modal="true" aria-label="Avaliar atendimento">
+    <div class="app-modal-sheet" style="text-align:center;">
+      <div class="sheet-handle"></div>
+      <span class="section-eyebrow">SUA OPINIÃO IMPORTA</span>
+      <h3 style="font-family: var(--font-serif); font-size: 27px; color: var(--wine-800); margin-bottom: 6px;">Como foi sua experiência?</h3>
+      <p id="nps-apt-summary" style="font-size: 13px; color: var(--muted); margin-bottom: 10px;"></p>
+      <div id="nps-form-wrap">
+        <div class="nps-stars-picker" id="nps-stars-picker" role="radiogroup" aria-label="Nota de 1 a 5 estrelas">
+          <button type="button" class="nps-star-btn" data-star="1" aria-label="1 estrela">★</button>
+          <button type="button" class="nps-star-btn" data-star="2" aria-label="2 estrelas">★</button>
+          <button type="button" class="nps-star-btn" data-star="3" aria-label="3 estrelas">★</button>
+          <button type="button" class="nps-star-btn" data-star="4" aria-label="4 estrelas">★</button>
+          <button type="button" class="nps-star-btn" data-star="5" aria-label="5 estrelas">★</button>
+        </div>
+        <form id="nps-apt-form" class="account-form" style="text-align:left;margin-top:12px;">
+          <label>Conte como foi (opcional)
+            <input type="text" id="nps-comment" maxlength="300" placeholder="O que você mais amou ou o que podemos melhorar?">
+          </label>
+          <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:6px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="nps-close">Fechar</button>
+            <button type="submit" class="btn btn-primary btn-sm" id="nps-submit">Enviar avaliação</button>
+          </div>
+        </form>
+      </div>
+      <div id="nps-result-wrap" hidden style="display:grid;gap:12px;margin-top:12px;">
+        <p id="nps-result-msg" style="font-size:14px;color:#4a2b32;line-height:1.6;"></p>
+        <a id="nps-google-cta" class="btn btn-gold btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=Studios+e+Sal%C3%A3o+de+Beleza+Simone+Rua+Antonio+de+Alencar+213+S%C3%A3o+Paulo" target="_blank" rel="noopener noreferrer" hidden>Avaliar no Google Maps ↗</a>
+        <button type="button" class="btn btn-secondary btn-sm" id="nps-done-close">Concluir</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Self-Service Appointment Cancellation Modal -->
   <div class="app-modal-overlay" id="cancel-apt-modal" role="dialog" aria-modal="true" aria-label="Cancelar solicitação de agendamento">

@@ -1,17 +1,110 @@
 /**
- * Studio Simone - App Shell & Shared Utilities
+ * Studio Simone - App Shell, Luxury SVG Icons, LGPD Modal & Shared Utilities (v2)
  */
 
 const STUDIO_WHATSAPP = "5511983758528";
 
+window.StudioIcons = {
+  home: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+  sparkles: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.1 5.6L20 11l-5.9 2.4L12 19l-2.1-5.6L4 11l5.9-2.4z"/></svg>',
+  gallery: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-7 7"/></svg>',
+  mapPin: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  calendar: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 10h17"/></svg>',
+  user: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>',
+  shield: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9.5 12l1.8 1.8 3.7-3.8"/></svg>',
+  clock: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
+  heart: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.8c0 5.3-8.8 11-8.8 11s-8.8-5.7-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg>',
+  star: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.9-5.4 2.9 1-6-4.3-4.2 6-.9L12 3Z"/></svg>',
+  whatsapp: '<svg class="wa-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.86 11.86 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42Zm-8.46 18.33h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.88 9.88 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.47-4.45 9.89-9.91 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>'
+};
+
 document.addEventListener("DOMContentLoaded", () => {
+  injectSharedShellElements();
   initScrollProgress();
   initMobileDrawer();
   initScrollReveal();
   initStudioStatus();
   highlightActiveNav();
+  hydrateHeaderAccountState();
+  initPrivacyModal();
   registerServiceWorker();
 });
+
+function isAdminPage() {
+  const path = window.location.pathname.split("/").pop() || "";
+  return path.toLowerCase() === "admin.html";
+}
+
+// 0. Inject unified App Shell extras (scroll progress, bottom nav on public pages, WhatsApp float, PWA banner, LGPD modal)
+function injectSharedShellElements() {
+  if (!document.querySelector("#scroll-progress") && !isAdminPage()) {
+    const bar = document.createElement("div");
+    bar.id = "scroll-progress";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.prepend(bar);
+  }
+
+  // Ensure bottom app navigation exists on all public pages (including Home and Conta)
+  if (!isAdminPage()) {
+    document.body.classList.add("has-bottom-nav");
+    if (!document.querySelector(".app-bottom-nav")) {
+      const nav = document.createElement("nav");
+      nav.className = "app-bottom-nav";
+      nav.setAttribute("aria-label", "Menu rápido do aplicativo");
+      nav.innerHTML = `
+        <a href="index.html" class="tab-item" data-nav-page="index.html">
+          ${window.StudioIcons.home}<span>Início</span>
+        </a>
+        <a href="servicos.html" class="tab-item" data-nav-page="servicos.html">
+          ${window.StudioIcons.sparkles}<span>Serviços</span>
+        </a>
+        <a href="index.html#agendamento" class="tab-item tab-highlight">
+          <div class="tab-highlight-pill">${window.StudioIcons.calendar}</div>
+          <span>Agendar</span>
+        </a>
+        <a href="galeria.html" class="tab-item" data-nav-page="galeria.html">
+          ${window.StudioIcons.gallery}<span>Galeria</span>
+        </a>
+        <a href="conta.html" class="tab-item" data-nav-page="conta.html">
+          ${window.StudioIcons.user}<span>Conta</span>
+        </a>
+      `;
+      document.body.appendChild(nav);
+    }
+
+    // Floating WhatsApp Concierge
+    if (!document.querySelector(".whatsapp-float")) {
+      const wa = document.createElement("a");
+      wa.className = "whatsapp-float";
+      wa.href = `https://wa.me/${STUDIO_WHATSAPP}?text=${encodeURIComponent("Olá Simone! Vim pelo site e gostaria de falar sobre um atendimento.")}`;
+      wa.target = "_blank";
+      wa.rel = "noopener noreferrer";
+      wa.setAttribute("aria-label", "Falar com o salão no WhatsApp");
+      wa.innerHTML = `${window.StudioIcons.whatsapp}<span class="online-indicator" aria-hidden="true"></span><span class="wa-label">Concierge WhatsApp</span>`;
+      document.body.appendChild(wa);
+    }
+
+    // PWA Install Banner
+    if (!document.querySelector("#pwa-install-banner")) {
+      const banner = document.createElement("div");
+      banner.id = "pwa-install-banner";
+      banner.className = "pwa-install-banner";
+      banner.setAttribute("role", "dialog");
+      banner.setAttribute("aria-label", "Instalar aplicativo Studio Simone");
+      banner.innerHTML = `
+        <div class="pwa-banner-copy">
+          <strong>App Studio Simone</strong>
+          <span>Agende em segundos direto da tela inicial</span>
+        </div>
+        <div class="pwa-banner-actions">
+          <button type="button" id="pwa-install-btn" class="btn btn-gold btn-sm" style="min-height:34px;padding:0 13px;font-size:11.5px;">Instalar</button>
+          <button type="button" id="pwa-dismiss-btn" class="drawer-close" style="width:32px;height:32px;background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.2);color:#fff;font-size:14px;" aria-label="Fechar aviso">×</button>
+        </div>
+      `;
+      document.body.appendChild(banner);
+    }
+  }
+}
 
 // 1. Scroll Progress & Header Elevation
 function initScrollProgress() {
@@ -59,8 +152,7 @@ function initMobileDrawer() {
   };
 
   mobileToggle.addEventListener("click", () => {
-    const isOpen = drawer.classList.contains("open");
-    setDrawer(!isOpen);
+    setDrawer(!drawer.classList.contains("open"));
   });
 
   if (drawerBackdrop) drawerBackdrop.addEventListener("click", () => setDrawer(false));
@@ -112,11 +204,7 @@ function initScrollReveal() {
         }
       });
     },
-    {
-      root: null,
-      threshold: 0.1,
-      rootMargin: "0px 0px -30px 0px"
-    }
+    { root: null, threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
   );
 
   revealElements.forEach((el) => revealObserver.observe(el));
@@ -153,9 +241,9 @@ function initStudioStatus() {
     const label = isOpen
       ? `Aberto agora · até ${hours.closeText}`
       : hours && currentMinutes < hours.opens
-        ? `Fechado · abre às ${String(Math.floor(hours.opens / 60)).padStart(2, "0")}:00`
+        ? `Abre hoje às ${String(Math.floor(hours.opens / 60)).padStart(2, "0")}:00`
         : hours
-          ? "Fechado · consulte os próximos horários"
+          ? "Fechado · agende online 24h"
           : "Horário sob consulta";
 
     pills.forEach((pill) => {
@@ -171,7 +259,7 @@ function initStudioStatus() {
   window.setInterval(updateStatus, 60_000);
 }
 
-// 5. Highlight Active Navigation (Desktop + Bottom App Tab Bar)
+// 5. Highlight Active Navigation
 function highlightActiveNav() {
   const path = window.location.pathname.split("/").pop() || "index.html";
   document.querySelectorAll("[data-nav-page]").forEach((el) => {
@@ -180,6 +268,78 @@ function highlightActiveNav() {
       el.classList.add("active");
     }
   });
+}
+
+// 5b. Hydrate header account link when logged in
+async function hydrateHeaderAccountState() {
+  if (isAdminPage() || typeof getSupabaseClient !== "function") return;
+  const accountLinks = document.querySelectorAll(".site-account-link");
+  if (!accountLinks.length) return;
+  try {
+    const client = getSupabaseClient();
+    if (!client) return;
+    const { data } = await client.auth.getSession();
+    const user = data?.session?.user;
+    if (!user) return;
+    const firstName = (
+      user.user_metadata?.nome ||
+      user.user_metadata?.full_name ||
+      user.user_metadata?.name ||
+      user.email ||
+      "Conta"
+    ).trim().split(/\s+/)[0];
+    accountLinks.forEach((link) => {
+      link.classList.add("is-signed-in");
+      link.innerHTML = `${window.StudioIcons.user}<span>Olá, ${escapeHtmlSafe(firstName)}</span>`;
+    });
+  } catch {
+    // Non-blocking
+  }
+}
+
+// 5c. Shared LGPD Privacy & Booking Policy Modal
+function initPrivacyModal() {
+  document.addEventListener("click", (e) => {
+    const trigger = e.target.closest("[data-open-privacy]");
+    if (!trigger) return;
+    e.preventDefault();
+    openPrivacyModal();
+  });
+}
+
+function openPrivacyModal() {
+  let modal = document.querySelector("#lgpd-privacy-modal");
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.id = "lgpd-privacy-modal";
+    modal.className = "app-modal-overlay";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-label", "Política de Privacidade e Termos de Agendamento");
+    modal.innerHTML = `
+      <div class="app-modal-sheet">
+        <div class="sheet-handle"></div>
+        <span class="section-eyebrow">TRANSPARÊNCIA & LGPD</span>
+        <h3 style="font-family:var(--font-serif);font-size:28px;color:var(--wine-800);margin-bottom:6px;">Privacidade & Política de Agendamento</h3>
+        <div class="lgpd-modal-body">
+          <p><strong>1. Finalidade dos dados:</strong> Nome, telefone/WhatsApp, e-mail e preferências informadas são utilizados exclusivamente para organizar, confirmar e personalizar seus atendimentos no Studios e Salão de Beleza Simone.</p>
+          <p><strong>2. Proteção & Acesso:</strong> Seus registros ficam protegidos em banco de dados criptografado com políticas de isolamento individual (RLS). Jamais vendemos ou compartilhamos seus dados com terceiros.</p>
+          <p><strong>3. Remarcações e Cancelamentos:</strong> Você pode solicitar cancelamento ou reagendamento pela sua Área da Cliente ou WhatsApp com antecedência recomendada de pelo menos 6 horas, liberando a vaga para outras clientes.</p>
+          <p><strong>4. Seus direitos (Lei nº 13.709/2018):</strong> A qualquer momento você pode atualizar seus dados em <em>Minha Conta</em> ou solicitar a exclusão dos seus registros pelo WhatsApp oficial (11) 98375-8528.</p>
+        </div>
+        <div style="display:flex;justify-content:flex-end;">
+          <button type="button" class="btn btn-primary btn-sm" id="lgpd-close-btn">Entendi</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+    modal.addEventListener("click", (ev) => {
+      if (ev.target === modal || ev.target.id === "lgpd-close-btn") {
+        modal.classList.remove("open");
+      }
+    });
+  }
+  modal.classList.add("open");
 }
 
 // 6. Toast Notifications
@@ -195,7 +355,7 @@ function showAppToast(message, type = "info", duration = 3800) {
   const toast = document.createElement("div");
   toast.className = `app-toast ${type}`;
   const icon = type === "success" ? "✓" : type === "error" ? "!" : "✦";
-  toast.innerHTML = `<span style="font-weight:700;color:${type === "error" ? "#ffb3b3" : "#E8D8BA"}">${icon}</span><span>${escapeHtmlSafe(message)}</span>`;
+  toast.innerHTML = `<span style="font-weight:700;color:${type === "error" ? "#FFB8BE" : "#E8D5B7"}">${icon}</span><span>${escapeHtmlSafe(message)}</span>`;
   container.appendChild(toast);
 
   setTimeout(() => {
@@ -206,7 +366,7 @@ function showAppToast(message, type = "info", duration = 3800) {
   }, duration);
 }
 
-// 7. Phone Formatting & Validation Helpers (supports 10 and 11 digits)
+// 7. Phone Formatting & Validation Helpers
 function applyPhoneMask(raw) {
   const digits = String(raw || "").replace(/\D/g, "").slice(0, 11);
   if (!digits) return "";
@@ -233,7 +393,7 @@ function formatBrDate(val) {
 }
 
 function escapeHtmlSafe(text) {
-  if (!text) return "";
+  if (text == null) return "";
   return String(text).replace(/[&<>"']/g, (m) => ({
     "&": "&amp;",
     "<": "&lt;",

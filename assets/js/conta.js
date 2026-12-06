@@ -206,12 +206,14 @@
         ${appointment.observacoes ? `<p class="appointment-disclaimer" style="color:#655358;">Nota: ${escapeHtml(appointment.observacoes)}</p>` : ""}
         <p class="appointment-disclaimer">${escapeHtml(disclaimer)}</p>
         <div class="appointment-actions-bar">
-          ${isActive && calExport ? `<a class="apt-action-chip" href="${calExport.googleUrl}" target="_blank" rel="noopener noreferrer">📅 Google Agenda</a>` : ""}
+          ${isActive && calExport ? `<a class="apt-action-chip" href="${calExport.googleUrl}" target="_blank" rel="noopener noreferrer">Google Agenda</a>` : ""}
           ${isActive && calExport ? `<button type="button" class="apt-action-chip" data-apt-ics="${escapeHtml(appointment.id)}">↓ .ICS</button>` : ""}
           <button type="button" class="apt-action-chip" data-apt-pdf="${escapeHtml(appointment.id)}">↓ Comprovante PDF</button>
+          ${isActive ? `<button type="button" class="apt-action-chip primary" data-apt-reschedule="${escapeHtml(appointment.id)}">↻ Reagendar</button>` : ""}
+          ${appointment.status === "Atendido" ? `<button type="button" class="apt-action-chip" data-apt-nps="${escapeHtml(appointment.id)}">★ Avaliar</button>` : ""}
           ${isPastOrDone
             ? `<a class="apt-action-chip primary" href="${rebookUrl}">↻ Agendar novamente</a>`
-            : `<a class="apt-action-chip" href="https://wa.me/5511983758528?text=${waMessage}" target="_blank" rel="noopener noreferrer">💬 Reagendar / Falar ↗</a>`
+            : `<a class="apt-action-chip" href="https://wa.me/5511983758528?text=${waMessage}" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>`
           }
           ${isActive ? `<button type="button" class="apt-action-chip danger" data-apt-cancel="${escapeHtml(appointment.id)}">× Cancelar</button>` : ""}
         </div>
@@ -242,14 +244,33 @@
 
   function renderOverview() {
     const upcoming = getUpcomingAppointments();
+    const completedCount = state.appointments.filter((item) => item.status === "Atendido").length;
     $("#metric-upcoming").textContent = state.appointmentsReady ? String(upcoming.length) : "—";
-    $("#metric-completed").textContent = state.appointmentsReady
-      ? String(state.appointments.filter((item) => item.status === "Atendido").length)
-      : "—";
+    $("#metric-completed").textContent = state.appointmentsReady ? String(completedCount) : "—";
     $("#metric-pending").textContent = state.appointmentsReady
       ? String(state.appointments.filter((item) => item.status === "Pendente").length)
       : "—";
     $("#metric-favorites").textContent = state.favoritesReady ? String(state.favorites.length) : "—";
+
+    // Clube Simone Digital Loyalty Card (6 stamps per reward cycle)
+    const stampsWrap = $("#loyalty-stamps");
+    const loyaltyBadge = $("#loyalty-badge");
+    const loyaltyNote = $("#loyalty-note");
+    if (stampsWrap && loyaltyBadge && loyaltyNote) {
+      const cycleStamps = completedCount > 0 && completedCount % 6 === 0 ? 6 : completedCount % 6;
+      const rewardsEarned = Math.floor(completedCount / 6);
+      loyaltyBadge.textContent = `${cycleStamps} / 6 selos`;
+      stampsWrap.innerHTML = Array.from({ length: 6 }, (_, i) => {
+        const earned = i < cycleStamps;
+        return `<div class="loyalty-stamp ${earned ? "earned" : ""}" aria-label="Selo ${i + 1} ${earned ? "conquistado" : "pendente"}">${earned ? "✦" : i + 1}</div>`;
+      }).join("");
+      if (cycleStamps === 6) {
+        loyaltyNote.textContent = "Parabéns! Você completou 6 selos e desbloqueou seu Mimo Especial Simone — apresente esta tela no próximo atendimento.";
+      } else {
+        const remaining = 6 - cycleStamps;
+        loyaltyNote.textContent = `Faltam ${remaining} ${remaining === 1 ? "atendimento concluído" : "atendimentos concluídos"} para liberar seu Mimo Especial Simone${rewardsEarned > 0 ? ` (${rewardsEarned} ciclo${rewardsEarned > 1 ? "s" : ""} já completado${rewardsEarned > 1 ? "s" : ""})` : ""}.`;
+      }
+    }
 
     const nextAppointment = $("#next-appointment");
     if (!state.appointmentsReady) {
@@ -806,13 +827,165 @@
   });
 
   let pendingCancelId = null;
+  let pendingRescheduleApt = null;
+  let selectedRescheduleTime = "";
+  let pendingNpsApt = null;
+  let selectedNpsScore = 5;
   const cancelModal = $("#cancel-apt-modal");
+  const rescheduleModal = $("#reschedule-apt-modal");
+  const npsModal = $("#nps-apt-modal");
+
+  async function loadRescheduleSlots(dateKey) {
+    const S = window.SimoneScheduling;
+    const slotsWrap = $("#reschedule-slots");
+    if (!S || !slotsWrap || !dateKey) return;
+    selectedRescheduleTime = "";
+    slotsWrap.innerHTML = `<small style="color:var(--muted);">Consultando horários...</small>`;
+    const supabase = getAccountSupabase();
+    const busyRes = await S.fetchBusySlots(supabase, dateKey, pendingRescheduleApt?.profissional || null);
+    const dur = Number(pendingRescheduleApt?.duracao_minutos) || 60;
+    const generated = S.generateSlotsForDate(dateKey, dur, busyRes.slots, 30);
+    const open = generated.slots.filter((s) => s.available);
+    if (!generated.isOpen || !open.length) {
+      slotsWrap.innerHTML = `<small style="color:#9b3540;">Sem horários livres nesta data. Escolha outro dia.</small>`;
+      return;
+    }
+    slotsWrap.innerHTML = generated.slots
+      .map((s) => `<button type="button" class="reschedule-slot-btn" data-resched-time="${s.time}" ${s.available ? "" : "disabled"}>${s.time}</button>`)
+      .join("");
+  }
+
+  $("#reschedule-date")?.addEventListener("change", (e) => loadRescheduleSlots(e.target.value));
+  $("#reschedule-slots")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-resched-time]");
+    if (!btn || btn.disabled) return;
+    selectedRescheduleTime = btn.dataset.reschedTime;
+    document.querySelectorAll(".reschedule-slot-btn").forEach((b) => b.classList.toggle("selected", b === btn));
+  });
+  $("#reschedule-close")?.addEventListener("click", () => {
+    pendingRescheduleApt = null;
+    rescheduleModal?.classList.remove("open");
+  });
+  $("#reschedule-apt-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!pendingRescheduleApt) return;
+    const newDate = $("#reschedule-date").value;
+    if (!newDate || !selectedRescheduleTime) {
+      setMessage(dashboardNotice, "Escolha a nova data e um horário disponível.", true);
+      return;
+    }
+    const supabase = getAccountSupabase();
+    const confirmBtn = $("#reschedule-confirm");
+    confirmBtn.disabled = true;
+    try {
+      const { data, error } = await supabase.rpc("reagendar_proprio_agendamento", {
+        p_agendamento_id: Number(pendingRescheduleApt.id),
+        p_nova_data: newDate,
+        p_nova_hora: selectedRescheduleTime
+      });
+      if (error || !data) throw error || new Error("NOT_UPDATED");
+      pendingRescheduleApt.data_preferencia = newDate;
+      pendingRescheduleApt.hora_preferencia = selectedRescheduleTime;
+      pendingRescheduleApt.status = "Pendente";
+      rescheduleModal.classList.remove("open");
+      pendingRescheduleApt = null;
+      renderAppointments();
+      renderOverview();
+      await loadNotifications(supabase);
+      setMessage(dashboardNotice, "Solicitação de reagendamento enviada! O salão confirmará o novo horário.");
+    } catch {
+      const apt = pendingRescheduleApt;
+      rescheduleModal.classList.remove("open");
+      pendingRescheduleApt = null;
+      const msg = encodeURIComponent(`Olá Simone! Gostaria de reagendar meu atendimento #${apt.protocolo || apt.id} (${apt.servico}) para ${formatDate(newDate)} às ${selectedRescheduleTime}.`);
+      window.open(`https://wa.me/5511983758528?text=${msg}`, "_blank", "noopener,noreferrer");
+      setMessage(dashboardNotice, "Solicitação encaminhada pelo WhatsApp para confirmação rápida.");
+    } finally {
+      confirmBtn.disabled = false;
+    }
+  });
+
+  function paintNpsStars(score) {
+    selectedNpsScore = score;
+    document.querySelectorAll("#nps-stars-picker .nps-star-btn").forEach((b) => {
+      b.classList.toggle("active", Number(b.dataset.star) <= score);
+    });
+  }
+  $("#nps-stars-picker")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-star]");
+    if (btn) paintNpsStars(Number(btn.dataset.star));
+  });
+  $("#nps-close")?.addEventListener("click", () => npsModal?.classList.remove("open"));
+  $("#nps-done-close")?.addEventListener("click", () => npsModal?.classList.remove("open"));
+  $("#nps-apt-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!pendingNpsApt) return;
+    const supabase = getAccountSupabase();
+    const comment = $("#nps-comment").value.trim() || null;
+    const btn = $("#nps-submit");
+    btn.disabled = true;
+    try {
+      if (supabase && state.user) {
+        await supabase.from("nps_avaliacoes").insert([{
+          user_id: state.user.id,
+          agendamento_id: pendingNpsApt.id,
+          nota: selectedNpsScore,
+          comentario: comment
+        }]);
+      }
+    } catch {
+      // Non-blocking if SQL table not yet applied
+    } finally {
+      btn.disabled = false;
+    }
+    $("#nps-form-wrap").hidden = true;
+    const resultWrap = $("#nps-result-wrap");
+    const resultMsg = $("#nps-result-msg");
+    const googleCta = $("#nps-google-cta");
+    resultWrap.hidden = false;
+    if (selectedNpsScore >= 4) {
+      resultMsg.textContent = "Muito obrigada pelo carinho! Ficamos felizes que amou seu momento. Que tal compartilhar sua avaliação no Google para ajudar outras clientes?";
+      googleCta.hidden = false;
+    } else {
+      resultMsg.textContent = "Obrigada pela sinceridade. Seu comentário foi encaminhado com prioridade para a Simone cuidar pessoalmente do seu atendimento.";
+      googleCta.hidden = true;
+    }
+  });
 
   $("#appointment-list").addEventListener("click", (event) => {
     const icsBtn = event.target.closest("[data-apt-ics]");
     const pdfBtn = event.target.closest("[data-apt-pdf]");
     const cancelBtn = event.target.closest("[data-apt-cancel]");
+    const reschedBtn = event.target.closest("[data-apt-reschedule]");
+    const npsBtn = event.target.closest("[data-apt-nps]");
     const S = window.SimoneScheduling;
+
+    if (reschedBtn && rescheduleModal && S) {
+      const apt = state.appointments.find((a) => String(a.id) === String(reschedBtn.dataset.aptReschedule));
+      if (!apt) return;
+      pendingRescheduleApt = apt;
+      $("#reschedule-apt-summary").textContent = `${apt.servico} · Atual: ${formatAppointmentSchedule(apt)}`;
+      const dateField = $("#reschedule-date");
+      const nextOpen = S.getNextOpenDateKey();
+      dateField.min = S.getTodayKey();
+      dateField.value = nextOpen;
+      rescheduleModal.classList.add("open");
+      loadRescheduleSlots(nextOpen);
+      return;
+    }
+
+    if (npsBtn && npsModal) {
+      const apt = state.appointments.find((a) => String(a.id) === String(npsBtn.dataset.aptNps));
+      if (!apt) return;
+      pendingNpsApt = apt;
+      $("#nps-apt-summary").textContent = `${apt.servico} · ${formatDate(apt.data_preferencia)}`;
+      $("#nps-comment").value = "";
+      $("#nps-form-wrap").hidden = false;
+      $("#nps-result-wrap").hidden = true;
+      paintNpsStars(5);
+      npsModal.classList.add("open");
+      return;
+    }
 
     if (icsBtn && S) {
       const apt = state.appointments.find((a) => String(a.id) === String(icsBtn.dataset.aptIcs));

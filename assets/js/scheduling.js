@@ -235,10 +235,12 @@
   }
 
   /**
-   * Generates grouped time slots for a given date, marking past or busy slots.
+   * Generates grouped time slots for a given date, supporting multi-professional
+   * capacity, studio-wide blocks, last-spot badges, and smart gap recommendations.
    */
-  function generateSlotsForDate(dateKey, durationMinutes = 60, busyIntervals = [], stepMinutes = 30) {
-    const hours = getBusinessHoursForDate(dateKey);
+  function generateSlotsForDate(dateKey, durationMinutes = 60, busyIntervals = [], stepMinutes = 30, options = {}) {
+    const customHours = options.businessHoursOverride || getBusinessHoursForDate(dateKey);
+    const hours = customHours;
     if (!hours) {
       return {
         isOpen: false,
@@ -251,7 +253,9 @@
     const dur = Math.max(30, Number(durationMinutes) || 60);
     const nowParts = getSaoPauloNowParts();
     const isToday = dateKey === nowParts.dateKey;
-    const minStartToday = nowParts.minutesOfDay + 30; // minimum 30 min lead time
+    const minStartToday = nowParts.minutesOfDay + 30;
+    const selectedProf = String(options.selectedProfessional || "").trim().toLowerCase();
+    const totalCapacity = selectedProf ? 1 : Math.max(1, Number(options.totalCapacity) || 1);
 
     const normalizedBusy = (busyIntervals || [])
       .map((item) => {
@@ -261,27 +265,61 @@
           start,
           duration: Math.max(30, Number(item.duracao_minutos || item.duration) || 60),
           origem: item.origem || "agendamento",
-          profissional: item.profissional || null
+          profissional: String(item.profissional || "").trim().toLowerCase()
         };
       })
       .filter(Boolean);
 
     const slots = [];
     for (let m = hours.open; m + Math.min(dur, 60) <= hours.close; m += stepMinutes) {
-      // Keep last bookable start realistic for service duration
       if (m + dur > hours.close + 15) continue;
       const time = minutesToTime(m);
       const isPast = isToday && m < minStartToday;
-      const busyMatch = normalizedBusy.find((b) => isIntervalOverlapping(m, dur, b.start, b.duration));
+
+      const overlapping = normalizedBusy.filter((b) => isIntervalOverlapping(m, dur, b.start, b.duration));
+      const hasGlobalBlock = overlapping.some((b) => b.origem === "bloqueio" && !b.profissional);
+      let isBusy = false;
+      let busyOrigin = null;
+      let lastSpot = false;
+
+      if (hasGlobalBlock) {
+        isBusy = true;
+        busyOrigin = "bloqueio";
+      } else if (selectedProf) {
+        const match = overlapping.find((b) => !b.profissional || b.profissional === selectedProf);
+        if (match) {
+          isBusy = true;
+          busyOrigin = match.origem;
+        }
+      } else if (overlapping.length >= totalCapacity) {
+        isBusy = true;
+        busyOrigin = overlapping[0].origem;
+      } else if (totalCapacity > 1 && overlapping.length === totalCapacity - 1) {
+        lastSpot = true;
+      }
+
+      // Smart gap highlight: available slot adjacent (within 15 min) to an existing appointment
+      const isRecommended =
+        !isPast &&
+        !isBusy &&
+        normalizedBusy.some((b) => {
+          if (b.origem !== "agendamento") return false;
+          const bEnd = b.start + b.duration;
+          const slotEnd = m + dur;
+          return Math.abs(m - bEnd) <= 15 || Math.abs(slotEnd - b.start) <= 15;
+        });
+
       const period = m < 12 * 60 ? "Manhã" : m < 17 * 60 ? "Tarde" : "Final do dia";
       slots.push({
         time,
         minutes: m,
         period,
         isPast,
-        isBusy: Boolean(busyMatch),
-        busyOrigin: busyMatch ? busyMatch.origem : null,
-        available: !isPast && !busyMatch
+        isBusy,
+        busyOrigin,
+        lastSpot,
+        isRecommended,
+        available: !isPast && !isBusy
       });
     }
 
@@ -299,6 +337,84 @@
       groups,
       slots
     };
+  }
+
+  /**
+   * Detects conflicts against blocked agenda intervals on the same date.
+   */
+  function detectBlockConflicts(blocks, candidate) {
+    if (!candidate || !candidate.data_preferencia) return [];
+    const candStart = parseTimeToMinutes(candidate.hora_preferencia);
+    if (candStart === null) return [];
+    const candDur = Math.max(30, Number(candidate.duracao_minutos) || 60);
+    const candProf = String(candidate.profissional || "").trim().toLowerCase();
+
+    return (blocks || []).filter((b) => {
+      const startDate = new Date(b.inicio);
+      const endDate = new Date(b.fim);
+      if (Number.isNaN(startDate.getTime()) || Number.isNaN(endDate.getTime())) return false;
+      const bKey = new Intl.DateTimeFormat("en-CA", {
+        timeZone: STUDIO_TIMEZONE,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).format(startDate);
+      if (bKey !== candidate.data_preferencia) return false;
+      const fmtTime = (d) =>
+        new Intl.DateTimeFormat("pt-BR", {
+          timeZone: STUDIO_TIMEZONE,
+          hour: "2-digit",
+          minute: "2-digit",
+          hourCycle: "h23"
+        }).format(d);
+      const bStart = parseTimeToMinutes(fmtTime(startDate));
+      const bEnd = parseTimeToMinutes(fmtTime(endDate));
+      if (bStart === null || bEnd === null) return false;
+      const bDur = Math.max(15, bEnd - bStart);
+      if (!isIntervalOverlapping(candStart, candDur, bStart, bDur)) return false;
+
+      const blockProf = String(b.profissional_nome || b.profissional || "").trim().toLowerCase();
+      if (candProf && blockProf && candProf !== blockProf) return false;
+      return true;
+    });
+  }
+
+  /**
+   * Generates a valid EMV Pix BR Code (Copia-e-Cola) with CRC16-CCITT.
+   */
+  function buildPixPayload({ pixKey, merchantName = "STUDIOS SIMONE", merchantCity = "SAO PAULO", amount = 0, txid = "SIMONE" }) {
+    const cleanKey = String(pixKey || "").trim();
+    if (!cleanKey) return "";
+    const tlv = (id, val) => `${id}${String(val.length).padStart(2, "0")}${val}`;
+    const stripAccents = (s) =>
+      String(s || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^A-Za-z0-9 ]/g, "")
+        .toUpperCase();
+    const merchantAccount = tlv("00", "br.gov.bcb.pix") + tlv("01", cleanKey);
+    const cleanTx = String(txid || "SIMONE").replace(/[^A-Za-z0-9]/g, "").slice(0, 25) || "SIMONE";
+    const additionalData = tlv("05", cleanTx);
+    let payload =
+      tlv("00", "01") +
+      tlv("26", merchantAccount) +
+      tlv("52", "0000") +
+      tlv("53", "986") +
+      (Number(amount) > 0 ? tlv("54", Number(amount).toFixed(2)) : "") +
+      tlv("58", "BR") +
+      tlv("59", stripAccents(merchantName).slice(0, 25) || "STUDIOS SIMONE") +
+      tlv("60", stripAccents(merchantCity).slice(0, 15) || "SAO PAULO") +
+      tlv("62", additionalData) +
+      "6304";
+
+    let crc = 0xffff;
+    for (let i = 0; i < payload.length; i += 1) {
+      crc ^= payload.charCodeAt(i) << 8;
+      for (let bit = 0; bit < 8; bit += 1) {
+        crc = (crc & 0x8000) !== 0 ? ((crc << 1) ^ 0x1021) & 0xffff : (crc << 1) & 0xffff;
+      }
+    }
+    return payload + crc.toString(16).toUpperCase().padStart(4, "0");
   }
 
   /**
@@ -445,6 +561,30 @@
           `Olá ${name}!`,
           `Confirmamos o cancelamento da sua solicitação de *${service}* (${dateText}).`,
           "Quando desejar remarcar seu momento no Studios Simone, será um prazer atender você!"
+        ].join("\n");
+      }
+      case "retention": {
+        return [
+          `Olá ${name}! ✨`,
+          `Sentimos sua falta no ${STUDIO_SHORT_NAME}! Já está no momento ideal de renovar seu cuidado de *${service}*.`,
+          "",
+          "Separamos horários especiais esta semana para você. Quer que eu reserve um momento?"
+        ].join("\n");
+      }
+      case "birthday": {
+        return [
+          `Feliz aniversário, ${name}! 🥂✨`,
+          `Toda a equipe do ${STUDIO_NAME} deseja um novo ciclo radiante!`,
+          "",
+          "Preparamos um mimo especial para celebrar o seu mês conosco. Quando gostaria de agendar seu momento?"
+        ].join("\n");
+      }
+      case "waitlist_spot": {
+        return [
+          `Olá ${name}! ✨`,
+          `Acabou de abrir uma vaga especial na nossa agenda para *${service}* em *${dateText}*${timeText !== "A combinar" ? ` às *${timeText}*` : ""}!`,
+          "",
+          "Como você estava na nossa lista de preferência, quer que eu garanta esse horário para você?"
         ].join("\n");
       }
       default:
@@ -710,6 +850,7 @@
   /**
    * Schema-adaptive Supabase helpers so new columns never break older live schemas.
    */
+  const FINANCE_COLUMNS = ["forma_pagamento", "desconto", "comissao_percentual", "pago_em", "sinal_valor", "sinal_status", "extras_descricao"];
   const EXTENDED_COLUMNS = ["protocolo", "duracao_minutos", "valor_servico", "motivo_cancelamento"];
   const CALENDAR_COLUMNS = ["hora_preferencia", "profissional"];
 
@@ -734,14 +875,20 @@
     if (!res.error) return { ...res, schemaLevel: "full" };
 
     if (isMissingColumnError(res.error)) {
-      const withoutExtended = stripColumns(record, EXTENDED_COLUMNS);
-      res = await attempt(withoutExtended);
-      if (!res.error) return { ...res, schemaLevel: "calendar" };
+      const withoutFinance = stripColumns(record, FINANCE_COLUMNS);
+      res = await attempt(withoutFinance);
+      if (!res.error) return { ...res, schemaLevel: "extended" };
 
       if (isMissingColumnError(res.error)) {
-        const legacy = stripColumns(withoutExtended, CALENDAR_COLUMNS);
-        res = await attempt(legacy);
-        if (!res.error) return { ...res, schemaLevel: "legacy" };
+        const withoutExtended = stripColumns(withoutFinance, EXTENDED_COLUMNS);
+        res = await attempt(withoutExtended);
+        if (!res.error) return { ...res, schemaLevel: "calendar" };
+
+        if (isMissingColumnError(res.error)) {
+          const legacy = stripColumns(withoutExtended, CALENDAR_COLUMNS);
+          res = await attempt(legacy);
+          if (!res.error) return { ...res, schemaLevel: "legacy" };
+        }
       }
     }
     return { ...res, schemaLevel: "error" };
@@ -755,14 +902,20 @@
     if (!res.error) return { ...res, schemaLevel: "full" };
 
     if (isMissingColumnError(res.error)) {
-      const withoutExtended = stripColumns(patch, EXTENDED_COLUMNS);
-      res = await attempt(withoutExtended);
-      if (!res.error) return { ...res, schemaLevel: "calendar" };
+      const withoutFinance = stripColumns(patch, FINANCE_COLUMNS);
+      res = await attempt(withoutFinance);
+      if (!res.error) return { ...res, schemaLevel: "extended" };
 
       if (isMissingColumnError(res.error)) {
-        const legacy = stripColumns(withoutExtended, CALENDAR_COLUMNS);
-        res = await attempt(legacy);
-        if (!res.error) return { ...res, schemaLevel: "legacy" };
+        const withoutExtended = stripColumns(withoutFinance, EXTENDED_COLUMNS);
+        res = await attempt(withoutExtended);
+        if (!res.error) return { ...res, schemaLevel: "calendar" };
+
+        if (isMissingColumnError(res.error)) {
+          const legacy = stripColumns(withoutExtended, CALENDAR_COLUMNS);
+          res = await attempt(legacy);
+          if (!res.error) return { ...res, schemaLevel: "legacy" };
+        }
       }
     }
     return { ...res, schemaLevel: "error" };
@@ -791,7 +944,7 @@
     try {
       const [svcRes, profRes] = await Promise.all([
         supabase.from("servicos").select("id, categoria, nome, descricao, duracao_minutos, preco").eq("ativo", true).order("nome"),
-        supabase.from("profissionais").select("id, nome, especialidades").eq("ativo", true).order("nome")
+        supabase.from("profissionais").select("id, nome, especialidades, biografia, imagem_url").eq("ativo", true).order("nome")
       ]);
       if (!svcRes.error && Array.isArray(svcRes.data) && svcRes.data.length > 0) {
         result.services = svcRes.data.map((s) => ({
@@ -808,6 +961,8 @@
         result.professionals = profRes.data.map((p) => ({
           id: p.id,
           name: p.nome,
+          bio: p.biografia || "",
+          img: p.imagem_url || "",
           specialties: Array.isArray(p.especialidades) ? p.especialidades : []
         }));
       }
@@ -845,7 +1000,9 @@
     isIntervalOverlapping,
     generateSlotsForDate,
     detectAppointmentConflicts,
+    detectBlockConflicts,
     findAllConflictIds,
+    buildPixPayload,
     generateProtocol,
     getServiceDurationHint,
     buildWhatsappMessage,

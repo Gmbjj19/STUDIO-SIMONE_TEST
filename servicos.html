@@ -709,7 +709,7 @@
       const selectedItems = treatments.filter((t) => selectedIds.has(t.id));
       const count = selectedItems.length;
       const totalMins = selectedItems.reduce((acc, item) => acc + (Number(item.mins) || 60), 0);
-      const pricedItems = selectedItems.filter((item) => Number.isFinite(Number(item.price)));
+      const pricedItems = selectedItems.filter((item) => item.price != null && Number.isFinite(Number(item.price)));
       const totalPrice = pricedItems.reduce((acc, item) => acc + Number(item.price), 0);
 
       trayEl.classList.toggle("visible", count > 0);
@@ -788,15 +788,19 @@
       const summary = "Serviços escolhidos: " + selectedItems.map((i) => i.title).join(" + ");
       const uniqueCats = [...new Set(selectedItems.map((i) => i.cat))];
       const mappedService = uniqueCats.length === 1 ? uniqueCats[0] : "Combo Personalizado";
-      sessionStorage.setItem("studio_combo_details", summary);
-      sessionStorage.setItem("studio_combo_payload", JSON.stringify({
-        service: mappedService,
-        totalMins,
-        estimatedPrice: totalPrice > 0 ? totalPrice : null,
-        summary,
-        titles: selectedItems.map((i) => i.title)
-      }));
-      window.location.href = "index.html#agendamento";
+      try {
+        sessionStorage.setItem("studio_combo_details", summary);
+        sessionStorage.setItem("studio_combo_payload", JSON.stringify({
+          service: mappedService,
+          totalMins,
+          estimatedPrice: totalPrice > 0 ? totalPrice : null,
+          summary,
+          titles: selectedItems.map((i) => i.title)
+        }));
+      } catch {
+        // Fallback via query string if storage is unavailable
+      }
+      window.location.href = `index.html?servico=${encodeURIComponent(mappedService)}&obs=${encodeURIComponent(summary)}#agendamento`;
     });
 
     document.querySelectorAll("[data-quick-combo]").forEach((btn) => {
@@ -804,14 +808,18 @@
         const summary = btn.dataset.quickCombo;
         const totalMins = Number(btn.dataset.quickMins) || 120;
         const estimatedPrice = Number(btn.dataset.quickPrice) || null;
-        sessionStorage.setItem("studio_combo_details", summary);
-        sessionStorage.setItem("studio_combo_payload", JSON.stringify({
-          service: "Combo Personalizado",
-          totalMins,
-          estimatedPrice,
-          summary
-        }));
-        window.location.href = "index.html#agendamento";
+        try {
+          sessionStorage.setItem("studio_combo_details", summary);
+          sessionStorage.setItem("studio_combo_payload", JSON.stringify({
+            service: "Combo Personalizado",
+            totalMins,
+            estimatedPrice,
+            summary
+          }));
+        } catch {
+          // Fallback via query string
+        }
+        window.location.href = `index.html?servico=Combo%20Personalizado&obs=${encodeURIComponent(summary)}#agendamento`;
       });
     });
 
@@ -829,14 +837,15 @@
           treatments = svcRes.data.map((s) => {
             const cat = s.categoria || "Estética capilar";
             const fallbackMedia = CATEGORY_IMAGES[cat] || CATEGORY_IMAGES["Estética capilar"];
+            const safeImg = typeof sanitizeSafeUrl === "function" ? sanitizeSafeUrl(s.imagem_url, "") : "";
             return {
               id: `db-${s.id}`,
               cat,
               title: s.nome,
               mins: Number(s.duracao_minutos) || 60,
               price: s.preco != null ? Number(s.preco) : null,
-              img: s.imagem_url || fallbackMedia.img,
-              thumb: s.imagem_url ? "" : fallbackMedia.thumb,
+              img: safeImg || fallbackMedia.img,
+              thumb: safeImg ? "" : fallbackMedia.thumb,
               desc: s.descricao || "Atendimento personalizado no Studios e Salão de Beleza Simone."
             };
           });

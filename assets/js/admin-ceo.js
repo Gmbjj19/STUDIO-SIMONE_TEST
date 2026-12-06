@@ -9,6 +9,22 @@
   const S = global.SimoneScheduling;
   const $ = (sel) => document.querySelector(sel);
 
+  function safeGetStorage(key, fallback = "") {
+    try {
+      return localStorage.getItem(key) ?? fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function safeSetStorage(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      // Ignore storage quota/private-mode errors
+    }
+  }
+
   const ceoState = {
     services: [],
     professionals: [],
@@ -16,8 +32,8 @@
     waitlist: [],
     birthdays: [],
     npsList: [],
-    monthlyGoal: Number(localStorage.getItem("simone_monthly_goal")) || 15000,
-    pixKey: localStorage.getItem("simone_pix_key") || ""
+    monthlyGoal: Number(safeGetStorage("simone_monthly_goal", "15000")) || 15000,
+    pixKey: safeGetStorage("simone_pix_key", "")
   };
 
   function getAppointments() {
@@ -174,9 +190,14 @@
         <article class="dashboard-card">
           <div class="card-heading"><div><p class="card-kicker">COBRANÇA &amp; META</p><h2>Configuração Financeira &amp; Sinal Pix</h2></div></div>
           <form id="ceo-finance-config-form" class="ceo-inline-form">
-            <label>Meta mensal (R$)
-              <input type="number" id="ceo-monthly-goal" class="admin-input" min="0" step="100" value="${escapeHtmlSafe(String(ceoState.monthlyGoal))}">
-            </label>
+            <div class="ceo-form-2">
+              <label>Meta mensal (R$)
+                <input type="number" id="ceo-monthly-goal" class="admin-input" min="0" step="100" value="${escapeHtmlSafe(String(ceoState.monthlyGoal))}">
+              </label>
+              <label>Valor do sinal Pix (R$)
+                <input type="number" id="ceo-pix-amount" class="admin-input" min="0" step="1" value="50" placeholder="Ex: 50.00">
+              </label>
+            </div>
             <label>Chave Pix do Salão (para sinais anti-no-show)
               <input type="text" id="ceo-pix-key" class="admin-input" placeholder="CNPJ, telefone, e-mail ou chave aleatória" value="${escapeHtmlSafe(ceoState.pixKey)}">
             </label>
@@ -194,8 +215,8 @@
       e.preventDefault();
       ceoState.monthlyGoal = Math.max(0, Number($("#ceo-monthly-goal").value) || 0);
       ceoState.pixKey = $("#ceo-pix-key").value.trim();
-      localStorage.setItem("simone_monthly_goal", String(ceoState.monthlyGoal));
-      localStorage.setItem("simone_pix_key", ceoState.pixKey);
+      safeSetStorage("simone_monthly_goal", String(ceoState.monthlyGoal));
+      safeSetStorage("simone_pix_key", ceoState.pixKey);
       showAppToast("Meta mensal e chave Pix salvas!", "success");
       renderFinanceSuite();
     });
@@ -204,11 +225,11 @@
       const key = ($("#ceo-pix-key")?.value || ceoState.pixKey || "").trim();
       if (!key) {
         showAppToast("Informe a chave Pix do salão primeiro.", "error");
+        $("#ceo-pix-key")?.focus();
         return;
       }
-      const rawVal = window.prompt("Valor do sinal ou cobrança em R$ (ex: 50.00):", "50.00");
-      if (rawVal === null) return;
-      const amount = Number(String(rawVal).replace(",", "."));
+      const rawVal = ($("#ceo-pix-amount")?.value || "0").replace(",", ".");
+      const amount = Number(rawVal);
       const code = S.buildPixPayload({
         pixKey: key,
         amount: Number.isFinite(amount) && amount > 0 ? amount : 0,
@@ -555,10 +576,16 @@
       e.preventDefault();
       const client = getSupabaseClient();
       if (!client) return;
+      const rawUrl = $("#cms-gal-url").value.trim();
+      const safeUrl = typeof sanitizeSafeUrl === "function" ? sanitizeSafeUrl(rawUrl, "") : rawUrl;
+      if (!safeUrl) {
+        showAppToast("Informe uma URL de imagem válida (https://... ou assets/img/...).", "error");
+        return;
+      }
       const payload = {
         titulo: $("#cms-gal-title").value.trim(),
         categoria: $("#cms-gal-cat").value,
-        imagem_url: $("#cms-gal-url").value.trim(),
+        imagem_url: safeUrl,
         ativo: true
       };
       const { data, error } = await client.from("galeria").insert([payload]).select("*").single();

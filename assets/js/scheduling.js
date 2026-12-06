@@ -462,7 +462,13 @@
   }
 
   function generateProtocol(date = new Date()) {
-    const ymd = date.toISOString().slice(2, 10).replace(/-/g, "");
+    const spKey = new Intl.DateTimeFormat("en-CA", {
+      timeZone: STUDIO_TIMEZONE,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).format(date);
+    const ymd = spKey.slice(2).replace(/-/g, "");
     const rand = String(Math.floor(Math.random() * 9000) + 1000);
     return `SIM-${ymd}-${rand}`;
   }

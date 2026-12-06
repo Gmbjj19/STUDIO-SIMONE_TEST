@@ -782,6 +782,7 @@
 
     @media (prefers-color-scheme: dark) {
       .apt-panel-shell {
+        color-scheme: dark;
         --apt-panel-bg: #1a1114;
         --apt-surface: #23171b;
         --apt-surface-soft: #2b1d22;
@@ -1757,14 +1758,19 @@
       .apt-avatar { display: none; }
       .apt-card-main {
         grid-template-columns: 24px 48px minmax(0, 1fr) auto;
+        grid-template-areas:
+          "check date client status"
+          "service service service service"
+          "actions actions actions actions";
         gap: 8px;
         padding: 11px 10px 11px 6px;
       }
       .apt-check-wrap { margin-left: -6px; }
       .apt-date-box { width: 48px; min-height: 48px; padding: 4px 2px; }
       .apt-date-day { font-size: 22px; }
+      .apt-client-name-row { flex-wrap: wrap; gap: 3px 6px; }
       .apt-status-pill { padding: 0 9px; font-size: 11px; gap: 4px; }
-      .apt-actions-cell { gap: 5px; }
+      .apt-actions-cell { gap: 6px; padding-top: 6px; border-top: 0; justify-content: flex-end; }
     }
 
     @media (prefers-color-scheme: dark) {

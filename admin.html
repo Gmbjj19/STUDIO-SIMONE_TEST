@@ -740,6 +740,1048 @@
       .admin-input,.search-input{font-size:16px}
       .ceo-kpi-grid,.ceo-form-2{grid-template-columns:1fr}
     }
+
+    /* ==========================================================================
+       NOVO PAINEL DE AGENDAMENTOS EM CARTÕES (Light + Dark Mode)
+       ========================================================================== */
+    :root {
+      --apt-panel-bg: #fffafb;
+      --apt-surface: #ffffff;
+      --apt-surface-soft: #faf3f5;
+      --apt-border: #eddce0;
+      --apt-border-strong: #dfc5cc;
+      --apt-wine: #7e4650;
+      --apt-wine-deep: #5d3038;
+      --apt-rose: #b86c79;
+      --apt-gold: #c8a878;
+      --apt-ink: #2b1d21;
+      --apt-muted: #76646a;
+      --apt-shadow-card: 0 2px 10px rgba(64, 28, 36, 0.045);
+      --apt-shadow-hover: 0 10px 26px rgba(64, 28, 36, 0.11);
+      --apt-pending-stripe: #d4942f;
+      --apt-pending-bg: #fef4e2;
+      --apt-pending-fg: #8c5a0d;
+      --apt-pending-border: #f0d6a7;
+      --apt-confirmed-stripe: #2e9a5b;
+      --apt-confirmed-bg: #e8f6ee;
+      --apt-confirmed-fg: #1f6b3e;
+      --apt-confirmed-border: #bce3cc;
+      --apt-attended-stripe: #7e4650;
+      --apt-attended-bg: #f6e8ec;
+      --apt-attended-fg: #6b3540;
+      --apt-attended-border: #e2c2cb;
+      --apt-cancelled-stripe: #c84550;
+      --apt-cancelled-bg: #fcebec;
+      --apt-cancelled-fg: #9c2b35;
+      --apt-cancelled-border: #f0bfc4;
+      --apt-wa-bg: #25d366;
+      --apt-wa-hover: #1ebe5b;
+      --apt-skeleton-a: #f3e8eb;
+      --apt-skeleton-b: #fbf5f7;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .apt-panel-shell {
+        --apt-panel-bg: #1a1114;
+        --apt-surface: #23171b;
+        --apt-surface-soft: #2b1d22;
+        --apt-border: #3a272d;
+        --apt-border-strong: #4d343c;
+        --apt-wine: #8c4857;
+        --apt-wine-deep: #723644;
+        --apt-rose: #d98d9c;
+        --apt-gold: #d4b483;
+        --apt-ink: #f6ecef;
+        --apt-muted: #b39da4;
+        --apt-shadow-card: 0 4px 16px rgba(0, 0, 0, 0.28);
+        --apt-shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.45);
+        --apt-pending-stripe: #e0a53e;
+        --apt-pending-bg: rgba(224, 165, 62, 0.16);
+        --apt-pending-fg: #f3c978;
+        --apt-pending-border: rgba(224, 165, 62, 0.34);
+        --apt-confirmed-stripe: #38b86d;
+        --apt-confirmed-bg: rgba(56, 184, 109, 0.16);
+        --apt-confirmed-fg: #7de2a5;
+        --apt-confirmed-border: rgba(56, 184, 109, 0.34);
+        --apt-attended-stripe: #c97a8a;
+        --apt-attended-bg: rgba(201, 122, 138, 0.18);
+        --apt-attended-fg: #f1bcc7;
+        --apt-attended-border: rgba(201, 122, 138, 0.36);
+        --apt-cancelled-stripe: #dc5460;
+        --apt-cancelled-bg: rgba(220, 84, 96, 0.18);
+        --apt-cancelled-fg: #f49da5;
+        --apt-cancelled-border: rgba(220, 84, 96, 0.36);
+        --apt-skeleton-a: #2b1d22;
+        --apt-skeleton-b: #38262c;
+      }
+    }
+
+    .apt-panel-shell {
+      background: var(--apt-panel-bg);
+      color: var(--apt-ink);
+      border: 1px solid var(--apt-border);
+      border-radius: 20px;
+      box-shadow: var(--apt-shadow-card);
+      overflow: visible;
+    }
+
+    .apt-topbar {
+      display: grid;
+      gap: 12px;
+      padding: 18px 20px 16px;
+      border-bottom: 1px solid var(--apt-border);
+      background: var(--apt-panel-bg);
+      border-radius: 20px 20px 0 0;
+    }
+
+    .apt-status-segment {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      border: 1px solid var(--apt-border);
+      border-radius: 14px;
+      background: var(--apt-surface);
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .apt-seg-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 36px;
+      padding: 0 13px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--apt-muted);
+      font: 600 13px var(--font-sans);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .apt-seg-btn svg {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 auto;
+    }
+
+    .apt-seg-btn:hover:not(.active) {
+      background: var(--apt-surface-soft);
+      color: var(--apt-ink);
+    }
+
+    .apt-seg-btn.active {
+      background: var(--apt-wine);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(93, 48, 56, 0.28);
+    }
+
+    .apt-seg-btn.is-danger:not(.active) {
+      color: var(--apt-cancelled-fg);
+    }
+
+    .apt-seg-count {
+      display: inline-grid;
+      place-items: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 99px;
+      background: var(--apt-surface-soft);
+      color: var(--apt-ink);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .apt-seg-btn.active .apt-seg-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .apt-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .apt-search-box {
+      position: relative;
+      flex: 1 1 280px;
+      min-width: 0;
+    }
+
+    .apt-search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--apt-muted);
+      pointer-events: none;
+    }
+
+    .apt-search-box input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 44px 10px 42px;
+      border: 1px solid var(--apt-border);
+      border-radius: 12px;
+      background: var(--apt-surface);
+      color: var(--apt-ink);
+      font: 500 13.5px var(--font-sans);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .apt-search-box input::placeholder {
+      color: var(--apt-muted);
+    }
+
+    .apt-search-box input:focus {
+      outline: none;
+      border-color: var(--apt-gold);
+      box-shadow: 0 0 0 3px rgba(200, 168, 120, 0.22);
+    }
+
+    .apt-search-kbd {
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      min-width: 24px;
+      height: 24px;
+      padding: 0 6px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--apt-border-strong);
+      border-radius: 6px;
+      background: var(--apt-surface-soft);
+      color: var(--apt-muted);
+      font: 700 11px var(--font-sans);
+      pointer-events: none;
+    }
+
+    .apt-toolbar-select,
+    .apt-toolbar-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--apt-border);
+      border-radius: 12px;
+      background: var(--apt-surface);
+      color: var(--apt-ink);
+      font: 600 13px var(--font-sans);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }
+
+    .apt-toolbar-select {
+      padding-right: 12px;
+    }
+
+    .apt-toolbar-btn svg {
+      width: 15px;
+      height: 15px;
+      flex: 0 0 auto;
+    }
+
+    .apt-toolbar-btn:hover,
+    .apt-toolbar-select:hover {
+      border-color: var(--apt-gold);
+      background: var(--apt-surface-soft);
+    }
+
+    .apt-toolbar-btn.is-primary {
+      background: var(--apt-wine);
+      border-color: var(--apt-wine);
+      color: #ffffff;
+    }
+
+    .apt-toolbar-btn.is-primary:hover {
+      background: var(--apt-wine-deep);
+      border-color: var(--apt-gold);
+    }
+
+    .apt-subfilters-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .apt-period-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .apt-period-btn {
+      min-height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--apt-border);
+      border-radius: 99px;
+      background: var(--apt-surface);
+      color: var(--apt-muted);
+      font: 600 12px var(--font-sans);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .apt-period-btn:hover:not(.active) {
+      border-color: var(--apt-gold);
+      color: var(--apt-ink);
+    }
+
+    .apt-period-btn.active {
+      border-color: var(--apt-wine);
+      background: var(--apt-attended-bg);
+      color: var(--apt-attended-fg);
+    }
+
+    .apt-advanced-details {
+      padding-top: 8px;
+      border-top: 1px solid var(--apt-border);
+    }
+
+    .apt-advanced-details > summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+      color: var(--apt-muted);
+      font: 600 12px var(--font-sans);
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .apt-advanced-details > summary::-webkit-details-marker { display: none; }
+    .apt-advanced-details > summary svg { width: 14px; height: 14px; color: var(--apt-rose); }
+    .apt-advanced-details .filters-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 10px;
+    }
+
+    .apt-advanced-details .filter-select-label {
+      color: var(--apt-muted);
+      font-size: 11px;
+    }
+
+    .apt-advanced-details .filter-select-label select {
+      max-width: none;
+      min-height: 38px;
+      font-size: 12.5px;
+      border-color: var(--apt-border);
+      background: var(--apt-surface);
+      color: var(--apt-ink);
+    }
+
+    /* Grouped Card Feed */
+    .apt-feed-wrap {
+      padding: 18px 20px 14px;
+      display: grid;
+      gap: 22px;
+    }
+
+    .apt-group {
+      display: grid;
+      gap: 10px;
+    }
+
+    .apt-group-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      padding: 0 2px;
+      color: var(--apt-muted);
+      font: 700 11px var(--font-sans);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .apt-group-heading span {
+      opacity: 0.72;
+    }
+
+    .apt-card {
+      position: relative;
+      border: 1px solid var(--apt-border);
+      border-left: 4px solid var(--apt-pending-stripe);
+      border-radius: 14px;
+      background: var(--apt-surface);
+      box-shadow: var(--apt-shadow-card);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .apt-card[data-status="Pendente"] { border-left-color: var(--apt-pending-stripe); }
+    .apt-card[data-status="Confirmado"] { border-left-color: var(--apt-confirmed-stripe); }
+    .apt-card[data-status="Atendido"] { border-left-color: var(--apt-attended-stripe); }
+    .apt-card[data-status="Cancelado"],
+    .apt-card[data-status="Não compareceu"] { border-left-color: var(--apt-cancelled-stripe); }
+
+    .apt-card:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--apt-shadow-hover);
+      border-color: var(--apt-gold);
+    }
+
+    .apt-card.is-selected {
+      border-color: var(--apt-wine);
+      box-shadow: 0 0 0 2px rgba(126, 70, 80, 0.22);
+    }
+
+    .apt-card.has-menu-open {
+      z-index: 40;
+    }
+
+    .apt-card-main {
+      display: grid;
+      grid-template-columns: auto 66px minmax(190px, 1.35fr) minmax(175px, 1.1fr) auto auto;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px 14px 10px;
+      cursor: pointer;
+    }
+
+    .apt-panel-shell.is-compact .apt-card-main {
+      padding: 9px 14px 9px 8px;
+      gap: 10px;
+    }
+
+    .apt-check-wrap {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+    }
+
+    .apt-check-wrap input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--apt-wine);
+      cursor: pointer;
+      opacity: 0.48;
+      transition: opacity 0.16s ease;
+    }
+
+    .apt-card:hover .apt-check-wrap input,
+    .apt-check-wrap input:checked,
+    .apt-check-wrap input:focus-visible {
+      opacity: 1;
+    }
+
+    /* Col 1: Mini-calendar Date Block */
+    .apt-date-box {
+      width: 62px;
+      min-height: 60px;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      border-radius: 12px;
+      background: var(--apt-surface-soft);
+      border: 1px solid var(--apt-border);
+      padding: 6px 4px;
+    }
+
+    .apt-panel-shell.is-compact .apt-date-box {
+      min-height: 50px;
+      width: 56px;
+    }
+
+    .apt-date-day {
+      font-family: var(--font-serif);
+      font-size: 27px;
+      font-weight: 700;
+      line-height: 0.96;
+      color: var(--apt-ink);
+    }
+
+    .apt-panel-shell.is-compact .apt-date-day {
+      font-size: 23px;
+    }
+
+    .apt-date-month {
+      margin-top: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--apt-muted);
+    }
+
+    /* Col 2: Client */
+    .apt-client-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .apt-avatar {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7e4650 0%, #c8a878 100%);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font: 700 13.5px var(--font-sans);
+      letter-spacing: 0.04em;
+      box-shadow: 0 4px 12px rgba(126, 70, 80, 0.24);
+    }
+
+    .apt-panel-shell.is-compact .apt-avatar {
+      width: 36px;
+      height: 36px;
+      font-size: 12px;
+    }
+
+    .apt-client-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .apt-client-name-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .apt-client-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--apt-ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .apt-client-sub {
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--apt-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .apt-conflict-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--apt-cancelled-bg);
+      border: 1px solid var(--apt-cancelled-border);
+      color: var(--apt-cancelled-fg);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .apt-conflict-tag svg {
+      width: 11px;
+      height: 11px;
+    }
+
+    /* Cancelled reduced opacity on name & date block */
+    .apt-card.is-cancelled .apt-date-box,
+    .apt-card.is-cancelled .apt-client-name {
+      opacity: 0.5;
+    }
+
+    /* Col 3: Service & Time Tag */
+    .apt-service-cell {
+      min-width: 0;
+    }
+
+    .apt-service-name {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--apt-ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .apt-service-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 5px;
+    }
+
+    .apt-time-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .apt-time-tag svg {
+      width: 13px;
+      height: 13px;
+      flex: 0 0 auto;
+    }
+
+    .apt-time-tag.is-missing {
+      background: var(--apt-pending-bg);
+      border: 1px solid var(--apt-pending-border);
+      color: var(--apt-pending-fg);
+      cursor: pointer;
+    }
+
+    .apt-time-tag.is-set {
+      background: var(--apt-confirmed-bg);
+      border: 1px solid var(--apt-confirmed-border);
+      color: var(--apt-confirmed-fg);
+    }
+
+    .apt-rel-time {
+      font-size: 12px;
+      color: var(--apt-muted);
+      font-weight: 500;
+    }
+
+    /* Col 4: Status Pill + Popover */
+    .apt-status-wrap {
+      position: relative;
+      justify-self: end;
+    }
+
+    .apt-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 99px;
+      border: 1px solid transparent;
+      font: 700 12px var(--font-sans);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: filter 0.16s ease, transform 0.16s ease;
+    }
+
+    .apt-status-pill:hover {
+      filter: brightness(0.96);
+    }
+
+    .apt-status-pill svg {
+      width: 13px;
+      height: 13px;
+      flex: 0 0 auto;
+    }
+
+    .apt-status-pill[data-status="Pendente"] {
+      background: var(--apt-pending-bg);
+      border-color: var(--apt-pending-border);
+      color: var(--apt-pending-fg);
+    }
+
+    .apt-status-pill[data-status="Confirmado"] {
+      background: var(--apt-confirmed-bg);
+      border-color: var(--apt-confirmed-border);
+      color: var(--apt-confirmed-fg);
+    }
+
+    .apt-status-pill[data-status="Atendido"] {
+      background: var(--apt-attended-bg);
+      border-color: var(--apt-attended-border);
+      color: var(--apt-attended-fg);
+    }
+
+    .apt-status-pill[data-status="Cancelado"],
+    .apt-status-pill[data-status="Não compareceu"] {
+      background: var(--apt-cancelled-bg);
+      border-color: var(--apt-cancelled-border);
+      color: var(--apt-cancelled-fg);
+    }
+
+    .apt-popover {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 176px;
+      max-width: calc(100vw - 28px);
+      padding: 6px;
+      border: 1px solid var(--apt-border-strong);
+      border-radius: 12px;
+      background: var(--apt-surface);
+      box-shadow: 0 14px 36px rgba(24, 10, 14, 0.24);
+      display: grid;
+      gap: 3px;
+      z-index: 80;
+    }
+
+    .apt-seg-btn:focus-visible,
+    .apt-toolbar-select:focus-visible,
+    .apt-toolbar-btn:focus-visible,
+    .apt-period-btn:focus-visible,
+    .apt-status-pill:focus-visible,
+    .apt-act-btn:focus-visible,
+    .apt-popover-item:focus-visible,
+    .apt-time-tag.is-missing:focus-visible,
+    .apt-card-main:focus-visible,
+    .apt-bulk-btn:focus-visible {
+      outline: 2px solid var(--apt-gold);
+      outline-offset: 2px;
+    }
+
+    .apt-popover[hidden] { display: none; }
+
+    .apt-popover-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      min-height: 36px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--apt-ink);
+      font: 600 12.5px var(--font-sans);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .apt-popover-item svg {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 auto;
+    }
+
+    .apt-popover-item:hover {
+      background: var(--apt-surface-soft);
+    }
+
+    .apt-popover-item.is-active {
+      background: var(--apt-attended-bg);
+      color: var(--apt-attended-fg);
+    }
+
+    .apt-popover-item.is-danger {
+      color: var(--apt-cancelled-fg);
+    }
+
+    /* Col 5: Action Buttons (36x36 SVG inline) */
+    .apt-actions-cell {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 7px;
+      position: relative;
+    }
+
+    .apt-act-btn {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      border-radius: 10px;
+      border: 1px solid var(--apt-border);
+      background: var(--apt-surface-soft);
+      color: var(--apt-ink);
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .apt-act-btn svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .apt-act-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--apt-gold);
+    }
+
+    .apt-act-btn.is-wa {
+      background: var(--apt-wa-bg);
+      border-color: var(--apt-wa-bg);
+      color: #ffffff;
+    }
+
+    .apt-act-btn.is-wa:hover {
+      background: var(--apt-wa-hover);
+      border-color: var(--apt-wa-hover);
+      color: #ffffff;
+    }
+
+    .apt-act-btn.is-confirm {
+      background: var(--apt-confirmed-bg);
+      border-color: var(--apt-confirmed-border);
+      color: var(--apt-confirmed-fg);
+    }
+
+    .apt-act-btn.is-confirm:hover {
+      background: var(--apt-confirmed-stripe);
+      border-color: var(--apt-confirmed-stripe);
+      color: #ffffff;
+    }
+
+    /* Animated Expandable Details Panel */
+    .apt-card-expand {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .apt-card.is-expanded .apt-card-expand {
+      grid-template-rows: 1fr;
+    }
+
+    .apt-card-expand-inner {
+      overflow: hidden;
+    }
+
+    .apt-expand-content {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px 18px;
+      padding: 14px 18px 16px 56px;
+      border-top: 1px dashed var(--apt-border);
+      background: var(--apt-surface-soft);
+      border-radius: 0 0 13px 0;
+      font-size: 12.5px;
+    }
+
+    .apt-expand-field small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--apt-muted);
+      margin-bottom: 3px;
+    }
+
+    .apt-expand-field p {
+      margin: 0;
+      color: var(--apt-ink);
+      line-height: 1.5;
+    }
+
+    .apt-expand-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .apt-history-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .apt-history-chip {
+      padding: 3px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--apt-border);
+      background: var(--apt-surface);
+      color: var(--apt-muted);
+      font-size: 11.5px;
+    }
+
+    /* Footer */
+    .apt-panel-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 20px;
+      border-top: 1px solid var(--apt-border);
+      color: var(--apt-muted);
+      font-size: 12px;
+      border-radius: 0 0 20px 20px;
+    }
+
+    /* Loading Skeleton, Empty & Error States */
+    .apt-skeleton-card {
+      height: 82px;
+      border-radius: 14px;
+      border: 1px solid var(--apt-border);
+      background: linear-gradient(90deg, var(--apt-skeleton-a) 25%, var(--apt-skeleton-b) 50%, var(--apt-skeleton-a) 75%);
+      background-size: 200% 100%;
+      animation: aptShimmer 1.35s infinite linear;
+    }
+
+    @keyframes aptShimmer {
+      from { background-position: 200% 0; }
+      to { background-position: -200% 0; }
+    }
+
+    .apt-state-box {
+      display: grid;
+      justify-items: center;
+      gap: 10px;
+      padding: 46px 20px;
+      text-align: center;
+      color: var(--apt-muted);
+    }
+
+    .apt-state-box svg {
+      width: 34px;
+      height: 34px;
+      color: var(--apt-rose);
+    }
+
+    .apt-state-box strong {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      color: var(--apt-ink);
+    }
+
+    .apt-state-box p {
+      margin: 0;
+      font-size: 13.5px;
+      max-width: 420px;
+    }
+
+    /* Bulk Selection Floating Bar */
+    .apt-bulk-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      z-index: 990;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 11px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(200, 168, 120, 0.55);
+      background: rgba(56, 25, 32, 0.96);
+      color: #ffffff;
+      box-shadow: 0 18px 44px rgba(24, 10, 14, 0.36);
+      backdrop-filter: blur(12px);
+      max-width: calc(100vw - 24px);
+    }
+
+    .apt-bulk-bar[hidden] { display: none; }
+    .apt-bulk-count { font-size: 13px; font-weight: 700; color: #f0d7b1; margin-right: 4px; }
+    .apt-bulk-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font: 600 12.5px var(--font-sans);
+      cursor: pointer;
+    }
+    .apt-bulk-btn svg { width: 14px; height: 14px; }
+    .apt-bulk-btn.is-confirm { background: #2e9a5b; border-color: #2e9a5b; }
+    .apt-bulk-btn.is-cancel { background: #b83c47; border-color: #b83c47; }
+
+    /* Responsive <= 820px: 3 columns top (date | client | status) + bottom row (service & actions) */
+    @media (max-width: 820px) {
+      .apt-topbar { padding: 14px; }
+      .apt-feed-wrap { padding: 14px; }
+      .apt-card-main {
+        grid-template-columns: auto 56px minmax(0, 1fr) auto;
+        grid-template-areas:
+          "check date client status"
+          "service service actions actions";
+        gap: 10px;
+        padding: 12px 12px 12px 8px;
+      }
+      .apt-check-wrap { grid-area: check; }
+      .apt-date-box { grid-area: date; width: 54px; min-height: 52px; }
+      .apt-client-cell { grid-area: client; }
+      .apt-status-wrap { grid-area: status; }
+      .apt-service-cell {
+        grid-area: service;
+        padding-top: 10px;
+        border-top: 1px dashed var(--apt-border);
+      }
+      .apt-actions-cell {
+        grid-area: actions;
+        padding-top: 10px;
+        border-top: 1px dashed var(--apt-border);
+      }
+      .apt-expand-content {
+        grid-template-columns: 1fr;
+        padding: 12px 14px;
+      }
+      .apt-advanced-details .filters-group {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .apt-topbar { padding: 12px; }
+      .apt-feed-wrap { padding: 12px 10px; gap: 16px; }
+      .apt-status-segment {
+        display: flex;
+        flex-wrap: nowrap;
+        width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .apt-status-segment::-webkit-scrollbar { display: none; }
+      .apt-controls-row { gap: 8px; }
+      .apt-search-box { flex: 1 1 100%; }
+      .apt-toolbar-select, .apt-toolbar-btn { flex: 1 1 auto; min-height: 40px; padding: 0 11px; font-size: 12px; }
+      .apt-panel-footer { flex-direction: column; align-items: flex-start; padding: 12px 14px; }
+      .apt-avatar { display: none; }
+      .apt-card-main {
+        grid-template-columns: 24px 48px minmax(0, 1fr) auto;
+        gap: 8px;
+        padding: 11px 10px 11px 6px;
+      }
+      .apt-check-wrap { margin-left: -6px; }
+      .apt-date-box { width: 48px; min-height: 48px; padding: 4px 2px; }
+      .apt-date-day { font-size: 22px; }
+      .apt-status-pill { padding: 0 9px; font-size: 11px; gap: 4px; }
+      .apt-actions-cell { gap: 5px; }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      #confirm-time-modal .app-modal-sheet {
+        background: #23171b;
+        color: #f6ecef;
+        border: 1px solid #4d343c;
+      }
+      #confirm-time-modal h3 { color: #f6ecef !important; }
+      #confirm-time-modal #confirm-time-summary { color: #b39da4 !important; }
+      #confirm-time-modal .new-appointment-field { color: #d8c3ca; }
+      #confirm-time-modal .admin-input {
+        background: #1a1114;
+        border-color: #4d343c;
+        color: #f6ecef;
+      }
+    }
   </style>
 </head>
 
@@ -941,35 +1983,73 @@
           <article class="calendar-summary-card"><span class="calendar-summary-icon cancelled">×</span><span><small>Cancelados</small><strong id="calendar-stat-cancelled">0</strong></span></article>
         </div>
 
-        <div class="table-card">
-          <div class="agenda-triage-bar">
-            <div class="triage-pills" id="status-triage-pills" role="group" aria-label="Triagem rápida por status">
-              <button type="button" class="triage-pill active" data-triage-status="todos">Todos <span class="triage-count" id="triage-count-todos">0</span></button>
-              <button type="button" class="triage-pill triage-warn" data-triage-status="Pendente">⏳ Pendentes <span class="triage-count" id="triage-count-Pendente">0</span></button>
-              <button type="button" class="triage-pill" data-triage-status="Confirmado">✓ Confirmados <span class="triage-count" id="triage-count-Confirmado">0</span></button>
-              <button type="button" class="triage-pill" data-triage-status="Atendido">✦ Atendidos <span class="triage-count" id="triage-count-Atendido">0</span></button>
-              <button type="button" class="triage-pill" data-triage-status="Cancelado">× Cancelados <span class="triage-count" id="triage-count-Cancelado">0</span></button>
-              <button type="button" class="triage-pill triage-danger" data-triage-status="__conflicts__" id="triage-conflicts-pill" hidden>⚠ Conflitos <span class="triage-count" id="triage-count-conflicts">0</span></button>
+        <div class="table-card apt-panel-shell" id="apt-panel-shell">
+          <div class="apt-topbar">
+            <div class="apt-status-segment" id="status-triage-pills" role="group" aria-label="Filtrar agendamentos por status">
+              <button type="button" class="apt-seg-btn active" data-triage-status="todos">Todos <span class="apt-seg-count" id="triage-count-todos">0</span></button>
+              <button type="button" class="apt-seg-btn" data-triage-status="Pendente">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                Pendente <span class="apt-seg-count" id="triage-count-Pendente">0</span>
+              </button>
+              <button type="button" class="apt-seg-btn" data-triage-status="Confirmado">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                Confirmado <span class="apt-seg-count" id="triage-count-Confirmado">0</span>
+              </button>
+              <button type="button" class="apt-seg-btn" data-triage-status="Atendido">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 3l2.2 5.6L20 11l-5.8 2.4L12 19l-2.2-5.6L4 11l5.8-2.4z"/></svg>
+                Atendido <span class="apt-seg-count" id="triage-count-Atendido">0</span>
+              </button>
+              <button type="button" class="apt-seg-btn" data-triage-status="Cancelado">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                Cancelado <span class="apt-seg-count" id="triage-count-Cancelado">0</span>
+              </button>
+              <button type="button" class="apt-seg-btn is-danger" data-triage-status="__conflicts__" id="triage-conflicts-pill" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3L2.5 20h19L12 3z"/><path d="M12 9v5M12 17h.01"/></svg>
+                Conflitos <span class="apt-seg-count" id="triage-count-conflicts">0</span>
+              </button>
             </div>
-            <div class="date-scope-pills" id="date-scope-pills" role="group" aria-label="Filtro rápido de período">
-              <button type="button" class="scope-pill active" data-date-scope="all">Todas as datas</button>
-              <button type="button" class="scope-pill" data-date-scope="today">Hoje</button>
-              <button type="button" class="scope-pill" data-date-scope="tomorrow">Amanhã</button>
-              <button type="button" class="scope-pill" data-date-scope="week">Próx. 7 dias</button>
-              <button type="button" class="scope-pill" data-date-scope="unscheduled">Sem horário</button>
-            </div>
-          </div>
 
-          <div class="table-toolbar">
-            <div class="appointments-toolbar-main">
-              <input type="search" id="search-input" class="search-input" placeholder="Buscar cliente, telefone, protocolo, serviço, profissional ou nota..." aria-label="Buscar agendamentos">
-              <div class="export-actions">
-                <button type="button" class="btn btn-primary btn-sm" id="btn-export-pdf" title="Abra a impressão e escolha Salvar como PDF">▧ Gerar PDF</button>
-                <button type="button" class="btn btn-secondary btn-sm" id="btn-export-csv">Exportar CSV</button>
+            <div class="apt-controls-row">
+              <div class="apt-search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="M20.5 20.5l-4.2-4.2"/></svg>
+                <input type="search" id="search-input" placeholder="Buscar cliente, telefone, protocolo, serviço, profissional..." aria-label="Buscar agendamentos">
+                <kbd class="apt-search-kbd" aria-hidden="true" title="Pressione / para buscar">/</kbd>
+              </div>
+              <select id="apt-sort-select" class="apt-toolbar-select" aria-label="Ordenar agendamentos">
+                <option value="date">Ordenar: data</option>
+                <option value="recent">Mais recentes</option>
+                <option value="name">Cliente A–Z</option>
+              </select>
+              <button type="button" id="apt-density-toggle" class="apt-toolbar-btn" aria-pressed="false" title="Alternar densidade da lista">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <span id="apt-density-label">Compacto</span>
+              </button>
+              <button type="button" id="btn-export-csv" class="apt-toolbar-btn" aria-label="Exportar CSV" title="Exportar lista filtrada em CSV">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+                CSV
+              </button>
+              <button type="button" id="btn-export-pdf" class="apt-toolbar-btn is-primary" aria-label="Gerar PDF" title="Gerar relatório PDF (abra a impressão e escolha Salvar como PDF)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 14h6M9 17h4"/></svg>
+                PDF
+              </button>
+            </div>
+
+            <div class="apt-subfilters-row">
+              <div class="apt-period-pills" id="date-scope-pills" role="group" aria-label="Filtro por período">
+                <button type="button" class="apt-period-btn active" data-date-scope="all">Todas as datas</button>
+                <button type="button" class="apt-period-btn" data-date-scope="today">Hoje</button>
+                <button type="button" class="apt-period-btn" data-date-scope="tomorrow">Amanhã</button>
+                <button type="button" class="apt-period-btn" data-date-scope="week">Próx. 7 dias</button>
+                <button type="button" class="apt-period-btn" data-date-scope="unscheduled">Sem horário</button>
               </div>
             </div>
-            <details class="filter-panel">
-              <summary><span>Filtros avançados</span><small id="filter-summary-count">Nenhum filtro ativo</small></summary>
+
+            <details class="apt-advanced-details">
+              <summary>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4L3 5z"/></svg>
+                <span>Filtros avançados</span>
+                <small id="filter-summary-count">Nenhum filtro ativo</small>
+              </summary>
               <div class="filters-group">
                 <label class="filter-select-label"><span>Status</span><select id="status-filter" aria-label="Filtrar por status"><option value="todos">Todos os status</option><option value="Pendente">Pendente</option><option value="Confirmado">Confirmado</option><option value="Atendido">Atendido</option><option value="Cancelado">Cancelado</option><option value="Não compareceu">Não compareceu</option></select></label>
                 <label class="filter-select-label"><span>Serviço</span><select id="service-filter" aria-label="Filtrar por serviço"><option value="">Todos os serviços</option></select></label>
@@ -977,18 +2057,13 @@
               </div>
             </details>
           </div>
+
           <div id="list-view">
-          <div class="table-responsive">
-            <table>
-              <thead>
-                <tr><th>Protocolo &amp; Data</th><th>Cliente</th><th>Telefone / WhatsApp</th><th>Serviço &amp; Profissional</th><th>Data e horário</th><th>Status</th><th>Ações</th></tr>
-              </thead>
-              <tbody id="appointments-tbody">
-                <tr><td colspan="7" class="table-loading">Carregando agendamentos...</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="mobile-cards-list" id="appointments-mobile"></div>
+            <div class="apt-feed-wrap" id="apt-cards-list" aria-live="polite"></div>
+            <div class="apt-panel-footer" id="apt-panel-footer">
+              <span id="apt-footer-count">0 de 0 agendamentos</span>
+              <span>Toque em um cartão para ver detalhes</span>
+            </div>
           </div>
           <section id="calendar-view" class="calendar-view" aria-label="Calendário de agendamentos" hidden>
             <div class="calendar-toolbar">
@@ -1207,6 +2282,37 @@
 
   <datalist id="professional-options"></datalist>
 
+  <!-- Confirm Time Required Modal (when confirming appointment without time) -->
+  <div class="app-modal-overlay" id="confirm-time-modal" role="dialog" aria-modal="true" aria-label="Definir data e horário para confirmar">
+    <div class="app-modal-sheet">
+      <div class="sheet-handle"></div>
+      <h3 style="font-family: var(--font-serif); font-size: 26px; color: var(--olive-dark); margin-bottom: 6px;">Definir horário para confirmar</h3>
+      <p id="confirm-time-summary" style="font-size: 13px; color: var(--muted); margin-bottom: 16px;"></p>
+      <form id="confirm-time-form" class="new-apt-grid">
+        <label class="new-appointment-field" for="confirm-time-date">Data do atendimento *<input id="confirm-time-date" type="date" class="admin-input" required></label>
+        <label class="new-appointment-field" for="confirm-time-hour">Horário confirmado *<input id="confirm-time-hour" type="time" class="admin-input" required></label>
+        <div class="full" style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="confirm-time-cancel">Cancelar</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="confirm-time-submit">Salvar horário e confirmar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bulk Actions Floating Bar -->
+  <div class="apt-bulk-bar" id="apt-bulk-bar" hidden role="region" aria-label="Ações em lote">
+    <span class="apt-bulk-count" id="apt-bulk-count">0 selecionados</span>
+    <button type="button" class="apt-bulk-btn is-confirm" id="apt-bulk-confirm">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      Confirmar
+    </button>
+    <button type="button" class="apt-bulk-btn is-cancel" id="apt-bulk-cancel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      Cancelar
+    </button>
+    <button type="button" class="apt-bulk-btn" id="apt-bulk-clear">Limpar</button>
+  </div>
+
   <!-- Confirm Delete Modal -->
   <div class="app-modal-overlay" id="delete-modal" role="dialog" aria-modal="true" aria-label="Confirmar exclusão">
     <div class="app-modal-sheet" style="text-align: center;">
@@ -1227,14 +2333,46 @@
     const S = window.SimoneScheduling;
     let currentFilter = "todos";
     let currentDateScope = "all";
+    let currentSort = "date";
+    let currentDensity = "comfortable";
+    try {
+      const savedFilter = localStorage.getItem("simone_apt_status_filter");
+      if (savedFilter && ["todos", "Pendente", "Confirmado", "Atendido", "Cancelado"].includes(savedFilter)) {
+        currentFilter = savedFilter;
+      }
+      const savedDensity = localStorage.getItem("simone_apt_density");
+      if (savedDensity === "compact" || savedDensity === "comfortable") {
+        currentDensity = savedDensity;
+      }
+    } catch {
+      // Ignore storage access errors
+    }
     let appointmentsList = [];
     window.getAdminAppointments = () => appointmentsList;
     let blockedSlotsList = [];
     let activeConflictsMap = new Map();
+    const expandedCardIds = new Set();
+    const selectedAptIds = new Set();
+    let openPopoverKey = null;
+    let pendingConfirmTimeId = null;
     let calendarMode = "month";
     let activeDetailId = null;
     let activeDetailStatus = "Pendente";
     let pendingDeleteId = null;
+
+    const APT_SVG = {
+      clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+      check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+      sparkle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.6L20 11l-5.8 2.4L12 19l-2.2-5.6L4 11l5.8-2.4z"/></svg>',
+      cross: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+      chevron: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+      edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4L16.5 3.5z"/></svg>',
+      more: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
+      trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></svg>',
+      alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L2.5 20h19L12 3z"/><path d="M12 9v5M12 17h.01"/></svg>',
+      calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 10h17"/></svg>',
+      whatsapp: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'
+    };
 
     const authScreen = document.querySelector("#auth-screen");
     const dashboardScreen = document.querySelector("#dashboard-screen");
@@ -1244,8 +2382,15 @@
     const authError = document.querySelector("#auth-error");
     const btnLogout = document.querySelector("#btn-logout");
     const btnNewApt = document.querySelector("#btn-new-apt");
-    const appointmentsTbody = document.querySelector("#appointments-tbody");
-    const appointmentsMobile = document.querySelector("#appointments-mobile");
+    const aptPanelShell = document.querySelector("#apt-panel-shell");
+    const aptCardsList = document.querySelector("#apt-cards-list");
+    const aptFooterCount = document.querySelector("#apt-footer-count");
+    const aptSortSelect = document.querySelector("#apt-sort-select");
+    const aptDensityToggle = document.querySelector("#apt-density-toggle");
+    const aptDensityLabel = document.querySelector("#apt-density-label");
+    const aptBulkBar = document.querySelector("#apt-bulk-bar");
+    const aptBulkCount = document.querySelector("#apt-bulk-count");
+    const confirmTimeModal = document.querySelector("#confirm-time-modal");
     const searchInput = document.querySelector("#search-input");
     const statusFilter = document.querySelector("#status-filter");
     const serviceFilter = document.querySelector("#service-filter");
@@ -1405,13 +2550,23 @@
       link.addEventListener("click", () => setAppointmentView("calendar"));
     });
 
-    // Triage status pills & date scope pills
+    // Triage status pills, date scope pills, sort, density & keyboard shortcuts
+    function applyDensityUI() {
+      const isCompact = currentDensity === "compact";
+      aptPanelShell?.classList.toggle("is-compact", isCompact);
+      if (aptDensityToggle) aptDensityToggle.setAttribute("aria-pressed", String(isCompact));
+      if (aptDensityLabel) aptDensityLabel.textContent = isCompact ? "Confortável" : "Compacto";
+    }
+    applyDensityUI();
+    if (statusFilter && currentFilter !== "__conflicts__") statusFilter.value = currentFilter;
+
     document.querySelector("#status-triage-pills").addEventListener("click", (event) => {
       const btn = event.target.closest("[data-triage-status]");
       if (!btn) return;
       currentFilter = btn.dataset.triageStatus;
       if (currentFilter !== "__conflicts__") {
         statusFilter.value = currentFilter;
+        try { localStorage.setItem("simone_apt_status_filter", currentFilter); } catch {}
       } else {
         statusFilter.value = "todos";
       }
@@ -1427,6 +2582,51 @@
       });
       renderAll();
     });
+
+    aptSortSelect?.addEventListener("change", () => {
+      currentSort = aptSortSelect.value || "date";
+      renderAll();
+    });
+
+    aptDensityToggle?.addEventListener("click", () => {
+      currentDensity = currentDensity === "compact" ? "comfortable" : "compact";
+      try { localStorage.setItem("simone_apt_density", currentDensity); } catch {}
+      applyDensityUI();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const tag = (document.activeElement?.tagName || "").toUpperCase();
+      const isTyping = ["INPUT", "TEXTAREA", "SELECT"].includes(tag) || document.activeElement?.isContentEditable;
+      if (e.key === "/" && !isTyping && !document.querySelector(".app-modal-overlay.open")) {
+        e.preventDefault();
+        searchInput?.focus();
+        searchInput?.select();
+        return;
+      }
+      if (e.key === "Escape") {
+        if (openPopoverKey) {
+          closeAllPopovers();
+          return;
+        }
+        if (confirmTimeModal?.classList.contains("open")) {
+          pendingConfirmTimeId = null;
+          confirmTimeModal.classList.remove("open");
+        }
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (openPopoverKey && !e.target.closest(".apt-status-wrap") && !e.target.closest(".apt-more-wrap")) {
+        closeAllPopovers();
+      }
+    });
+
+    function closeAllPopovers() {
+      openPopoverKey = null;
+      document.querySelectorAll(".apt-popover").forEach((p) => { p.hidden = true; });
+      document.querySelectorAll("[data-status-menu-btn], [data-more-menu-btn]").forEach((b) => b.setAttribute("aria-expanded", "false"));
+      document.querySelectorAll(".apt-card.has-menu-open").forEach((c) => c.classList.remove("has-menu-open"));
+    }
 
     document.querySelector("#btn-filter-conflicts").addEventListener("click", () => {
       currentFilter = "__conflicts__";
@@ -1530,14 +2730,32 @@
       updateStats();
     });
 
+    function renderLoadingSkeleton() {
+      if (!aptCardsList) return;
+      aptCardsList.innerHTML = Array.from({ length: 4 }, () => `<div class="apt-skeleton-card" aria-hidden="true"></div>`).join("");
+      if (aptFooterCount) aptFooterCount.textContent = "Carregando agendamentos...";
+    }
+
+    function renderLoadErrorState(message) {
+      if (!aptCardsList) return;
+      aptCardsList.innerHTML = `
+        <div class="apt-state-box" role="alert">
+          ${APT_SVG.alert}
+          <strong>Não foi possível carregar os agendamentos</strong>
+          <p>${escapeHtmlSafe(message || "Verifique sua conexão e tente novamente.")}</p>
+          <button type="button" class="apt-toolbar-btn is-primary" id="apt-retry-load-btn">Tentar novamente</button>
+        </div>
+      `;
+      document.querySelector("#apt-retry-load-btn")?.addEventListener("click", () => loadAppointments());
+      if (aptFooterCount) aptFooterCount.textContent = "Erro ao carregar";
+    }
+
     async function loadAppointments() {
-      appointmentsTbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 36px; color: var(--muted);">Carregando agendamentos...</td></tr>`;
-      appointmentsMobile.innerHTML = `<div style="text-align:center; padding: 28px; color: var(--muted);">Carregando...</div>`;
+      renderLoadingSkeleton();
 
       const client = getSupabaseClient();
       if (!client) {
-        appointmentsTbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 36px; color: var(--muted);">Conexão com o sistema indisponível. Recarregue a página.</td></tr>`;
-        appointmentsMobile.innerHTML = `<div style="text-align:center; padding: 28px; color: var(--muted);">Conexão com o sistema indisponível.</div>`;
+        renderLoadErrorState("Conexão com o sistema indisponível. Recarregue ou tente novamente.");
         showAppToast("Não foi possível conectar ao sistema de agendamentos.", "error");
         return false;
       }
@@ -1550,43 +2768,136 @@
         if (aptRes.error) throw aptRes.error;
         appointmentsList = aptRes.data || [];
         blockedSlotsList = !blocksRes.error && Array.isArray(blocksRes.data) ? blocksRes.data : [];
+        selectedAptIds.clear();
+        updateBulkBar();
         updateCalendarFilterOptions();
         renderAll();
         updateStats();
         return true;
       } catch (error) {
         console.error("Falha ao carregar agendamentos:", error);
-        appointmentsTbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 36px; color: var(--muted);">Não foi possível carregar os agendamentos. Tente atualizar a lista.</td></tr>`;
-        appointmentsMobile.innerHTML = `<div style="text-align:center; padding: 28px; color: var(--muted);">Não foi possível carregar os agendamentos.</div>`;
-        showAppToast("Falha ao carregar os agendamentos. Os dados locais não foram usados como substitutos.", "error");
+        renderLoadErrorState("Não foi possível carregar os agendamentos do servidor.");
+        showAppToast("Falha ao carregar os agendamentos.", "error");
         return false;
       }
     }
 
-    async function updateAppointmentStatus(id, newStatus) {
+    function openConfirmTimeModal(item) {
+      if (!confirmTimeModal || !item) return;
+      pendingConfirmTimeId = item.id;
+      const summaryEl = document.querySelector("#confirm-time-summary");
+      const dateEl = document.querySelector("#confirm-time-date");
+      const hourEl = document.querySelector("#confirm-time-hour");
+      if (summaryEl) summaryEl.textContent = `${item.nome || "Cliente"} · ${item.servico || "Atendimento"}`;
+      if (dateEl) dateEl.value = item.data_preferencia || S.getTodayKey();
+      if (hourEl) hourEl.value = getAppointmentTime(item) || "";
+      confirmTimeModal.classList.add("open");
+      window.requestAnimationFrame(() => (dateEl?.value ? hourEl : dateEl)?.focus());
+    }
+
+    document.querySelector("#confirm-time-cancel")?.addEventListener("click", () => {
+      pendingConfirmTimeId = null;
+      confirmTimeModal?.classList.remove("open");
+    });
+
+    confirmTimeModal?.addEventListener("click", (e) => {
+      if (e.target === confirmTimeModal) {
+        pendingConfirmTimeId = null;
+        confirmTimeModal.classList.remove("open");
+      }
+    });
+
+    document.querySelector("#confirm-time-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!pendingConfirmTimeId) return;
+      const dateVal = document.querySelector("#confirm-time-date").value;
+      const hourVal = document.querySelector("#confirm-time-hour").value;
+      if (!dateVal || !hourVal) {
+        showAppToast("Informe a data e o horário para confirmar.", "error");
+        return;
+      }
+      const item = appointmentsList.find((a) => String(a.id) === String(pendingConfirmTimeId));
+      if (!item) return;
+      const client = getSupabaseClient();
+      if (!client) {
+        showAppToast("Conexão indisponível para confirmar.", "error");
+        return;
+      }
+      const submitBtn = document.querySelector("#confirm-time-submit");
+      submitBtn.disabled = true;
+
+      const prev = {
+        data_preferencia: item.data_preferencia,
+        hora_preferencia: item.hora_preferencia,
+        status: item.status
+      };
+      // Optimistic update
+      item.data_preferencia = dateVal;
+      item.hora_preferencia = hourVal;
+      item.status = "Confirmado";
+      confirmTimeModal.classList.remove("open");
+      pendingConfirmTimeId = null;
+      renderAll();
+      updateStats();
+
+      try {
+        const { data, error } = await S.updateAppointmentAdaptive(client, item.id, {
+          data_preferencia: dateVal,
+          hora_preferencia: hourVal,
+          status: "Confirmado"
+        });
+        if (error || !data) throw error || new Error("Nenhum agendamento foi atualizado.");
+        showAppToast(`Confirmado para ${formatBrDate(dateVal)} às ${hourVal}!`, "success", 2800);
+      } catch (err) {
+        console.error("Falha ao salvar horário e confirmar:", err);
+        Object.assign(item, prev);
+        renderAll();
+        updateStats();
+        showAppToast("Não foi possível confirmar o horário. Alteração revertida.", "error");
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    async function updateAppointmentStatus(id, newStatus, options = {}) {
+      const item = appointmentsList.find((a) => String(a.id) === String(id));
+      if (!item) return false;
+
+      // Confirming requires date + time unless explicitly bypassed
+      if (newStatus === "Confirmado" && !options.skipTimeCheck && (!item.data_preferencia || !getAppointmentTime(item))) {
+        openConfirmTimeModal(item);
+        return false;
+      }
+
       const client = getSupabaseClient();
       if (!client) {
         showAppToast("Não foi possível conectar ao sistema para atualizar o status.", "error");
         renderAll();
-        return;
+        return false;
       }
+
+      // Optimistic UI update with rollback on error
+      const previousStatus = item.status;
+      if (previousStatus === newStatus) return true;
+      item.status = newStatus;
+      renderAll();
+      updateStats();
+
       try {
         const { data, error } = await client.from("agendamentos")
           .update({ status: newStatus }).eq("id", id).select("id").maybeSingle();
         if (error) throw error;
         if (!data) throw new Error("Nenhum agendamento foi atualizado.");
+        if (!options.silent) showAppToast(`Status atualizado para "${newStatus}"`, "success", 2200);
+        return true;
       } catch (error) {
         console.error("Falha ao atualizar status do agendamento:", error);
-        showAppToast("Não foi possível atualizar o status. Tente novamente.", "error");
+        item.status = previousStatus;
         renderAll();
-        return;
+        updateStats();
+        if (!options.silent) showAppToast("Não foi possível atualizar o status. Alteração revertida.", "error");
+        return false;
       }
-
-      const item = appointmentsList.find((a) => a.id == id);
-      if (item) item.status = newStatus;
-      showAppToast(`Status atualizado para "${newStatus}"`, "success", 2200);
-      renderAll();
-      updateStats();
     }
 
     function getClientHistorySummary(item) {
@@ -1987,7 +3298,7 @@
         conflictPill.hidden = false;
         document.querySelector("#triage-count-conflicts").textContent = String(conflictCount);
         conflictAlert.hidden = false;
-        document.querySelector("#conflict-alert-text").innerHTML = `<strong>⚠ ${conflictCount} ${conflictCount === 1 ? "agendamento com conflito" : "agendamentos com sobreposição"} de horário</strong> na agenda ativa.`;
+        document.querySelector("#conflict-alert-text").innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;vertical-align:middle;">${APT_SVG.alert.replace("<svg ", '<svg width="15" height="15" ')}<strong>${conflictCount} ${conflictCount === 1 ? "agendamento com conflito" : "agendamentos com sobreposição"} de horário</strong> na agenda ativa.</span>`;
       } else {
         conflictPill.hidden = true;
         conflictAlert.hidden = true;
@@ -2029,127 +3340,500 @@
       document.querySelector("#professional-options").replaceChildren(...professionalNames.map((name) => new Option(name, name)));
     }
 
+    function getClientInitials(name) {
+      const parts = String(name || "C").trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return "C";
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function getStatusSvg(status) {
+      if (status === "Confirmado") return APT_SVG.check;
+      if (status === "Atendido") return APT_SVG.sparkle;
+      if (status === "Cancelado" || status === "Não compareceu") return APT_SVG.cross;
+      return APT_SVG.clock;
+    }
+
+    function getRelativeDayLabel(dateKey) {
+      if (!dateKey) return "";
+      const todayDate = S.parseDateKey(S.getTodayKey());
+      const targetDate = S.parseDateKey(dateKey);
+      if (!todayDate || !targetDate) return "";
+      const diff = Math.round((targetDate - todayDate) / 86400000);
+      if (diff === 0) return "hoje";
+      if (diff === 1) return "amanhã";
+      if (diff > 1) return `em ${diff} dias`;
+      if (diff === -1) return "ontem";
+      return `há ${Math.abs(diff)} dias`;
+    }
+
+    function buildCardWhatsappUrl(item) {
+      const digits = String(item.telefone || "").replace(/\D/g, "");
+      if (!digits) return "";
+      const waTarget = digits.startsWith("55") && digits.length >= 12 ? digits : `55${digits}`;
+      const firstName = String(item.nome || "cliente").trim().split(/\s+/)[0];
+      const service = item.servico || "atendimento";
+      const ddmm = item.data_preferencia ? formatBrDate(item.data_preferencia).slice(0, 5) : "a combinar";
+      const time = getAppointmentTime(item);
+      let msg = "";
+      if (item.status === "Confirmado" && time) {
+        msg = `Olá, ${firstName}! Seu horário de ${service} está confirmado para ${ddmm} às ${time}. Te esperamos! 💛`;
+      } else if (item.status === "Pendente" || !time) {
+        msg = `Olá, ${firstName}! Aqui é da Simone Studios. Qual horário fica melhor para seu ${service} em ${ddmm}? 💛`;
+      } else {
+        msg = S.buildWhatsappMessage(item.status === "Atendido" ? "thanks" : "confirm", item);
+      }
+      return `https://wa.me/${waTarget}?text=${encodeURIComponent(msg)}`;
+    }
+
     function getSmartWhatsappUrl(item) {
-      const type = item.status === "Confirmado"
-        ? "reminder"
-        : item.status === "Atendido"
-          ? "thanks"
-          : "confirm";
-      return S.buildWhatsappUrl(item.telefone, S.buildWhatsappMessage(type, item));
+      return buildCardWhatsappUrl(item);
+    }
+
+    function sortAppointments(list) {
+      const copy = [...list];
+      if (currentSort === "recent") {
+        return copy.sort((a, b) => String(b.criado_em || "").localeCompare(String(a.criado_em || "")));
+      }
+      if (currentSort === "name") {
+        return copy.sort((a, b) => String(a.nome || "").localeCompare(String(b.nome || ""), "pt-BR"));
+      }
+      // Default: appointment date ascending (unscheduled at end)
+      return copy.sort((a, b) =>
+        String(a.data_preferencia || "9999-99-99").localeCompare(String(b.data_preferencia || "9999-99-99")) ||
+        (getAppointmentTime(a) || "99:99").localeCompare(getAppointmentTime(b) || "99:99") ||
+        String(b.criado_em || "").localeCompare(String(a.criado_em || ""))
+      );
+    }
+
+    function groupAppointmentsByPeriod(list) {
+      const todayKey = S.getTodayKey();
+      const todayDate = S.parseDateKey(todayKey);
+      const buckets = [
+        { key: "today", label: "Hoje", items: [] },
+        { key: "next7", label: "Próximos 7 dias", items: [] },
+        { key: "next14", label: "Próximos 14 dias", items: [] },
+        { key: "later", label: "Mais adiante", items: [] },
+        { key: "past", label: "Passados", items: [] },
+        { key: "nodate", label: "Sem data", items: [] }
+      ];
+      const byKey = Object.fromEntries(buckets.map((b) => [b.key, b]));
+
+      list.forEach((item) => {
+        if (!item.data_preferencia) {
+          byKey.nodate.items.push(item);
+          return;
+        }
+        const d = S.parseDateKey(item.data_preferencia);
+        if (!d || !todayDate) {
+          byKey.nodate.items.push(item);
+          return;
+        }
+        const diff = Math.round((d - todayDate) / 86400000);
+        if (diff === 0) byKey.today.items.push(item);
+        else if (diff > 0 && diff <= 7) byKey.next7.items.push(item);
+        else if (diff > 7 && diff <= 14) byKey.next14.items.push(item);
+        else if (diff > 14) byKey.later.items.push(item);
+        else byKey.past.items.push(item);
+      });
+
+      return buckets.filter((g) => g.items.length > 0);
+    }
+
+    function getClientOtherAppointments(item) {
+      const phoneDigits = String(item.telefone || "").replace(/\D/g, "");
+      const nameKey = String(item.nome || "").trim().toLowerCase();
+      return appointmentsList
+        .filter((a) => {
+          if (String(a.id) === String(item.id)) return false;
+          const aDigits = String(a.telefone || "").replace(/\D/g, "");
+          if (phoneDigits && aDigits) return aDigits === phoneDigits;
+          return nameKey && String(a.nome || "").trim().toLowerCase() === nameKey;
+        })
+        .slice(0, 4);
+    }
+
+    function clearAllListFilters() {
+      currentFilter = "todos";
+      currentDateScope = "all";
+      statusFilter.value = "todos";
+      serviceFilter.value = "";
+      professionalFilter.value = "";
+      searchInput.value = "";
+      try { localStorage.setItem("simone_apt_status_filter", "todos"); } catch {}
+      document.querySelectorAll("[data-date-scope]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.dateScope === "all");
+      });
+      renderAll();
+    }
+
+    function updateBulkBar() {
+      if (!aptBulkBar || !aptBulkCount) return;
+      // Remove stale IDs no longer present
+      const validIds = new Set(appointmentsList.map((a) => String(a.id)));
+      [...selectedAptIds].forEach((id) => { if (!validIds.has(id)) selectedAptIds.delete(id); });
+      const count = selectedAptIds.size;
+      aptBulkBar.hidden = count === 0;
+      aptBulkCount.textContent = count === 1 ? "1 selecionado" : `${count} selecionados`;
+    }
+
+    function renderAppointmentCard(item) {
+      const idStr = String(item.id);
+      const status = item.status || "Pendente";
+      const isCancelled = status === "Cancelado" || status === "Não compareceu";
+      const isExpanded = expandedCardIds.has(idStr);
+      const isSelected = selectedAptIds.has(idStr);
+      const hasConflict = activeConflictsMap.has(idStr);
+      const time = getAppointmentTime(item);
+      const relTime = getRelativeDayLabel(item.data_preferencia);
+      const protocolLabel = item.protocolo ? `#${item.protocolo}` : `#${item.id}`;
+      const waUrl = buildCardWhatsappUrl(item);
+
+      let dayNum = "—";
+      let monthShort = "S/DATA";
+      if (item.data_preferencia) {
+        const d = S.parseDateKey(item.data_preferencia);
+        if (d) {
+          dayNum = String(d.getDate()).padStart(2, "0");
+          monthShort = new Intl.DateTimeFormat("pt-BR", { month: "short" }).format(d).replace(".", "").toUpperCase();
+        }
+      }
+
+      const createdAtText = item.criado_em
+        ? new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" }).format(new Date(item.criado_em))
+        : "—";
+      const historySummary = getClientHistorySummary(item);
+      const otherApts = getClientOtherAppointments(item);
+      const statusOptions = ["Pendente", "Confirmado", "Atendido", "Cancelado"];
+
+      return `
+        <article class="apt-card ${isCancelled ? "is-cancelled" : ""} ${isExpanded ? "is-expanded" : ""} ${isSelected ? "is-selected" : ""}" data-status="${escapeHtmlSafe(status)}" data-card-id="${escapeHtmlSafe(idStr)}">
+          <div class="apt-card-main" data-toggle-expand="${escapeHtmlSafe(idStr)}" tabindex="0" role="button" aria-expanded="${isExpanded}">
+            <label class="apt-check-wrap" title="Selecionar agendamento" onclick="event.stopPropagation()">
+              <input type="checkbox" data-bulk-check="${escapeHtmlSafe(idStr)}" ${isSelected ? "checked" : ""} aria-label="Selecionar agendamento de ${escapeHtmlSafe(item.nome || "cliente")}">
+            </label>
+
+            <div class="apt-date-box" aria-label="Data ${escapeHtmlSafe(item.data_preferencia ? formatBrDate(item.data_preferencia) : "sem data")}">
+              <span class="apt-date-day">${escapeHtmlSafe(dayNum)}</span>
+              <span class="apt-date-month">${escapeHtmlSafe(monthShort)}</span>
+            </div>
+
+            <div class="apt-client-cell">
+              <div class="apt-avatar" aria-hidden="true">${escapeHtmlSafe(getClientInitials(item.nome))}</div>
+              <div class="apt-client-info">
+                <div class="apt-client-name-row">
+                  <span class="apt-client-name" title="${escapeHtmlSafe(item.nome || "Cliente")}">${escapeHtmlSafe(item.nome || "Cliente")}</span>
+                  ${hasConflict ? `<span class="apt-conflict-tag" title="Conflito de horário com outro agendamento ativo">${APT_SVG.alert} conflito</span>` : ""}
+                </div>
+                <div class="apt-client-sub">${escapeHtmlSafe(item.telefone || "Sem telefone")} · ${escapeHtmlSafe(protocolLabel)}</div>
+              </div>
+            </div>
+
+            <div class="apt-service-cell">
+              <span class="apt-service-name" title="${escapeHtmlSafe(item.servico || "Serviço não informado")}">${escapeHtmlSafe(item.servico || "Serviço não informado")}</span>
+              <div class="apt-service-meta">
+                ${
+                  time
+                    ? `<span class="apt-time-tag is-set">${APT_SVG.clock} ${escapeHtmlSafe(time)}</span>`
+                    : `<button type="button" class="apt-time-tag is-missing" data-define-time="${escapeHtmlSafe(idStr)}" title="Definir horário deste agendamento">${APT_SVG.clock} definir horário</button>`
+                }
+                ${relTime ? `<span class="apt-rel-time">${escapeHtmlSafe(relTime)}</span>` : ""}
+              </div>
+            </div>
+
+            <div class="apt-status-wrap">
+              <button type="button" class="apt-status-pill" data-status="${escapeHtmlSafe(status)}" data-status-menu-btn="${escapeHtmlSafe(idStr)}" aria-haspopup="menu" aria-expanded="false" aria-label="Alterar status de ${escapeHtmlSafe(item.nome || "cliente")}" title="Clique para alterar o status">
+                ${getStatusSvg(status)}
+                <span>${escapeHtmlSafe(status)}</span>
+                ${APT_SVG.chevron}
+              </button>
+              <div class="apt-popover" data-status-popover="${escapeHtmlSafe(idStr)}" role="menu" hidden>
+                ${statusOptions
+                  .map(
+                    (st) => `
+                  <button type="button" class="apt-popover-item ${st === status ? "is-active" : ""}" role="menuitem" data-pick-status="${escapeHtmlSafe(st)}" data-target-id="${escapeHtmlSafe(idStr)}">
+                    ${getStatusSvg(st)}<span>${escapeHtmlSafe(st)}</span>
+                  </button>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+
+            <div class="apt-actions-cell">
+              ${
+                waUrl
+                  ? `<a class="apt-act-btn is-wa" href="${waUrl}" target="_blank" rel="noopener noreferrer" aria-label="Enviar WhatsApp para ${escapeHtmlSafe(item.nome || "cliente")}" title="Abrir WhatsApp">${APT_SVG.whatsapp}</a>`
+                  : ""
+              }
+              ${
+                status === "Pendente"
+                  ? `<button type="button" class="apt-act-btn is-confirm" data-card-confirm="${escapeHtmlSafe(idStr)}" aria-label="Confirmar agendamento de ${escapeHtmlSafe(item.nome || "cliente")}" title="Confirmar agendamento">${APT_SVG.check}</button>`
+                  : ""
+              }
+              <button type="button" class="apt-act-btn" data-card-edit="${escapeHtmlSafe(idStr)}" aria-label="Editar agendamento de ${escapeHtmlSafe(item.nome || "cliente")}" title="Editar">${APT_SVG.edit}</button>
+              <div class="apt-more-wrap" style="position:relative;">
+                <button type="button" class="apt-act-btn" data-more-menu-btn="${escapeHtmlSafe(idStr)}" aria-haspopup="menu" aria-expanded="false" aria-label="Mais ações para ${escapeHtmlSafe(item.nome || "cliente")}" title="Mais opções">${APT_SVG.more}</button>
+                <div class="apt-popover" data-more-popover="${escapeHtmlSafe(idStr)}" role="menu" hidden>
+                  <button type="button" class="apt-popover-item" role="menuitem" data-card-edit="${escapeHtmlSafe(idStr)}">${APT_SVG.edit}<span>Editar detalhes</span></button>
+                  ${waUrl ? `<a class="apt-popover-item" role="menuitem" href="${waUrl}" target="_blank" rel="noopener noreferrer">${APT_SVG.whatsapp}<span>Enviar WhatsApp</span></a>` : ""}
+                  <button type="button" class="apt-popover-item is-danger" role="menuitem" data-card-delete="${escapeHtmlSafe(idStr)}">${APT_SVG.trash}<span>Excluir agendamento</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="apt-card-expand">
+            <div class="apt-card-expand-inner">
+              <div class="apt-expand-content">
+                <div class="apt-expand-field">
+                  <small>Profissional</small>
+                  <p>${escapeHtmlSafe(item.profissional || "A definir pela equipe")}</p>
+                </div>
+                <div class="apt-expand-field">
+                  <small>Pedido criado em</small>
+                  <p>${escapeHtmlSafe(createdAtText)}</p>
+                </div>
+                <div class="apt-expand-field">
+                  <small>Duração / Valor</small>
+                  <p>${escapeHtmlSafe(item.duracao_minutos ? `~${S.formatDuration(item.duracao_minutos)}` : "Conforme avaliação")}${item.valor_servico != null ? ` · ${escapeHtmlSafe(S.formatCurrencyBrl(item.valor_servico))}` : ""}</p>
+                </div>
+                <div class="apt-expand-field full">
+                  <small>Observações e preferências</small>
+                  <p>${escapeHtmlSafe(item.observacoes || "Nenhuma observação informada.")}</p>
+                </div>
+                <div class="apt-expand-field full">
+                  <small>Histórico da cliente</small>
+                  <p>${escapeHtmlSafe(historySummary)}</p>
+                  ${
+                    otherApts.length
+                      ? `<div class="apt-history-chips">${otherApts
+                          .map(
+                            (h) =>
+                              `<span class="apt-history-chip">${escapeHtmlSafe(h.data_preferencia ? formatBrDate(h.data_preferencia) : "Sem data")} · ${escapeHtmlSafe(h.servico)} (${escapeHtmlSafe(h.status || "Pendente")})</span>`
+                          )
+                          .join("")}</div>`
+                      : ""
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
     }
 
     function renderAll() {
       updateTriageCountsAndConflicts();
       updateCalendarFilterOptions();
       updateFilterSummary();
-      const filtered = getFilteredList(false);
+      const filtered = sortAppointments(getFilteredList(false));
       renderCalendar();
+      updateBulkBar();
+
+      if (aptFooterCount) {
+        const total = appointmentsList.length;
+        aptFooterCount.textContent = `${filtered.length} de ${total} ${total === 1 ? "agendamento" : "agendamentos"}`;
+      }
+
+      if (!aptCardsList) return;
 
       if (filtered.length === 0) {
-        const emptyHtml = `<tr><td colspan="7" style="text-align:center;padding:36px;color:var(--muted);">Nenhum agendamento encontrado com os filtros atuais.</td></tr>`;
-        appointmentsTbody.innerHTML = emptyHtml;
-        appointmentsMobile.innerHTML = `<div style="text-align:center;padding:28px;color:var(--muted);">Nenhum agendamento encontrado.</div>`;
+        const hasFilters =
+          currentFilter !== "todos" ||
+          currentDateScope !== "all" ||
+          Boolean(serviceFilter.value) ||
+          Boolean(professionalFilter.value) ||
+          Boolean(searchInput.value.trim());
+        aptCardsList.innerHTML = `
+          <div class="apt-state-box">
+            ${APT_SVG.calendar}
+            <strong>Nenhum agendamento por aqui</strong>
+            <p>${hasFilters ? "Nenhum registro corresponde aos filtros atuais. Experimente limpar os filtros para ver toda a agenda." : "Quando novas solicitações chegarem, elas aparecerão organizadas por período aqui."}</p>
+            ${hasFilters ? `<button type="button" class="apt-toolbar-btn is-primary" id="apt-clear-filters-btn">Limpar filtros</button>` : ""}
+          </div>
+        `;
+        document.querySelector("#apt-clear-filters-btn")?.addEventListener("click", clearAllListFilters);
         return;
       }
 
-      appointmentsTbody.innerHTML = filtered.map((item) => {
-        const dateCreated = item.criado_em ? new Date(item.criado_em).toLocaleDateString("pt-BR", {
-          day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit"
-        }) : "-";
-        const waUrl = getSmartWhatsappUrl(item);
-        const hasConflict = activeConflictsMap.has(String(item.id));
-        const protocolLabel = item.protocolo ? `#${item.protocolo}` : `#${item.id}`;
-        const durLabel = item.duracao_minutos ? S.formatDuration(item.duracao_minutos) : "";
-        const valLabel = item.valor_servico != null ? S.formatCurrencyBrl(item.valor_servico) : "";
-
-        return `
-          <tr>
-            <td>
-              <strong style="font-size:9.5px;color:#7e4650;">${escapeHtmlSafe(protocolLabel)}</strong>
-              <small style="display:block;color: var(--muted);margin-top:2px;">${dateCreated}</small>
-            </td>
-            <td>
-              <strong>${escapeHtmlSafe(item.nome)}</strong>
-              ${hasConflict ? `<span class="conflict-badge" title="Sobreposição de horário na agenda">⚠ Conflito</span>` : ""}
-            </td>
-            <td>
-              <div style="display:flex;align-items:center;gap:6px;">
-                <span>${escapeHtmlSafe(item.telefone)}</span>
-                ${waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm" style="min-height:28px;padding:0 9px;" title="Enviar mensagem concierge no WhatsApp">💬</a>` : ""}
-              </div>
-            </td>
-            <td>
-              <div><strong>${escapeHtmlSafe(item.servico)}</strong></div>
-              <div style="margin-top:3px;">
-                ${durLabel ? `<span class="meta-chip">⏱ ${escapeHtmlSafe(durLabel)}</span>` : ""}
-                ${valLabel ? `<span class="meta-chip value-chip">${escapeHtmlSafe(valLabel)}</span>` : ""}
-              </div>
-              ${item.profissional ? `<span class="obs-snippet">Especialista: ${escapeHtmlSafe(item.profissional)}</span>` : ""}
-              ${item.observacoes ? `<span class="obs-snippet" title="${escapeHtmlSafe(item.observacoes)}">📝 ${escapeHtmlSafe(item.observacoes)}</span>` : ""}
-            </td>
-            <td>
-              <strong>${item.data_preferencia ? formatBrDate(item.data_preferencia) : "A combinar"}</strong>
-              <small class="obs-snippet">${escapeHtmlSafe(getAppointmentTime(item) ? `${getAppointmentTime(item)}` : item.data_preferencia ? "Horário a confirmar" : "Data a combinar")}</small>
-            </td>
-            <td>
-              <select class="status-select" onchange="updateAppointmentStatus('${item.id}', this.value)">
-                <option value="Pendente" ${item.status === "Pendente" ? "selected" : ""}>⏳ Pendente</option>
-                <option value="Confirmado" ${item.status === "Confirmado" ? "selected" : ""}>✅ Confirmado</option>
-                <option value="Atendido" ${item.status === "Atendido" ? "selected" : ""}>✨ Atendido</option>
-                <option value="Cancelado" ${item.status === "Cancelado" ? "selected" : ""}>❌ Cancelado</option>
-                <option value="Não compareceu" ${item.status === "Não compareceu" ? "selected" : ""}>◌ Não compareceu</option>
-              </select>
-            </td>
-            <td>
-              <div style="display:flex;gap:5px;align-items:center;">
-                ${item.status === "Pendente" ? `<button type="button" onclick="updateAppointmentStatus('${item.id}', 'Confirmado')" class="quick-confirm-btn" title="Confirmar agendamento em 1 clique">✓ Confirmar</button>` : ""}
-                <button type="button" onclick="openDetailModal('${item.id}')" class="icon-btn" title="Gerenciar, reagendar e WhatsApp">✎</button>
-                <button type="button" onclick="askDeleteAppointment('${item.id}')" class="icon-btn" title="Excluir">🗑️</button>
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join("");
-
-      appointmentsMobile.innerHTML = filtered.map((item) => {
-        const waUrl = getSmartWhatsappUrl(item);
-        const hasConflict = activeConflictsMap.has(String(item.id));
-        const protocolLabel = item.protocolo ? `#${item.protocolo}` : `#${item.id}`;
-        const valLabel = item.valor_servico != null ? S.formatCurrencyBrl(item.valor_servico) : "";
-        return `
-          <div class="apt-mobile-card" ${hasConflict ? 'style="border-color:#ebb2b8;"' : ""}>
-            <div class="apt-mobile-top">
-              <div>
-                <span style="font-size:10px;font-weight:700;color:#874955;">${escapeHtmlSafe(protocolLabel)}</span>
-                ${hasConflict ? `<span class="conflict-badge">⚠ Conflito</span>` : ""}
-                <strong style="display:block;font-size:15px;color:var(--olive-dark);">${escapeHtmlSafe(item.nome)}</strong>
-                <div style="font-size:12px;color:var(--muted);">${escapeHtmlSafe(item.telefone)}</div>
-              </div>
-              <select class="status-select" onchange="updateAppointmentStatus('${item.id}', this.value)">
-                <option value="Pendente" ${item.status === "Pendente" ? "selected" : ""}>⏳ Pendente</option>
-                <option value="Confirmado" ${item.status === "Confirmado" ? "selected" : ""}>✅ Confirmado</option>
-                <option value="Atendido" ${item.status === "Atendido" ? "selected" : ""}>✨ Atendido</option>
-                <option value="Cancelado" ${item.status === "Cancelado" ? "selected" : ""}>❌ Cancelado</option>
-                <option value="Não compareceu" ${item.status === "Não compareceu" ? "selected" : ""}>◌ Não compareceu</option>
-              </select>
-            </div>
-            <div style="font-size:13px;">
-              <strong>Serviço:</strong> ${escapeHtmlSafe(item.servico)}${item.duracao_minutos ? ` (~${escapeHtmlSafe(S.formatDuration(item.duracao_minutos))})` : ""}<br>
-              <strong>Data:</strong> ${item.data_preferencia ? formatBrDate(item.data_preferencia) : "A combinar"}${getAppointmentTime(item) ? ` · ${escapeHtmlSafe(getAppointmentTime(item))}` : ""}
-              ${item.profissional ? `<br><strong>Especialista:</strong> ${escapeHtmlSafe(item.profissional)}` : ""}
-              ${valLabel ? `<br><strong>Valor:</strong> ${escapeHtmlSafe(valLabel)}` : ""}
-              ${item.observacoes ? `<div style="margin-top:4px;color:var(--muted);">📝 ${escapeHtmlSafe(item.observacoes)}</div>` : ""}
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end;padding-top:8px;border-top:1px dashed var(--sand);">
-              ${item.status === "Pendente" ? `<button type="button" onclick="updateAppointmentStatus('${item.id}', 'Confirmado')" class="quick-confirm-btn">✓ Confirmar</button>` : ""}
-              ${waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm" style="min-height:32px;padding:0 11px;">💬 WhatsApp</a>` : ""}
-              <button type="button" onclick="openDetailModal('${item.id}')" class="btn btn-secondary btn-sm" style="min-height:32px;padding:0 11px;">✎ Gerenciar</button>
-              <button type="button" onclick="askDeleteAppointment('${item.id}')" class="icon-btn" title="Excluir">🗑️</button>
-            </div>
-          </div>
-        `;
-      }).join("");
+      const groups = groupAppointmentsByPeriod(filtered);
+      aptCardsList.innerHTML = groups
+        .map(
+          (group) => `
+          <section class="apt-group" aria-label="${escapeHtmlSafe(group.label)}">
+            <h3 class="apt-group-heading">${escapeHtmlSafe(group.label)} <span>· ${group.items.length}</span></h3>
+            ${group.items.map(renderAppointmentCard).join("")}
+          </section>
+        `
+        )
+        .join("");
     }
+
+    // Delegated Card Interactions (Expand, Status Popover, Actions, Bulk Checkboxes)
+    aptCardsList?.addEventListener("change", (event) => {
+      const cb = event.target.closest("[data-bulk-check]");
+      if (!cb) return;
+      const id = cb.dataset.bulkCheck;
+      if (cb.checked) selectedAptIds.add(id);
+      else selectedAptIds.delete(id);
+      cb.closest(".apt-card")?.classList.toggle("is-selected", cb.checked);
+      updateBulkBar();
+    });
+
+    aptCardsList?.addEventListener("click", (event) => {
+      const defineTimeBtn = event.target.closest("[data-define-time]");
+      if (defineTimeBtn) {
+        event.stopPropagation();
+        const item = appointmentsList.find((a) => String(a.id) === defineTimeBtn.dataset.defineTime);
+        if (item) openConfirmTimeModal(item);
+        return;
+      }
+
+      const statusMenuBtn = event.target.closest("[data-status-menu-btn]");
+      if (statusMenuBtn) {
+        event.stopPropagation();
+        const id = statusMenuBtn.dataset.statusMenuBtn;
+        const key = `status:${id}`;
+        const popover = aptCardsList.querySelector(`[data-status-popover="${CSS.escape(id)}"]`);
+        const wasOpen = openPopoverKey === key;
+        closeAllPopovers();
+        if (!wasOpen && popover) {
+          popover.hidden = false;
+          openPopoverKey = key;
+          statusMenuBtn.setAttribute("aria-expanded", "true");
+          statusMenuBtn.closest(".apt-card")?.classList.add("has-menu-open");
+        }
+        return;
+      }
+
+      const pickStatusBtn = event.target.closest("[data-pick-status]");
+      if (pickStatusBtn) {
+        event.stopPropagation();
+        const targetId = pickStatusBtn.dataset.targetId;
+        const nextStatus = pickStatusBtn.dataset.pickStatus;
+        closeAllPopovers();
+        updateAppointmentStatus(targetId, nextStatus);
+        return;
+      }
+
+      const moreBtn = event.target.closest("[data-more-menu-btn]");
+      if (moreBtn) {
+        event.stopPropagation();
+        const id = moreBtn.dataset.moreMenuBtn;
+        const key = `more:${id}`;
+        const popover = aptCardsList.querySelector(`[data-more-popover="${CSS.escape(id)}"]`);
+        const wasOpen = openPopoverKey === key;
+        closeAllPopovers();
+        if (!wasOpen && popover) {
+          popover.hidden = false;
+          openPopoverKey = key;
+          moreBtn.setAttribute("aria-expanded", "true");
+          moreBtn.closest(".apt-card")?.classList.add("has-menu-open");
+        }
+        return;
+      }
+
+      const confirmBtn = event.target.closest("[data-card-confirm]");
+      if (confirmBtn) {
+        event.stopPropagation();
+        closeAllPopovers();
+        updateAppointmentStatus(confirmBtn.dataset.cardConfirm, "Confirmado");
+        return;
+      }
+
+      const editBtn = event.target.closest("[data-card-edit]");
+      if (editBtn) {
+        event.stopPropagation();
+        closeAllPopovers();
+        openDetailModal(editBtn.dataset.cardEdit);
+        return;
+      }
+
+      const deleteBtn = event.target.closest("[data-card-delete]");
+      if (deleteBtn) {
+        event.stopPropagation();
+        closeAllPopovers();
+        askDeleteAppointment(deleteBtn.dataset.cardDelete);
+        return;
+      }
+
+      if (event.target.closest("a, button, input, label, .apt-popover")) return;
+
+      const cardMain = event.target.closest("[data-toggle-expand]");
+      if (cardMain) {
+        const id = cardMain.dataset.toggleExpand;
+        const cardEl = cardMain.closest(".apt-card");
+        if (expandedCardIds.has(id)) {
+          expandedCardIds.delete(id);
+          cardEl?.classList.remove("is-expanded");
+          cardMain.setAttribute("aria-expanded", "false");
+        } else {
+          expandedCardIds.add(id);
+          cardEl?.classList.add("is-expanded");
+          cardMain.setAttribute("aria-expanded", "true");
+        }
+      }
+    });
+
+    aptCardsList?.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      const cardMain = event.target.closest("[data-toggle-expand]");
+      if (!cardMain || event.target !== cardMain) return;
+      event.preventDefault();
+      cardMain.click();
+    });
+
+    // Bulk Actions
+    document.querySelector("#apt-bulk-clear")?.addEventListener("click", () => {
+      selectedAptIds.clear();
+      renderAll();
+    });
+
+    document.querySelector("#apt-bulk-confirm")?.addEventListener("click", async () => {
+      const ids = [...selectedAptIds];
+      if (!ids.length) return;
+      const items = ids.map((id) => appointmentsList.find((a) => String(a.id) === id)).filter(Boolean);
+      const withoutTime = items.filter((i) => !i.data_preferencia || !getAppointmentTime(i));
+      const withTime = items.filter((i) => i.data_preferencia && getAppointmentTime(i));
+
+      if (items.length === 1 && withoutTime.length === 1) {
+        openConfirmTimeModal(withoutTime[0]);
+        return;
+      }
+
+      let okCount = 0;
+      for (const item of withTime) {
+        const ok = await updateAppointmentStatus(item.id, "Confirmado", { silent: true, skipTimeCheck: true });
+        if (ok) {
+          okCount += 1;
+          selectedAptIds.delete(String(item.id));
+        }
+      }
+      renderAll();
+      if (okCount > 0 && withoutTime.length > 0) {
+        showAppToast(`${okCount} confirmado(s). ${withoutTime.length} precisa(m) de horário definido antes de confirmar.`, "info", 4200);
+      } else if (okCount > 0) {
+        showAppToast(`${okCount} agendamento(s) confirmado(s) em lote!`, "success");
+      } else if (withoutTime.length > 0) {
+        showAppToast("Os agendamentos selecionados precisam de horário definido antes de confirmar.", "error", 3800);
+        openConfirmTimeModal(withoutTime[0]);
+      }
+    });
+
+    document.querySelector("#apt-bulk-cancel")?.addEventListener("click", async () => {
+      const ids = [...selectedAptIds];
+      if (!ids.length) return;
+      let okCount = 0;
+      for (const id of ids) {
+        const ok = await updateAppointmentStatus(id, "Cancelado", { silent: true });
+        if (ok) {
+          okCount += 1;
+          selectedAptIds.delete(id);
+        }
+      }
+      renderAll();
+      if (okCount > 0) showAppToast(`${okCount} agendamento(s) cancelado(s) em lote.`, "success");
+    });
 
     function getAppointmentDate(item) {
       const date = new Date(item.criado_em);
@@ -2734,6 +4418,9 @@
     searchInput.addEventListener("input", renderAll);
     statusFilter.addEventListener("change", () => {
       currentFilter = statusFilter.value;
+      if (["todos", "Pendente", "Confirmado", "Atendido", "Cancelado"].includes(currentFilter)) {
+        try { localStorage.setItem("simone_apt_status_filter", currentFilter); } catch {}
+      }
       renderAll();
     });
     serviceFilter.addEventListener("change", renderAll);
@@ -2860,7 +4547,7 @@
     }
 
     document.querySelector("#btn-export-csv").addEventListener("click", () => {
-      const exportRows = getFilteredList(false);
+      const exportRows = sortAppointments(getFilteredList(false));
       if (exportRows.length === 0) return showAppToast("Nenhum dado com os filtros atuais para exportar.", "error");
       const csvField = (value) => {
         const text = value == null ? "" : String(value);

@@ -69,7 +69,7 @@ returns boolean
 language sql
 stable
 security definer
-set search_path = public
+set search_path = public, pg_temp
 as $$
   select exists (
     select 1
@@ -123,13 +123,7 @@ using (
   or user_id = auth.uid()
 );
 
--- Apenas o administrador autorizado pode visualizar, alterar ou excluir
-create policy "Permitir leitura pelo admin"
-on public.agendamentos
-for select
-to authenticated
-using (public.is_admin_autorizado());
-
+-- Apenas o administrador autorizado pode alterar ou excluir (leitura já coberta acima)
 create policy "Permitir atualizacao pelo admin"
 on public.agendamentos
 for update
@@ -190,7 +184,7 @@ create or replace function public.criar_perfil_cliente()
 returns trigger
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, pg_temp
 as $$
 begin
   insert into public.perfis (id, nome, telefone)
@@ -717,3 +711,34 @@ $$;
 
 revoke all on function public.reagendar_proprio_agendamento(bigint, date, time) from public, anon;
 grant execute on function public.reagendar_proprio_agendamento(bigint, date, time) to authenticated;
+
+-- 13. Proteção anti-adulteração em agendamentos públicos (impede forjar status/valores)
+create or replace function public.sanitizar_novo_agendamento()
+returns trigger
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+begin
+  if not public.is_admin_autorizado() then
+    new.status := 'Pendente';
+    new.valor_servico := null;
+    new.desconto := null;
+    new.forma_pagamento := null;
+    new.comissao_percentual := null;
+    new.pago_em := null;
+    new.sinal_valor := null;
+    new.sinal_status := null;
+    new.motivo_cancelamento := null;
+  end if;
+  return new;
+end;
+$$;
+
+revoke all on function public.sanitizar_novo_agendamento() from public, anon, authenticated;
+
+drop trigger if exists trg_sanitizar_novo_agendamento on public.agendamentos;
+create trigger trg_sanitizar_novo_agendamento
+before insert on public.agendamentos
+for each row
+execute function public.sanitizar_novo_agendamento();

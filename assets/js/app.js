@@ -302,9 +302,22 @@ async function hydrateHeaderAccountState() {
 function initPrivacyModal() {
   document.addEventListener("click", (e) => {
     const trigger = e.target.closest("[data-open-privacy]");
-    if (!trigger) return;
-    e.preventDefault();
-    openPrivacyModal();
+    if (trigger) {
+      e.preventDefault();
+      openPrivacyModal();
+      return;
+    }
+    if (e.target && e.target.classList && e.target.classList.contains("app-modal-overlay") && e.target.classList.contains("open")) {
+      e.target.classList.remove("open");
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const openModals = document.querySelectorAll(".app-modal-overlay.open");
+    if (openModals.length) {
+      openModals[openModals.length - 1].classList.remove("open");
+    }
   });
 }
 
@@ -404,6 +417,13 @@ function escapeHtmlSafe(text) {
   })[m]);
 }
 
+function sanitizeSafeUrl(raw, fallback = "") {
+  const val = String(raw || "").trim();
+  if (!val) return fallback;
+  if (/^https?:\/\//i.test(val) || /^(\.?\/)?assets\//i.test(val)) return val;
+  return fallback;
+}
+
 // 8. PWA Service Worker & Install Prompt
 function registerServiceWorker() {
   if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")) {
@@ -417,7 +437,9 @@ function registerServiceWorker() {
     e.preventDefault();
     deferredPrompt = e;
 
-    if (sessionStorage.getItem("pwa_dismissed") === "1") return;
+    let dismissed = false;
+    try { dismissed = sessionStorage.getItem("pwa_dismissed") === "1"; } catch { dismissed = false; }
+    if (dismissed) return;
     const banner = document.querySelector("#pwa-install-banner");
     const installBtn = document.querySelector("#pwa-install-btn");
     const dismissBtn = document.querySelector("#pwa-dismiss-btn");
@@ -433,7 +455,7 @@ function registerServiceWorker() {
       };
       if (dismissBtn) {
         dismissBtn.onclick = () => {
-          sessionStorage.setItem("pwa_dismissed", "1");
+          try { sessionStorage.setItem("pwa_dismissed", "1"); } catch {}
           banner.classList.remove("visible");
         };
       }

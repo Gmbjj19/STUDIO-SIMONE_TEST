@@ -722,11 +722,13 @@
     }
 
     document.querySelector("#lb-prev").addEventListener("click", () => {
+      if (filteredItems.length < 2) return;
       currentIndex = (currentIndex - 1 + filteredItems.length) % filteredItems.length;
       updateLightbox();
     });
 
     document.querySelector("#lb-next").addEventListener("click", () => {
+      if (filteredItems.length < 2) return;
       currentIndex = (currentIndex + 1) % filteredItems.length;
       updateLightbox();
     });
@@ -797,11 +799,15 @@
           .order("criado_em", { ascending: false });
         if (!error && Array.isArray(data) && data.length > 0) {
           const remoteItems = data
-            .filter((row) => row.imagem_url)
             .map((row) => ({
+              row,
+              safeImg: typeof sanitizeSafeUrl === "function" ? sanitizeSafeUrl(row.imagem_url, "") : ""
+            }))
+            .filter(({ safeImg }) => Boolean(safeImg))
+            .map(({ row, safeImg }) => ({
               id: `db-${row.id}`,
               cat: row.categoria || "Estética capilar",
-              img: row.imagem_url,
+              img: safeImg,
               thumb: "",
               title: row.titulo || "Produção Studios Simone",
               desc: "Resultado selecionado da nossa curadoria de atendimentos."

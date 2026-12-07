@@ -1076,7 +1076,10 @@
         updateSummary();
       });
 
+      let slotFetchSeq = 0;
+
       async function refreshSlotsForSelectedDate() {
+        const reqSeq = ++slotFetchSeq;
         const barDot = $("#availability-dot");
         const barText = $("#availability-text");
         const barHours = $("#availability-hours");
@@ -1111,6 +1114,7 @@
         barDot.classList.add("muted");
         barText.textContent = "Verificando disponibilidade...";
         const busyRes = await S.fetchBusySlots(supabase, state.dateKey, state.professional || null);
+        if (reqSeq !== slotFetchSeq) return;
         state.busySlots = busyRes.slots;
         state.liveAvailability = busyRes.live;
 
@@ -1385,9 +1389,13 @@
             const { error } = await S.insertAppointmentAdaptive(supabase, record, false);
             if (error) throw error;
           } else {
-            const list = JSON.parse(localStorage.getItem("studio_local_appointments") || "[]");
-            list.unshift({ id: Date.now(), ...record, criado_em: createdAt.toISOString() });
-            localStorage.setItem("studio_local_appointments", JSON.stringify(list));
+            try {
+              const list = JSON.parse(localStorage.getItem("studio_local_appointments") || "[]");
+              list.unshift({ id: Date.now(), ...record, criado_em: createdAt.toISOString() });
+              localStorage.setItem("studio_local_appointments", JSON.stringify(list));
+            } catch {
+              // Ignore private-mode storage restrictions
+            }
           }
         } catch (error) {
           console.error("Falha ao registrar pré-agendamento:", error);
@@ -1546,8 +1554,13 @@
         } catch {
           comboPayload = null;
         }
-        const comboDetails = sessionStorage.getItem("studio_combo_details") || "";
-        if (comboDetails) sessionStorage.removeItem("studio_combo_details");
+        let comboDetails = "";
+        try {
+          comboDetails = sessionStorage.getItem("studio_combo_details") || "";
+          if (comboDetails) sessionStorage.removeItem("studio_combo_details");
+        } catch {
+          comboDetails = "";
+        }
 
         if (comboPayload && comboPayload.summary) {
           state.comboSummary = comboPayload.summary;
@@ -1698,11 +1711,12 @@
 
         grid.innerHTML = list.map((member) => {
           const initial = String(member.name || "S").trim().charAt(0).toUpperCase();
+          const safeImg = typeof sanitizeSafeUrl === "function" ? sanitizeSafeUrl(member.img, "") : "";
           return `
             <article class="specialist-card">
               <div>
                 <div class="specialist-head">
-                  <div class="specialist-avatar">${member.img ? `<img src="${escapeHtmlSafe(member.img)}" alt="${escapeHtmlSafe(member.name)}">` : escapeHtmlSafe(initial)}</div>
+                  <div class="specialist-avatar">${safeImg ? `<img src="${escapeHtmlSafe(safeImg)}" alt="${escapeHtmlSafe(member.name)}">` : escapeHtmlSafe(initial)}</div>
                   <div>
                     <h3>${escapeHtmlSafe(member.name)}</h3>
                     <span>${escapeHtmlSafe(member.role)}</span>

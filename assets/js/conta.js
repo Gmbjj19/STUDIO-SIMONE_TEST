@@ -449,17 +449,44 @@
     $("#metric-favorites").textContent = state.favoritesReady ? String(state.favorites.length) : "—";
 
     // Clube Simone Digital Loyalty Card (6 stamps per reward cycle)
+    const loyaltyCardEl = $("#loyalty-card");
     const stampsWrap = $("#loyalty-stamps");
     const loyaltyBadge = $("#loyalty-badge");
     const loyaltyNote = $("#loyalty-note");
+    if (loyaltyCardEl && loyaltyCardEl.dataset.sheenBound !== "1") {
+      loyaltyCardEl.dataset.sheenBound = "1";
+      loyaltyCardEl.addEventListener("pointermove", (e) => {
+        const rect = loyaltyCardEl.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const px = ((e.clientX - rect.left) / rect.width) * 100;
+        const py = ((e.clientY - rect.top) / rect.height) * 100;
+        loyaltyCardEl.style.setProperty("--lx", `${px.toFixed(1)}%`);
+        loyaltyCardEl.style.setProperty("--ly", `${py.toFixed(1)}%`);
+        loyaltyCardEl.classList.add("is-shimmering");
+      });
+      loyaltyCardEl.addEventListener("pointerleave", () => {
+        loyaltyCardEl.classList.remove("is-shimmering");
+      });
+    }
     if (stampsWrap && loyaltyBadge && loyaltyNote) {
       const cycleStamps = completedCount > 0 && completedCount % 6 === 0 ? 6 : completedCount % 6;
       const rewardsEarned = Math.floor(completedCount / 6);
-      loyaltyBadge.textContent = `${cycleStamps} / 6 selos`;
+      const tierLabel = completedCount >= 12 ? "VIP Ouro" : completedCount >= 4 ? "Cliente Frequente" : "Membro Simone";
+      loyaltyBadge.textContent = `${tierLabel} · ${cycleStamps} / 6 selos`;
       stampsWrap.innerHTML = Array.from({ length: 6 }, (_, i) => {
         const earned = i < cycleStamps;
         return `<div class="loyalty-stamp ${earned ? "earned" : ""}" aria-label="Selo ${i + 1} ${earned ? "conquistado" : "pendente"}">${earned ? "✦" : i + 1}</div>`;
       }).join("");
+      let tierBar = loyaltyCardEl?.querySelector(".loyalty-tier-bar");
+      if (loyaltyCardEl && !tierBar) {
+        tierBar = document.createElement("div");
+        tierBar.className = "loyalty-tier-bar";
+        tierBar.innerHTML = `<div class="loyalty-tier-fill" style="width:0%"></div>`;
+        stampsWrap.insertAdjacentElement("afterend", tierBar);
+      }
+      const fillEl = tierBar?.querySelector(".loyalty-tier-fill");
+      if (fillEl) fillEl.style.width = `${Math.round((cycleStamps / 6) * 100)}%`;
+
       if (cycleStamps === 6) {
         loyaltyNote.textContent = "Parabéns! Você completou 6 selos e desbloqueou seu Mimo Especial Simone — apresente esta tela no próximo atendimento.";
       } else {
@@ -467,6 +494,21 @@
         loyaltyNote.textContent = `Faltam ${remaining} ${remaining === 1 ? "atendimento concluído" : "atendimentos concluídos"} para liberar seu Mimo Especial Simone${rewardsEarned > 0 ? ` (${rewardsEarned} ciclo${rewardsEarned > 1 ? "s" : ""} já completado${rewardsEarned > 1 ? "s" : ""})` : ""}.`;
       }
     }
+
+    const computeCountdown = (apt) => {
+      if (!apt?.data_preferencia) return "";
+      const [y, m, d] = apt.data_preferencia.split("-").map(Number);
+      const [hh, mm] = String(apt.hora_preferencia || "09:00").slice(0, 5).split(":").map(Number);
+      const target = new Date(y, (m || 1) - 1, d || 1, hh || 9, mm || 0, 0);
+      const diffMs = target.getTime() - Date.now();
+      if (diffMs <= 0) return "Hoje · Em breve";
+      const totalHours = Math.floor(diffMs / 3600000);
+      const days = Math.floor(totalHours / 24);
+      const remHours = totalHours % 24;
+      if (days === 0) return remHours <= 1 ? "Hoje · Em menos de 1 hora" : `Hoje · Em ${remHours}h`;
+      if (days === 1) return `Amanhã${apt.hora_preferencia ? ` às ${String(apt.hora_preferencia).slice(0, 5)}` : ""}`;
+      return `Faltam ${days} dias${remHours > 0 ? ` e ${remHours}h` : ""}`;
+    };
 
     const nextAppointment = $("#next-appointment");
     if (!state.appointmentsReady) {
@@ -482,6 +524,7 @@
       `;
     } else {
       const next = upcoming[0];
+      const countdown = computeCountdown(next);
       nextAppointment.innerHTML = `
         <article class="next-appointment">
           <div class="next-appointment-date">
@@ -492,6 +535,7 @@
             <span class="card-eyebrow">PRÓXIMA SOLICITAÇÃO</span>
             <h3>${escapeHtml(next.servico)}</h3>
             <p>${escapeHtml(formatAppointmentSchedule(next))}</p>
+            ${countdown ? `<span class="next-countdown-pill">◷ ${escapeHtml(countdown)}</span>` : ""}
           </div>
           <span class="status-pill ${getStatusTone(next.status)}">${escapeHtml(next.status || "Pendente")}</span>
         </article>

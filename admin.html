@@ -2015,6 +2015,272 @@
       height: 18px;
       flex: 0 0 18px;
     }
+
+    /* ==========================================================================
+       VOLUME 7 — ADMIN COMMAND PALETTE (Ctrl+K) & GLOBAL DARK MODE
+       ========================================================================== */
+    .admin-cmd-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 36px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid #e5d6da;
+      background: #fffafb;
+      color: #6b565c;
+      font: 600 12px var(--font-sans);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .admin-cmd-btn:hover {
+      border-color: #c8a878;
+      color: #4a232b;
+      background: #fdf2f5;
+    }
+    .admin-cmd-btn kbd {
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: #f3e4e8;
+      color: #6b3b45;
+      font: 700 10px var(--font-sans);
+    }
+    .admin-theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid #e5d6da;
+      background: #fffafb;
+      color: #5d3038;
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .admin-theme-btn:hover { border-color: #c8a878; background: #fdf2f5; }
+    .admin-theme-btn svg { width: 17px; height: 17px; }
+
+    /* Command Palette Modal */
+    .cmd-palette-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1250;
+      background: rgba(24, 10, 14, 0.56);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: min(12vh, 96px) 16px 24px;
+    }
+    .cmd-palette-overlay.open {
+      display: flex;
+      animation: cmdFadeIn 0.2s ease;
+    }
+    @keyframes cmdFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .cmd-palette-card {
+      width: min(580px, 100%);
+      border-radius: 20px;
+      border: 1px solid rgba(200, 168, 120, 0.42);
+      background: #ffffff;
+      box-shadow: 0 28px 64px rgba(24, 10, 14, 0.34);
+      overflow: hidden;
+      animation: cmdSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes cmdSlideUp { from { opacity: 0; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .cmd-palette-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid #efe3e6;
+    }
+    .cmd-palette-head svg { width: 18px; height: 18px; color: #9a7d84; flex-shrink: 0; }
+    .cmd-palette-input {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      color: #2b1d21;
+      font: 500 14.5px var(--font-sans);
+      outline: none;
+    }
+    .cmd-palette-esc {
+      padding: 3px 7px;
+      border-radius: 6px;
+      border: 1px solid #e5d6da;
+      font: 700 10px var(--font-sans);
+      color: #8b7379;
+    }
+    .cmd-palette-list {
+      max-height: 380px;
+      overflow-y: auto;
+      padding: 8px;
+      display: grid;
+      gap: 3px;
+    }
+    .cmd-group-label {
+      padding: 8px 10px 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9b8288;
+    }
+    .cmd-palette-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 0;
+      border-radius: 11px;
+      background: transparent;
+      color: #2f2024;
+      font: 600 13px var(--font-sans);
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .cmd-palette-item small {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #826e74;
+    }
+    .cmd-palette-item.is-active,
+    .cmd-palette-item:hover {
+      background: #f7ebee;
+      color: #5d3038;
+    }
+    .cmd-palette-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #f3e4e8;
+      color: #6b3b45;
+      white-space: nowrap;
+    }
+    .cmd-palette-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 14px;
+      border-top: 1px solid #efe3e6;
+      background: #fcf7f8;
+      font-size: 11px;
+      color: #8d787e;
+    }
+
+    /* Global Admin Dark Mode (Consistent across ALL Admin Tabs & Suites) */
+    html[data-admin-theme="dark"] {
+      color-scheme: dark;
+    }
+    html[data-admin-theme="dark"] body {
+      background: #140d10;
+      color: #f6ecef;
+    }
+    html[data-admin-theme="dark"] .admin-header {
+      background: rgba(24, 15, 19, 0.94);
+      border-bottom-color: #38262c;
+    }
+    html[data-admin-theme="dark"] .topbar-welcome strong,
+    html[data-admin-theme="dark"] .dashboard-intro h1,
+    html[data-admin-theme="dark"] .stat-card .value,
+    html[data-admin-theme="dark"] .dashboard-card h2,
+    html[data-admin-theme="dark"] .dashboard-details summary strong,
+    html[data-admin-theme="dark"] .ceo-section-head h2,
+    html[data-admin-theme="dark"] .ceo-kpi-card strong,
+    html[data-admin-theme="dark"] .table-card h2,
+    html[data-admin-theme="dark"] .appointments-head h2,
+    html[data-admin-theme="dark"] .auth-card h2 {
+      color: #f8e9ec;
+    }
+    html[data-admin-theme="dark"] .stat-card,
+    html[data-admin-theme="dark"] .dashboard-card,
+    html[data-admin-theme="dark"] .dashboard-details,
+    html[data-admin-theme="dark"] .quick-stat,
+    html[data-admin-theme="dark"] .table-card,
+    html[data-admin-theme="dark"] .calendar-card,
+    html[data-admin-theme="dark"] .ceo-panel,
+    html[data-admin-theme="dark"] .ceo-kpi-card,
+    html[data-admin-theme="dark"] .ceo-card,
+    html[data-admin-theme="dark"] .auth-card,
+    html[data-admin-theme="dark"] .admin-auth-body,
+    html[data-admin-theme="dark"] .modal-content,
+    html[data-admin-theme="dark"] .cmd-palette-card {
+      background: #1e1418;
+      border-color: #3a272d;
+      color: #f4e6ea;
+    }
+    html[data-admin-theme="dark"] .apt-panel-shell {
+      --apt-panel-bg: #1a1114;
+      --apt-surface: #23171b;
+      --apt-surface-soft: #2b1d22;
+      --apt-border: #3a272d;
+      --apt-border-strong: #4d343c;
+      --apt-wine: #8c4857;
+      --apt-wine-deep: #723644;
+      --apt-rose: #d98d9c;
+      --apt-gold: #d4b483;
+      --apt-ink: #f6ecef;
+      --apt-muted: #b8a3a9;
+      --apt-shadow-card: 0 2px 12px rgba(0, 0, 0, 0.35);
+      --apt-shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.5);
+    }
+    html[data-admin-theme="dark"] .dashboard-details summary {
+      background: #24171c;
+      color: #f4e6ea;
+    }
+    html[data-admin-theme="dark"] .dashboard-details-content {
+      background: #1a1114;
+      border-top-color: #38262c;
+    }
+    html[data-admin-theme="dark"] .admin-cmd-btn,
+    html[data-admin-theme="dark"] .admin-theme-btn,
+    html[data-admin-theme="dark"] .period-control,
+    html[data-admin-theme="dark"] .view-toggle,
+    html[data-admin-theme="dark"] .btn-secondary {
+      background: #271a20;
+      border-color: #463038;
+      color: #f2e1e6;
+    }
+    html[data-admin-theme="dark"] .admin-cmd-btn kbd,
+    html[data-admin-theme="dark"] .cmd-palette-tag {
+      background: #39242c;
+      color: #e8d5b7;
+    }
+    html[data-admin-theme="dark"] .cmd-palette-head,
+    html[data-admin-theme="dark"] .cmd-palette-foot {
+      border-color: #3a272d;
+      background: #24171c;
+    }
+    html[data-admin-theme="dark"] .cmd-palette-input { color: #f6ecef; }
+    html[data-admin-theme="dark"] .cmd-palette-item { color: #f2e1e6; }
+    html[data-admin-theme="dark"] .cmd-palette-item small { color: #a9939b; }
+    html[data-admin-theme="dark"] .cmd-palette-item.is-active,
+    html[data-admin-theme="dark"] .cmd-palette-item:hover {
+      background: #362229;
+      color: #f6e7ce;
+    }
+    html[data-admin-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
+    html[data-admin-theme="dark"] select,
+    html[data-admin-theme="dark"] textarea {
+      background: #26191e;
+      border-color: #463038;
+      color: #f6ecef;
+    }
+    html[data-admin-theme="dark"] .calendar-cell,
+    html[data-admin-theme="dark"] .calendar-day-slot,
+    html[data-admin-theme="dark"] .ceo-table tr {
+      border-color: #38262c;
+    }
+    html[data-admin-theme="dark"] .calendar-cell { background: #23171c; }
+    html[data-admin-theme="dark"] .calendar-cell.is-today { background: #2e1d24; border-color: #c8a878; }
+
+    @media (max-width: 720px) {
+      .admin-cmd-btn span { display: none; }
+    }
   </style>
 </head>
 
@@ -2030,6 +2296,12 @@
       <small id="dashboard-date"></small>
     </div>
     <div class="header-actions">
+      <button type="button" class="admin-cmd-btn" id="btn-cmd-palette" style="display: none;" aria-label="Abrir paleta de comandos (Ctrl+K)" title="Busca rápida e comandos (Ctrl+K)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <span>Comandos</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" class="admin-theme-btn" id="btn-admin-theme" aria-label="Alternar tema claro ou escuro" title="Alternar tema claro / escuro"></button>
       <a href="index.html" class="btn btn-secondary btn-sm">← Site</a>
       <button type="button" class="btn btn-primary btn-sm" id="btn-new-apt" style="display: none;">+ Novo</button>
       <button type="button" class="btn btn-secondary btn-sm" id="btn-logout" style="display: none;">Sair</button>
@@ -2865,6 +3137,8 @@
       document.querySelector("#agenda-date").value = localDateKey(new Date());
       btnLogout.style.display = "inline-flex";
       btnNewApt.style.display = "inline-flex";
+      const cmdBtn = document.querySelector("#btn-cmd-palette");
+      if (cmdBtn) cmdBtn.style.display = "inline-flex";
       loadAppointments();
       window.AdminCeoSuite?.loadCeoModulesData();
     }
@@ -4943,6 +5217,199 @@
       setTimeout(() => URL.revokeObjectURL(url), 1500);
       showAppToast(`CSV exportado (${exportRows.length} ${exportRows.length === 1 ? "registro" : "registros"})!`, "success");
     });
+
+    // ========================================================================
+    // VOLUME 7 — ADMIN GLOBAL DARK MODE & EXECUTIVE COMMAND PALETTE (Ctrl+K)
+    // ========================================================================
+    (function initAdminVolume7() {
+      const ADMIN_THEME_KEY = "simone_admin_theme";
+      const MOON_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>';
+      const SUN_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+      const themeBtn = document.querySelector("#btn-admin-theme");
+
+      function applyAdminTheme(mode) {
+        const isDark = mode === "dark";
+        document.documentElement.dataset.adminTheme = isDark ? "dark" : "light";
+        const logo = document.querySelector(".admin-header .header-logo");
+        if (logo) {
+          logo.src = isDark ? "assets/images/logo-simone-dourado.png" : "assets/images/logo-simone-vinho.png";
+          logo.srcset = isDark
+            ? "assets/images/logo-simone-dourado-450.png 450w, assets/images/logo-simone-dourado.png 900w"
+            : "assets/images/logo-simone-vinho-450.png 450w, assets/images/logo-simone-vinho.png 900w";
+        }
+        if (themeBtn) {
+          themeBtn.innerHTML = isDark ? SUN_ICO : MOON_ICO;
+          themeBtn.setAttribute("aria-pressed", String(isDark));
+          themeBtn.title = isDark ? "Mudar para modo claro" : "Mudar para modo escuro";
+        }
+      }
+
+      let initialMode = "light";
+      try {
+        const saved = localStorage.getItem(ADMIN_THEME_KEY);
+        if (saved === "dark" || saved === "light") {
+          initialMode = saved;
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          initialMode = "dark";
+        }
+      } catch {}
+      applyAdminTheme(initialMode);
+
+      function toggleAdminTheme() {
+        const next = document.documentElement.dataset.adminTheme === "dark" ? "light" : "dark";
+        try { localStorage.setItem(ADMIN_THEME_KEY, next); } catch {}
+        applyAdminTheme(next);
+        showAppToast(next === "dark" ? "Modo escuro ativado no painel." : "Modo claro ativado no painel.", "info", 1800);
+      }
+      themeBtn?.addEventListener("click", toggleAdminTheme);
+
+      // Command Palette Overlay (injected dynamically for clean isolation)
+      const overlay = document.createElement("div");
+      overlay.id = "cmd-palette-overlay";
+      overlay.className = "cmd-palette-overlay";
+      overlay.setAttribute("role", "dialog");
+      overlay.setAttribute("aria-modal", "true");
+      overlay.setAttribute("aria-label", "Paleta de comandos executiva");
+      overlay.innerHTML = `
+        <div class="cmd-palette-card">
+          <div class="cmd-palette-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="search" id="cmd-palette-input" class="cmd-palette-input" placeholder="Buscar cliente, protocolo, seção ou ação rápida..." autocomplete="off">
+            <span class="cmd-palette-esc">ESC</span>
+          </div>
+          <div class="cmd-palette-list" id="cmd-palette-list" role="listbox"></div>
+          <div class="cmd-palette-foot">
+            <span>↑↓ navegar · Enter executar</span>
+            <span>Cockpit Studios Simone</span>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(overlay);
+
+      const input = overlay.querySelector("#cmd-palette-input");
+      const listEl = overlay.querySelector("#cmd-palette-list");
+      let activeIndex = 0;
+      let currentItems = [];
+
+      const BASE_COMMANDS = [
+        { group: "Ações Rápidas", title: "Novo agendamento", sub: "Abrir modal para registrar novo horário", tag: "+ Novo", run: () => document.querySelector("#btn-new-apt")?.click() },
+        { group: "Ações Rápidas", title: "Bloquear horário na agenda", sub: "Impedir agendamentos em uma faixa", tag: "Agenda", run: () => document.querySelector("#btn-block-slot")?.click() },
+        { group: "Ações Rápidas", title: "Gerar relatório PDF", sub: "Imprimir ou salvar agenda filtrada em PDF", tag: "PDF", run: () => document.querySelector("#btn-export-pdf")?.click() },
+        { group: "Ações Rápidas", title: "Exportar lista em CSV", sub: "Baixar planilha com os filtros atuais", tag: "CSV", run: () => document.querySelector("#btn-export-csv")?.click() },
+        { group: "Ações Rápidas", title: "Atualizar dados da agenda", sub: "Recarregar agendamentos do Supabase", tag: "Sync", run: () => document.querySelector("#btn-refresh")?.click() },
+        { group: "Ações Rápidas", title: "Alternar tema Claro / Escuro", sub: "Trocar aparência global do painel", tag: "Tema", run: toggleAdminTheme },
+        { group: "Navegação", title: "Visão geral & KPIs", sub: "Indicadores e evolução do salão", tag: "Seção", run: () => document.querySelector("#overview")?.scrollIntoView({ behavior: "smooth" }) },
+        { group: "Navegação", title: "Central de Agendamentos (Cartões)", sub: "Lista interativa com filtros e triagem", tag: "Lista", run: () => { setAppointmentView("list"); document.querySelector("#appointments")?.scrollIntoView({ behavior: "smooth" }); } },
+        { group: "Navegação", title: "Calendário Interativo", sub: "Visualização mensal, semanal e diária", tag: "Agenda", run: () => { setAppointmentView("calendar"); document.querySelector("#appointments")?.scrollIntoView({ behavior: "smooth" }); } },
+        { group: "Navegação", title: "Financeiro CEO", sub: "Receita, pagamentos e comissões", tag: "CEO", run: () => document.querySelector("#ceo-finance-section")?.scrollIntoView({ behavior: "smooth" }) },
+        { group: "Navegação", title: "Clientes 360°", sub: "Base de clientes, recorrência e histórico", tag: "CRM", run: () => document.querySelector("#ceo-clients-section")?.scrollIntoView({ behavior: "smooth" }) },
+        { group: "Navegação", title: "Catálogo & Equipe", sub: "Gerenciar serviços, preços e especialistas", tag: "CMS", run: () => document.querySelector("#ceo-cms-section")?.scrollIntoView({ behavior: "smooth" }) }
+      ];
+
+      function buildResults(query) {
+        const q = String(query || "").trim().toLowerCase();
+        const cmdMatches = BASE_COMMANDS.filter((c) => !q || `${c.title} ${c.sub} ${c.tag}`.toLowerCase().includes(q));
+        const aptMatches = (Array.isArray(appointmentsList) ? appointmentsList : [])
+          .filter((a) => !q || `${a.nome || ""} ${a.telefone || ""} ${a.protocolo || ""} ${a.servico || ""} ${a.profissional || ""}`.toLowerCase().includes(q))
+          .slice(0, q ? 6 : 3)
+          .map((a) => ({
+            group: "Agendamentos",
+            title: `${a.nome || "Cliente"} — ${a.servico || "Serviço"}`,
+            sub: `${a.data_preferencia ? formatBrDate(a.data_preferencia) : "Sem data"}${a.hora_preferencia ? ` às ${String(a.hora_preferencia).slice(0, 5)}` : ""} · ${a.status || "Pendente"}${a.protocolo ? ` · #${a.protocolo}` : ""}`,
+            tag: a.status || "Pendente",
+            run: () => {
+              setAppointmentView("list");
+              if (searchInput) {
+                searchInput.value = a.protocolo || a.nome || "";
+                renderAll();
+              }
+              document.querySelector("#appointments")?.scrollIntoView({ behavior: "smooth" });
+            }
+          }));
+        return [...(q ? aptMatches : []), ...cmdMatches, ...(q ? [] : aptMatches)];
+      }
+
+      function renderPalette() {
+        currentItems = buildResults(input.value);
+        activeIndex = Math.min(activeIndex, Math.max(0, currentItems.length - 1));
+        if (!currentItems.length) {
+          listEl.innerHTML = `<div style="padding:26px 14px;text-align:center;color:#9a858b;font-size:13px;">Nenhum comando ou agendamento encontrado.</div>`;
+          return;
+        }
+        let lastGroup = "";
+        listEl.innerHTML = currentItems.map((item, idx) => {
+          const groupHeader = item.group !== lastGroup
+            ? `<div class="cmd-group-label">${escapeHtmlSafe(item.group)}</div>`
+            : "";
+          lastGroup = item.group;
+          return `${groupHeader}<button type="button" class="cmd-palette-item ${idx === activeIndex ? "is-active" : ""}" data-cmd-idx="${idx}" role="option" aria-selected="${idx === activeIndex}"><div><span>${escapeHtmlSafe(item.title)}</span><small>${escapeHtmlSafe(item.sub)}</small></div><span class="cmd-palette-tag">${escapeHtmlSafe(item.tag)}</span></button>`;
+        }).join("");
+      }
+
+      function openPalette() {
+        if (dashboardScreen.style.display === "none") return;
+        overlay.classList.add("open");
+        input.value = "";
+        activeIndex = 0;
+        renderPalette();
+        requestAnimationFrame(() => input.focus());
+      }
+
+      function closePalette() {
+        overlay.classList.remove("open");
+      }
+
+      function executeItem(idx) {
+        const item = currentItems[idx];
+        if (!item) return;
+        closePalette();
+        item.run();
+      }
+
+      document.querySelector("#btn-cmd-palette")?.addEventListener("click", openPalette);
+      overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) closePalette();
+        const btn = e.target.closest("[data-cmd-idx]");
+        if (btn) executeItem(Number(btn.dataset.cmdIdx));
+      });
+      input.addEventListener("input", () => {
+        activeIndex = 0;
+        renderPalette();
+      });
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          if (currentItems.length) {
+            activeIndex = (activeIndex + 1) % currentItems.length;
+            renderPalette();
+          }
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          if (currentItems.length) {
+            activeIndex = (activeIndex - 1 + currentItems.length) % currentItems.length;
+            renderPalette();
+          }
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          executeItem(activeIndex);
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          closePalette();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+          if (dashboardScreen.style.display !== "none") {
+            e.preventDefault();
+            if (overlay.classList.contains("open")) closePalette();
+            else openPalette();
+          }
+        } else if (e.key === "Escape" && overlay.classList.contains("open")) {
+          closePalette();
+        }
+      });
+    })();
   </script>
 </body>
 

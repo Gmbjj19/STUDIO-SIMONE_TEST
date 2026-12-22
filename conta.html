@@ -1026,6 +1026,88 @@
       .favorite-form { grid-template-columns: 1fr; }
       .favorite-form .btn { justify-self: start; }
     }
+
+    /* VOLUME 6 — CLUBE SIMONE HOLOGRAPHIC CARD, COUNTDOWN & NOITE CHAMPAGNE */
+    .account-view:not([hidden]) {
+      animation: accountViewIn 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes accountViewIn {
+      from { opacity: 0; transform: translate3d(0, 12px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .loyalty-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s ease;
+    }
+    .loyalty-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(380px circle at var(--lx, 50%) var(--ly, 50%), rgba(246, 224, 187, 0.28), rgba(200, 168, 120, 0.06) 45%, transparent 72%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .loyalty-card.is-shimmering::after { opacity: 1; }
+    .loyalty-tier-bar {
+      margin: 12px 0 4px;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+    .loyalty-tier-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #e8d5b7, #f8e9cb);
+      transition: width 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .next-countdown-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(200, 168, 120, 0.18);
+      border: 1px solid rgba(200, 168, 120, 0.42);
+      color: var(--wine-800);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Noite Champagne Dark Overrides for conta.html */
+    html[data-theme="dark"] .account-page { background: #140d10; color: #f6e9ec; }
+    html[data-theme="dark"] .auth-card.account-auth,
+    html[data-theme="dark"] .auth-panel,
+    html[data-theme="dark"] .account-sidebar,
+    html[data-theme="dark"] .account-card,
+    html[data-theme="dark"] .metric-card,
+    html[data-theme="dark"] .welcome-card,
+    html[data-theme="dark"] .appointment-card,
+    html[data-theme="dark"] .favorite-item,
+    html[data-theme="dark"] .notification-item { background: #1f1418; border-color: rgba(200, 168, 120, 0.22); color: #f6e9ec; }
+    html[data-theme="dark"] .account-brand span,
+    html[data-theme="dark"] .dashboard-toolbar h1,
+    html[data-theme="dark"] .welcome-copy h2,
+    html[data-theme="dark"] .metric-card strong,
+    html[data-theme="dark"] .account-card h2,
+    html[data-theme="dark"] .account-card h3,
+    html[data-theme="dark"] .appointment-card h3,
+    html[data-theme="dark"] .auth-intro h1,
+    html[data-theme="dark"] .sidebar-profile strong { color: #f7e4e8; }
+    html[data-theme="dark"] .auth-tabs { background: #271a20; border-color: rgba(200, 168, 120, 0.22); }
+    html[data-theme="dark"] .auth-tab { color: #cbb7be; }
+    html[data-theme="dark"] .auth-tab.active { background: #6e3844; color: #fff; }
+    html[data-theme="dark"] .google-button,
+    html[data-theme="dark"] .quick-link,
+    html[data-theme="dark"] .apt-action-chip,
+    html[data-theme="dark"] .next-appointment,
+    html[data-theme="dark"] .next-appointment-date { background: #271a20; border-color: rgba(200, 168, 120, 0.24); color: #f2e1e6; }
+    html[data-theme="dark"] .account-nav button { color: #d8c4ca; }
+    html[data-theme="dark"] .account-nav button.active { background: #5a2c37; color: #fff; }
+    html[data-theme="dark"] .next-countdown-pill { color: var(--champagne-light); background: rgba(200, 168, 120, 0.16); }
   </style>
 </head>
 <body class="account-page">

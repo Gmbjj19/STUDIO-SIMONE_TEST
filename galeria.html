@@ -384,6 +384,43 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* VOLUME 4 — LOOKBOOK MOTION, LIGHTBOX 2.0 & NOITE CHAMPAGNE */
+    .gallery-card {
+      animation: galleryCardIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @keyframes galleryCardIn {
+      from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.985); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    .lb-counter {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(34, 15, 20, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(232, 213, 183, 0.38);
+      color: var(--champagne-light);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+    .lightbox-photo-wrap { position: relative; }
+    #lb-photo.is-swapping { animation: lbPhotoFade 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes lbPhotoFade { from { opacity: 0.35; transform: scale(0.985); } to { opacity: 1; transform: scale(1); } }
+    .compare-knob { box-shadow: 0 0 0 4px rgba(232, 213, 183, 0.28), 0 8px 22px rgba(42, 19, 25, 0.35); }
+
+    /* Noite Champagne Dark Overrides for galeria.html */
+    html[data-theme="dark"] .gallery-card,
+    html[data-theme="dark"] .compare-section,
+    html[data-theme="dark"] .lightbox-card { background: #1f1418; border-color: rgba(200, 168, 120, 0.22); color: #f6e9ec; }
+    html[data-theme="dark"] .compare-section h2,
+    html[data-theme="dark"] #lb-title { color: #f6dde2 !important; }
+    html[data-theme="dark"] .compare-tab { background: #271a20; border-color: rgba(200, 168, 120, 0.24); color: #e2ced4; }
+    html[data-theme="dark"] .compare-tab.active { background: linear-gradient(135deg, #6e3844, #965260); border-color: #d6ad72; color: #fff; }
+    html[data-theme="dark"] .gallery-card-footer { border-top-color: rgba(200, 168, 120, 0.16); color: var(--champagne-light); }
   </style>
 </head>
 
@@ -520,6 +557,7 @@
     <div class="lightbox-card">
       <div class="lightbox-photo-wrap">
         <img id="lb-photo" src="" alt="">
+        <span class="lb-counter" id="lb-counter" aria-live="polite">01 / 07</span>
       </div>
       <div class="lightbox-body">
         <span class="section-eyebrow" id="lb-cat" style="margin-bottom:4px;"></span>
@@ -713,8 +751,17 @@
       const item = filteredItems[currentIndex];
       if (!item) return;
       const img = document.querySelector("#lb-photo");
+      img.classList.remove("is-swapping");
+      void img.offsetWidth;
       img.src = item.img;
       img.alt = item.title;
+      img.classList.add("is-swapping");
+      const counter = document.querySelector("#lb-counter");
+      if (counter) {
+        const cur = String(currentIndex + 1).padStart(2, "0");
+        const tot = String(filteredItems.length).padStart(2, "0");
+        counter.textContent = `${cur} / ${tot}`;
+      }
       document.querySelector("#lb-cat").textContent = item.cat;
       document.querySelector("#lb-title").textContent = item.title;
       document.querySelector("#lb-desc").textContent = item.desc;
@@ -732,6 +779,20 @@
       currentIndex = (currentIndex + 1) % filteredItems.length;
       updateLightbox();
     });
+
+    // Touch swipe support inside Lightbox
+    let lbTouchStartX = 0;
+    lightbox.addEventListener("touchstart", (e) => {
+      lbTouchStartX = e.touches[0]?.clientX || 0;
+    }, { passive: true });
+    lightbox.addEventListener("touchend", (e) => {
+      const endX = e.changedTouches[0]?.clientX || 0;
+      const delta = endX - lbTouchStartX;
+      if (Math.abs(delta) > 48) {
+        if (delta < 0) document.querySelector("#lb-next").click();
+        else document.querySelector("#lb-prev").click();
+      }
+    }, { passive: true });
 
     document.querySelector("#lb-close").addEventListener("click", closeLightbox);
     lightbox.addEventListener("click", (e) => {
@@ -754,15 +815,46 @@
       });
     });
 
-    // Before/After Slider + Case Switcher
+    // Before/After Slider + Case Switcher + First-view Editorial Nudge
     const rangeInput = document.querySelector("#compare-range");
     const layerAfter = document.querySelector("#layer-after");
     const divider = document.querySelector("#compare-divider");
+    let userTouchedCompare = false;
+
+    function setComparePosition(val) {
+      const clamped = Math.max(4, Math.min(96, Number(val)));
+      rangeInput.value = String(Math.round(clamped));
+      layerAfter.style.clipPath = `inset(0 0 0 ${clamped}%)`;
+      divider.style.left = `${clamped}%`;
+    }
+
+    rangeInput.addEventListener("pointerdown", () => { userTouchedCompare = true; });
     rangeInput.addEventListener("input", () => {
-      const val = rangeInput.value;
-      layerAfter.style.clipPath = `inset(0 0 0 ${val}%)`;
-      divider.style.left = `${val}%`;
+      userTouchedCompare = true;
+      setComparePosition(rangeInput.value);
     });
+
+    const compareBox = document.querySelector("#compare-box");
+    if (compareBox && "IntersectionObserver" in window && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+      let nudged = false;
+      const compObs = new IntersectionObserver((entries, obs) => {
+        if (entries[0]?.isIntersecting && !nudged && !userTouchedCompare) {
+          nudged = true;
+          obs.unobserve(compareBox);
+          const start = performance.now();
+          const animateNudge = (now) => {
+            if (userTouchedCompare) return;
+            const t = Math.min(1, (now - start) / 1400);
+            const wave = 50 + Math.sin(t * Math.PI * 2) * 16 * (1 - t * 0.35);
+            setComparePosition(wave);
+            if (t < 1) requestAnimationFrame(animateNudge);
+            else setComparePosition(50);
+          };
+          requestAnimationFrame(animateNudge);
+        }
+      }, { threshold: 0.45 });
+      compObs.observe(compareBox);
+    }
 
     document.querySelectorAll("[data-compare-idx]").forEach((btn) => {
       btn.addEventListener("click", () => {

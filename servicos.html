@@ -425,6 +425,205 @@
         text-align: center;
       }
     }
+
+    /* VOLUME 3 — DURATION FILTERS, QUICK-VIEW DRAWER & NOITE CHAMPAGNE */
+    .catalog-subfilters {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(166, 95, 105, 0.14);
+    }
+
+    .duration-pills {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .dur-pill {
+      min-height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(166, 95, 105, 0.22);
+      background: #fff;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .dur-pill:hover { border-color: var(--champagne); color: var(--wine-800); }
+    .dur-pill.active { background: var(--blush-200); border-color: var(--wine-600); color: var(--wine-800); }
+
+    .catalog-count-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .treatment-thumb { cursor: pointer; }
+    .treatment-quick-btn {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      min-height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(56, 25, 32, 0.78);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.22s ease, background 0.22s ease;
+    }
+    .treatment-quick-btn:hover { background: var(--wine-700); transform: translateY(-1px); }
+
+    .tray-selected-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .tray-pill-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(232, 213, 183, 0.3);
+      color: #fff8f9;
+      font-size: 11px;
+    }
+    .tray-pill-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--champagne-light);
+      cursor: pointer;
+      font-weight: 700;
+      line-height: 1;
+      padding: 0 2px;
+    }
+
+    /* Quick-View Drawer */
+    .ritual-drawer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1120;
+      background: rgba(26, 12, 16, 0.58);
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: flex-end;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    .ritual-drawer-overlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .ritual-drawer-panel {
+      width: min(460px, 100vw);
+      height: 100%;
+      overflow-y: auto;
+      background: #fff;
+      border-left: 1px solid rgba(200, 168, 120, 0.35);
+      box-shadow: -20px 0 50px rgba(24, 10, 14, 0.3);
+      transform: translateX(100%);
+      transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .ritual-drawer-overlay.open .ritual-drawer-panel { transform: translateX(0); }
+    .ritual-drawer-hero {
+      position: relative;
+      height: 230px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .ritual-drawer-hero img { width: 100%; height: 100%; object-fit: cover; }
+    .ritual-drawer-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      background: rgba(42, 19, 25, 0.78);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .ritual-drawer-body {
+      padding: 24px 24px 28px;
+      display: grid;
+      gap: 16px;
+      flex: 1;
+      align-content: start;
+    }
+    .ritual-drawer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ritual-steps-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--blush-100);
+      border: 1px solid rgba(200, 168, 120, 0.24);
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .ritual-steps-list li { display: flex; align-items: flex-start; gap: 9px; }
+    .ritual-steps-list li::before { content: "✦"; color: var(--champagne); font-weight: 700; }
+    .ritual-drawer-actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .ritual-drawer-overlay { align-items: flex-end; justify-content: center; }
+      .ritual-drawer-panel {
+        width: 100%;
+        height: auto;
+        max-height: 90vh;
+        border-left: 0;
+        border-top: 1px solid rgba(200, 168, 120, 0.35);
+        border-radius: 24px 24px 0 0;
+        transform: translateY(100%);
+      }
+      .ritual-drawer-overlay.open .ritual-drawer-panel { transform: translateY(0); }
+    }
+
+    /* Noite Champagne Dark Overrides for servicos.html */
+    html[data-theme="dark"] .catalog-controls,
+    html[data-theme="dark"] .treatment-card,
+    html[data-theme="dark"] .ritual-drawer-panel { background: #1f1418; border-color: rgba(200, 168, 120, 0.22); color: #f6e9ec; }
+    html[data-theme="dark"] .treatment-body h3,
+    html[data-theme="dark"] .price-note,
+    html[data-theme="dark"] .ritual-drawer-body h3 { color: #f8e9ec; }
+    html[data-theme="dark"] .dur-pill { background: #26191e; border-color: rgba(200, 168, 120, 0.22); color: #d7c3c9; }
+    html[data-theme="dark"] .dur-pill.active { background: #5a2c37; border-color: #d6ad72; color: #fff; }
+    html[data-theme="dark"] .ritual-steps-list { background: #271a20; border-color: rgba(200, 168, 120, 0.22); color: #f2e1e6; }
+    html[data-theme="dark"] .select-toggle-btn { background: #2b1c22; color: #f6e9ec; border-color: rgba(200, 168, 120, 0.28); }
+    html[data-theme="dark"] .treatment-card.selected .select-toggle-btn { background: #7e4650; border-color: #d6ad72; color: #fff; }
+    html[data-theme="dark"] .cat-tag,
+    html[data-theme="dark"] .duration-tag { background: #2c1d23; color: #e8ccd3; }
   </style>
 </head>
 
@@ -522,6 +721,16 @@
           <button class="chip-btn" data-cat="Sobrancelhas">Sobrancelhas</button>
           <button class="chip-btn" data-cat="Beleza e estética">Beleza &amp; Estética</button>
         </div>
+
+        <div class="catalog-subfilters">
+          <div class="duration-pills" id="duration-pills" role="group" aria-label="Filtrar por duração">
+            <button type="button" class="dur-pill active" data-dur="all">Qualquer tempo</button>
+            <button type="button" class="dur-pill" data-dur="express">Express (≤ 45 min)</button>
+            <button type="button" class="dur-pill" data-dur="ritual">Ritual (50–90 min)</button>
+            <button type="button" class="dur-pill" data-dur="vip">Experiência (2h+)</button>
+          </div>
+          <span class="catalog-count-label" id="catalog-result-count">12 rituais disponíveis</span>
+        </div>
       </div>
 
       <div class="treatments-grid" id="treatments-grid"></div>
@@ -582,11 +791,42 @@
     </section>
   </main>
 
+  <!-- Quick-View Ritual Drawer -->
+  <div class="ritual-drawer-overlay" id="ritual-drawer" role="dialog" aria-modal="true" aria-labelledby="rd-title" aria-hidden="true">
+    <div class="ritual-drawer-panel">
+      <div class="ritual-drawer-hero">
+        <img id="rd-img" src="" alt="">
+        <button type="button" class="ritual-drawer-close" id="rd-close" aria-label="Fechar detalhes">✕</button>
+      </div>
+      <div class="ritual-drawer-body">
+        <div class="ritual-drawer-meta">
+          <span class="cat-tag" id="rd-cat"></span>
+          <span class="duration-tag" id="rd-mins"></span>
+        </div>
+        <h3 id="rd-title" style="font-family:var(--font-serif);font-size:30px;line-height:1.12;color:var(--wine-900);"></h3>
+        <p id="rd-desc" style="font-size:14px;color:var(--muted);line-height:1.7;"></p>
+        <div>
+          <span class="section-eyebrow" style="margin-bottom:8px;display:block;">O que inclui este cuidado</span>
+          <ul class="ritual-steps-list" id="rd-steps"></ul>
+        </div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;padding-top:8px;border-top:1px solid var(--sand);">
+          <span style="font-size:12px;color:var(--muted);">Investimento estimado</span>
+          <strong id="rd-price" style="font-family:var(--font-serif);font-size:24px;color:var(--wine-800);"></strong>
+        </div>
+        <div class="ritual-drawer-actions">
+          <button type="button" class="btn btn-primary" id="rd-toggle-btn">+ Adicionar ao meu ritual</button>
+          <button type="button" class="btn btn-gold" id="rd-book-now-btn">Agendar este ritual agora →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Floating Combo Selection Bar -->
   <div class="combo-tray" id="combo-tray" role="region" aria-label="Serviços selecionados">
     <div class="combo-tray-info">
       <strong id="tray-count">0 serviços selecionados</strong>
       <span id="tray-duration">Tempo estimado: 0 min</span>
+      <div class="tray-selected-pills" id="tray-pills"></div>
     </div>
     <div style="display: flex; gap: 10px; align-items: center; justify-content: center;">
       <button type="button" id="tray-clear-btn" class="btn btn-secondary btn-sm" style="background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.22);">Limpar</button>
@@ -640,6 +880,8 @@
 
     let treatments = FALLBACK_TREATMENTS.slice();
     let activeCategory = "todos";
+    let activeDuration = "all";
+    let activeDrawerId = null;
     let selectedIds = new Set();
     let userFavorites = new Set();
     let currentUserId = null;
@@ -649,22 +891,63 @@
     const trayEl = document.querySelector("#combo-tray");
     const trayCountEl = document.querySelector("#tray-count");
     const trayDurationEl = document.querySelector("#tray-duration");
+    const trayPillsEl = document.querySelector("#tray-pills");
+    const countLabelEl = document.querySelector("#catalog-result-count");
+    const ritualDrawer = document.querySelector("#ritual-drawer");
+
+    const PROTOCOL_STEPS = {
+      "Estética capilar": [
+        "Diagnóstico personalizado da fibra capilar e couro cabeludo",
+        "Aplicação de ativos profissionais com tempo de ação controlado",
+        "Finalização com proteção térmica e orientação de manutenção"
+      ],
+      "Unhas": [
+        "Materiais 100% esterilizados em autoclave com embalagem individual",
+        "Cutilagem delicada, hidratação e preparação da lâmina",
+        "Esmaltação uniforme de alto brilho e secagem cuidadosa"
+      ],
+      "Sobrancelhas": [
+        "Visagismo e mapeamento facial respeitando a simetria natural",
+        "Modelagem de precisão sem agressão à pele",
+        "Finalização calmante e nutrição dos fios"
+      ],
+      "Beleza e estética": [
+        "Higienização e preparação personalizada para o seu tipo de pele",
+        "Execução técnica com produtos dermatologicamente selecionados",
+        "Acabamento luminoso, confortável e de longa duração"
+      ]
+    };
 
     function formatBrl(val) {
       if (val == null || !Number.isFinite(Number(val))) return null;
       return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(Number(val));
     }
 
+    function matchesDuration(mins) {
+      const m = Number(mins) || 60;
+      if (activeDuration === "express") return m <= 45;
+      if (activeDuration === "ritual") return m >= 50 && m <= 90;
+      if (activeDuration === "vip") return m >= 120;
+      return true;
+    }
+
     function renderTreatments() {
       const term = (searchEl.value || "").trim().toLowerCase();
       const filtered = treatments.filter((t) => {
         const matchCat = activeCategory === "todos" || t.cat === activeCategory;
+        const matchDur = matchesDuration(t.mins);
         const matchSearch = !term || t.title.toLowerCase().includes(term) || t.desc.toLowerCase().includes(term) || t.cat.toLowerCase().includes(term);
-        return matchCat && matchSearch;
+        return matchCat && matchDur && matchSearch;
       });
 
+      if (countLabelEl) {
+        countLabelEl.textContent = filtered.length === 1
+          ? "1 ritual disponível"
+          : `${filtered.length} rituais disponíveis`;
+      }
+
       if (!filtered.length) {
-        gridEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px 20px;color:var(--muted);">Nenhum tratamento encontrado para "${escapeHtmlSafe(term)}". Tente outro termo.</div>`;
+        gridEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px 20px;color:var(--muted);">Nenhum tratamento encontrado com estes filtros. Tente limpar a busca ou escolher outra duração.</div>`;
         return;
       }
 
@@ -674,9 +957,10 @@
         const priceLabel = formatBrl(item.price);
         return `
           <article class="treatment-card ${isSelected ? "selected" : ""}">
-            <div class="treatment-thumb">
+            <div class="treatment-thumb" data-quick-view="${escapeHtmlSafe(item.id)}">
               <img src="${escapeHtmlSafe(item.img)}" ${item.thumb ? `srcset="${escapeHtmlSafe(item.thumb)} 540w, ${escapeHtmlSafe(item.img)} 1080w" sizes="(max-width:640px) 92vw, (max-width:992px) 46vw, 31vw"` : ""} alt="${escapeHtmlSafe(item.title)}" loading="lazy" decoding="async">
               ${item.popular ? `<span class="popular-ribbon">Mais pedido</span>` : ""}
+              <button type="button" class="treatment-quick-btn" data-quick-view="${escapeHtmlSafe(item.id)}">Ver ritual ↗</button>
               <button type="button" class="fav-heart-btn ${isFav ? "saved" : ""}" data-toggle-fav="${escapeHtmlSafe(item.title)}" aria-label="${isFav ? "Remover dos favoritos" : "Salvar nos favoritos"}" title="Favoritar">
                 ${window.StudioIcons.heart}
               </button>
@@ -705,6 +989,40 @@
       }).join("");
     }
 
+    function openRitualDrawer(id) {
+      const item = treatments.find((t) => String(t.id) === String(id));
+      if (!item || !ritualDrawer) return;
+      activeDrawerId = item.id;
+      document.querySelector("#rd-img").src = item.img;
+      document.querySelector("#rd-img").alt = item.title;
+      document.querySelector("#rd-cat").textContent = item.cat;
+      document.querySelector("#rd-mins").textContent = `~${item.mins} min`;
+      document.querySelector("#rd-title").textContent = item.title;
+      document.querySelector("#rd-desc").textContent = item.desc;
+      const steps = PROTOCOL_STEPS[item.cat] || PROTOCOL_STEPS["Estética capilar"];
+      document.querySelector("#rd-steps").innerHTML = steps.map((s) => `<li>${escapeHtmlSafe(s)}</li>`).join("");
+      const priceLabel = formatBrl(item.price);
+      document.querySelector("#rd-price").textContent = priceLabel ? `A partir de ${priceLabel}` : "Sob avaliação";
+      syncDrawerToggleLabel();
+      ritualDrawer.classList.add("open");
+      ritualDrawer.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeRitualDrawer() {
+      if (!ritualDrawer) return;
+      ritualDrawer.classList.remove("open");
+      ritualDrawer.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    function syncDrawerToggleLabel() {
+      const btn = document.querySelector("#rd-toggle-btn");
+      if (!btn || !activeDrawerId) return;
+      const isSelected = selectedIds.has(activeDrawerId);
+      btn.textContent = isSelected ? "✓ Adicionado ao seu ritual (remover)" : "+ Adicionar ao meu ritual";
+    }
+
     function updateTray() {
       const selectedItems = treatments.filter((t) => selectedIds.has(t.id));
       const count = selectedItems.length;
@@ -720,25 +1038,27 @@
       const durationText = hours > 0 ? `${hours}h${mins > 0 ? ` ${mins}min` : ""}` : `${mins} min`;
       const priceSummary = totalPrice > 0 ? ` · Estimativa: ${formatBrl(totalPrice)}` : "";
       trayDurationEl.textContent = `Tempo estimado: ~${durationText}${priceSummary}`;
+
+      if (trayPillsEl) {
+        trayPillsEl.innerHTML = selectedItems.map((i) =>
+          `<span class="tray-pill-chip">${escapeHtmlSafe(i.title)}<button type="button" data-remove-tray="${escapeHtmlSafe(i.id)}" aria-label="Remover ${escapeHtmlSafe(i.title)}">×</button></span>`
+        ).join("");
+      }
+      syncDrawerToggleLabel();
     }
 
-    gridEl.addEventListener("click", async (e) => {
-      const toggleBtn = e.target.closest("[data-toggle-treatment]");
-      if (toggleBtn) {
-        const id = toggleBtn.dataset.toggleTreatment;
-        if (selectedIds.has(id)) {
-          selectedIds.delete(id);
-        } else {
-          selectedIds.add(id);
-          showAppToast("Serviço adicionado ao seu combo!", "success", 2000);
-        }
-        renderTreatments();
-        updateTray();
-        return;
-      }
+    trayPillsEl?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-remove-tray]");
+      if (!btn) return;
+      selectedIds.delete(btn.dataset.removeTray);
+      renderTreatments();
+      updateTray();
+    });
 
+    gridEl.addEventListener("click", async (e) => {
       const favBtn = e.target.closest("[data-toggle-fav]");
       if (favBtn) {
+        e.stopPropagation();
         const title = favBtn.dataset.toggleFav;
         const client = typeof getSupabaseClient === "function" ? getSupabaseClient() : null;
         if (!client || !currentUserId) {
@@ -760,7 +1080,68 @@
             showAppToast("Salvo nos seus favoritos!", "success", 2000);
           }
         }
+        return;
       }
+
+      const toggleBtn = e.target.closest("[data-toggle-treatment]");
+      if (toggleBtn) {
+        const id = toggleBtn.dataset.toggleTreatment;
+        if (selectedIds.has(id)) {
+          selectedIds.delete(id);
+        } else {
+          selectedIds.add(id);
+          showAppToast("Serviço adicionado ao seu combo!", "success", 2000);
+        }
+        renderTreatments();
+        updateTray();
+        return;
+      }
+
+      const quickTrigger = e.target.closest("[data-quick-view]");
+      if (quickTrigger) {
+        openRitualDrawer(quickTrigger.dataset.quickView);
+      }
+    });
+
+    document.querySelector("#rd-close")?.addEventListener("click", closeRitualDrawer);
+    ritualDrawer?.addEventListener("click", (e) => { if (e.target === ritualDrawer) closeRitualDrawer(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && ritualDrawer?.classList.contains("open")) {
+        closeRitualDrawer();
+      } else if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
+        e.preventDefault();
+        searchEl.focus();
+      }
+    });
+
+    document.querySelector("#rd-toggle-btn")?.addEventListener("click", () => {
+      if (!activeDrawerId) return;
+      if (selectedIds.has(activeDrawerId)) {
+        selectedIds.delete(activeDrawerId);
+        showAppToast("Removido do seu ritual.", "info", 1800);
+      } else {
+        selectedIds.add(activeDrawerId);
+        showAppToast("Adicionado ao seu ritual!", "success", 2000);
+      }
+      renderTreatments();
+      updateTray();
+    });
+
+    document.querySelector("#rd-book-now-btn")?.addEventListener("click", () => {
+      const item = treatments.find((t) => String(t.id) === String(activeDrawerId));
+      if (!item) return;
+      const summary = `Serviço selecionado: ${item.title}`;
+      try {
+        sessionStorage.setItem("studio_combo_details", summary);
+        sessionStorage.setItem("studio_combo_payload", JSON.stringify({
+          service: item.cat,
+          totalMins: Number(item.mins) || 60,
+          estimatedPrice: item.price || null,
+          summary,
+          titles: [item.title]
+        }));
+      } catch {}
+      window.location.href = `index.html?servico=${encodeURIComponent(item.cat)}&obs=${encodeURIComponent(summary)}#agendamento`;
     });
 
     document.querySelectorAll("#category-chips .chip-btn").forEach((btn) => {
@@ -768,6 +1149,15 @@
         document.querySelectorAll("#category-chips .chip-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         activeCategory = btn.dataset.cat;
+        renderTreatments();
+      });
+    });
+
+    document.querySelectorAll("#duration-pills .dur-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#duration-pills .dur-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeDuration = btn.dataset.dur;
         renderTreatments();
       });
     });

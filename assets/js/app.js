@@ -20,6 +20,7 @@ window.StudioIcons = {
 
 document.addEventListener("DOMContentLoaded", () => {
   if (window.SimoneAuth?.rescueOAuthRedirectIfNeeded?.()) return;
+  initSiteThemeToggle();
   injectSharedShellElements();
   initScrollProgress();
   initMobileDrawer();
@@ -29,6 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
   hydrateHeaderAccountState();
   initPrivacyModal();
   initEditorialMotion();
+  initFlagshipMotion2();
   registerServiceWorker();
 });
 
@@ -653,3 +655,325 @@ function registerServiceWorker() {
     }
   });
 }
+
+// ============================================================================
+// 9. VOLUME 1 — NOITE CHAMPAGNE THEME ENGINE, MOTION 2.0, CELEBRATION & .ICS
+// ============================================================================
+
+const SITE_THEME_KEY = "simone_site_theme";
+const MOON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>';
+const SUN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+
+function applyPublicTheme(theme) {
+  if (isAdminPage()) return;
+  const resolved = theme === "dark" ? "dark" : "light";
+  document.documentElement.dataset.theme = resolved;
+
+  // Swap header wine logo to gold champagne logo in dark mode for crisp luxury contrast
+  document.querySelectorAll("header .brand-logo, header .account-brand img").forEach((img) => {
+    const isDark = resolved === "dark";
+    const targetSrc = isDark ? "assets/images/logo-simone-dourado.png" : "assets/images/logo-simone-vinho.png";
+    const targetSrcset = isDark
+      ? "assets/images/logo-simone-dourado-450.png 450w, assets/images/logo-simone-dourado.png 900w"
+      : "assets/images/logo-simone-vinho-450.png 450w, assets/images/logo-simone-vinho.png 900w";
+    if (img.getAttribute("src") && img.getAttribute("src").includes("logo-simone-")) {
+      img.setAttribute("src", targetSrc);
+      if (img.hasAttribute("srcset")) img.setAttribute("srcset", targetSrcset);
+    }
+  });
+
+  document.querySelectorAll(".simone-theme-toggle").forEach((btn) => {
+    const isDark = resolved === "dark";
+    btn.innerHTML = isDark ? SUN_SVG : MOON_SVG;
+    btn.setAttribute("aria-pressed", String(isDark));
+    btn.setAttribute("aria-label", isDark ? "Ativar modo claro editorial" : "Ativar modo Noite Champagne (escuro)");
+    btn.title = isDark ? "Modo Claro Editorial" : "Modo Noite Champagne";
+  });
+}
+
+// Apply saved theme immediately before paint if possible
+try {
+  if (!isAdminPage()) {
+    const saved = localStorage.getItem(SITE_THEME_KEY);
+    if (saved === "dark" || saved === "light") {
+      document.documentElement.dataset.theme = saved;
+    }
+  }
+} catch {}
+
+function initSiteThemeToggle() {
+  if (isAdminPage()) return;
+  let current = "light";
+  try {
+    const saved = localStorage.getItem(SITE_THEME_KEY);
+    if (saved === "dark" || saved === "light") current = saved;
+  } catch {}
+
+  const createToggleBtn = () => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "simone-theme-toggle";
+    btn.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      try { localStorage.setItem(SITE_THEME_KEY, next); } catch {}
+      applyPublicTheme(next);
+      showAppToast(
+        next === "dark" ? "Modo Noite Champagne ativado." : "Modo Claro Editorial ativado.",
+        "info",
+        2000
+      );
+    });
+    return btn;
+  };
+
+  // Inject into header across all public pages without touching their shared HTML structure
+  if (!document.querySelector(".simone-theme-toggle")) {
+    const navRight = document.querySelector("#main-header .nav-actions-right");
+    const indexNav = document.querySelector("#main-header .nav");
+    const contaNav = document.querySelector(".account-topbar .nav");
+    if (navRight) {
+      navRight.insertBefore(createToggleBtn(), navRight.firstChild);
+    } else if (indexNav) {
+      const mobileToggle = indexNav.querySelector("#mobile-toggle");
+      const btn = createToggleBtn();
+      if (mobileToggle) indexNav.insertBefore(btn, mobileToggle);
+      else indexNav.appendChild(btn);
+    } else if (contaNav) {
+      const wrap = document.createElement("div");
+      wrap.style.cssText = "display:flex;align-items:center;gap:10px;";
+      const backLink = contaNav.querySelector(".account-back-link");
+      if (backLink) {
+        contaNav.insertBefore(wrap, backLink);
+        wrap.appendChild(createToggleBtn());
+        wrap.appendChild(backLink);
+      } else {
+        contaNav.appendChild(createToggleBtn());
+      }
+    }
+  }
+
+  applyPublicTheme(current);
+}
+
+function initFlagshipMotion2() {
+  if (isAdminPage()) return;
+  const reducedMotion = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  // 1. Floating Back-to-Top button
+  if (!document.querySelector(".simone-back-top")) {
+    const backBtn = document.createElement("button");
+    backBtn.type = "button";
+    backBtn.className = "simone-back-top";
+    backBtn.setAttribute("aria-label", "Voltar ao topo da página");
+    backBtn.title = "Voltar ao topo";
+    backBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>';
+    backBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+    });
+    document.body.appendChild(backBtn);
+
+    const toggleBackTop = () => {
+      backBtn.classList.toggle("visible", (window.scrollY || 0) > 620);
+    };
+    window.addEventListener("scroll", toggleBackTop, { passive: true });
+    toggleBackTop();
+  }
+
+  // 2. Editorial Mask Reveal on section headings
+  const maskHeadings = document.querySelectorAll(".simone-mask-reveal");
+  if (maskHeadings.length) {
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      maskHeadings.forEach((el) => el.classList.add("is-visible"));
+    } else {
+      const mObs = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      maskHeadings.forEach((el) => mObs.observe(el));
+    }
+  }
+
+  // 3. Animated Numeric Counters ([data-count-to])
+  const counters = document.querySelectorAll("[data-count-to]");
+  if (counters.length) {
+    const runCounter = (el) => {
+      if (el.dataset.counted === "1") return;
+      el.dataset.counted = "1";
+      const target = parseFloat(el.dataset.countTo || "0");
+      const decimals = Number(el.dataset.countDecimals || "0");
+      const prefix = el.dataset.countPrefix || "";
+      const suffix = el.dataset.countSuffix || "";
+      if (reducedMotion) {
+        el.textContent = `${prefix}${target.toFixed(decimals).replace(".", ",")}${suffix}`;
+        return;
+      }
+      const duration = 1100;
+      const start = performance.now();
+      const tick = (now) => {
+        const progress = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = target * eased;
+        el.textContent = `${prefix}${current.toFixed(decimals).replace(".", ",")}${suffix}`;
+        if (progress < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    if ("IntersectionObserver" in window) {
+      const cObs = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            runCounter(entry.target);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25 });
+      counters.forEach((el) => cObs.observe(el));
+    } else {
+      counters.forEach(runCounter);
+    }
+  }
+
+  // 4. Subtle Champagne Ripple feedback on primary interactions
+  if (!reducedMotion) {
+    document.addEventListener("pointerdown", (e) => {
+      const host = e.target.closest(".btn-primary, .btn-gold, .button:not(.button-ghost), .chip-btn, .quiz-opt");
+      if (!host || host.disabled) return;
+      host.classList.add("simone-ripple-host");
+      const rect = host.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height) * 0.65;
+      const wave = document.createElement("span");
+      wave.className = "simone-ripple-wave";
+      wave.style.width = `${size}px`;
+      wave.style.height = `${size}px`;
+      wave.style.left = `${e.clientX - rect.left - size / 2}px`;
+      wave.style.top = `${e.clientY - rect.top - size / 2}px`;
+      host.appendChild(wave);
+      window.setTimeout(() => wave.remove(), 650);
+    });
+  }
+}
+
+// Champagne Luxury Celebration Burst (Canvas)
+window.SimoneCelebration = {
+  burst(originEl) {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const canvas = document.createElement("canvas");
+    canvas.className = "simone-confetti-canvas";
+    document.body.appendChild(canvas);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) { canvas.remove(); return; }
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const rect = originEl?.getBoundingClientRect?.();
+    const ox = rect ? rect.left + rect.width / 2 : w / 2;
+    const oy = rect ? Math.max(120, Math.min(h - 120, rect.top + rect.height * 0.35)) : h * 0.35;
+    const palette = ["#E8D5B7", "#C8A878", "#D89AA4", "#7E4650", "#FFF4E3"];
+    const pieces = Array.from({ length: 46 }, () => {
+      const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.9;
+      const speed = 3.8 + Math.random() * 6.5;
+      return {
+        x: ox + (Math.random() - 0.5) * 60,
+        y: oy + (Math.random() - 0.5) * 24,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 1.5,
+        size: 3.5 + Math.random() * 4.5,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.22,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        life: 1
+      };
+    });
+
+    const start = performance.now();
+    const step = (now) => {
+      const elapsed = now - start;
+      ctx.clearRect(0, 0, w, h);
+      let alive = 0;
+      for (const p of pieces) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.16;
+        p.vx *= 0.988;
+        p.rot += p.vrot;
+        p.life = Math.max(0, 1 - elapsed / 1450);
+        if (p.life > 0.02) {
+          alive++;
+          ctx.save();
+          ctx.globalAlpha = p.life;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.62);
+          ctx.restore();
+        }
+      }
+      if (alive > 0 && elapsed < 1500) {
+        requestAnimationFrame(step);
+      } else {
+        canvas.remove();
+      }
+    };
+    requestAnimationFrame(step);
+  }
+};
+
+// Shared .ICS Calendar File Download Helper (Apple Calendar / Google / Outlook)
+window.SimoneCalendar = {
+  downloadIcs({ title, date, time, durationMins = 60, description = "", location = "Studios e Salão de Beleza Simone - Rua Antonio de Alencar, 213, São Paulo, SP" }) {
+    if (!date) {
+      showAppToast("Este agendamento ainda não possui data definida para salvar no calendário.", "info");
+      return;
+    }
+    const [y, m, d] = String(date).split("-").map(Number);
+    const [hh, mm] = String(time || "09:00").slice(0, 5).split(":").map(Number);
+    const startDate = new Date(y, (m || 1) - 1, d || 1, hh || 9, mm || 0, 0);
+    const endDate = new Date(startDate.getTime() + (Number(durationMins) || 60) * 60000);
+    const fmt = (dt) =>
+      dt.getFullYear() +
+      String(dt.getMonth() + 1).padStart(2, "0") +
+      String(dt.getDate()).padStart(2, "0") +
+      "T" +
+      String(dt.getHours()).padStart(2, "0") +
+      String(dt.getMinutes()).padStart(2, "0") +
+      "00";
+    const esc = (s) => String(s || "").replace(/[\\,;]/g, "\\$&").replace(/\n/g, "\\n");
+    const uid = `simone-${Date.now()}@studiosimone.com.br`;
+    const ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Studios Simone//Agenda//PT-BR",
+      "BEGIN:VEVENT",
+      `UID:${uid}`,
+      `DTSTAMP:${fmt(new Date())}`,
+      `DTSTART:${fmt(startDate)}`,
+      `DTEND:${fmt(endDate)}`,
+      `SUMMARY:${esc(title || "Atendimento · Studios Simone")}`,
+      `DESCRIPTION:${esc(description)}`,
+      `LOCATION:${esc(location)}`,
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `simone_${date}.ics`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showAppToast("Evento salvo! Abra o arquivo .ics para adicionar à sua agenda.", "success", 2800);
+  }
+};
+
